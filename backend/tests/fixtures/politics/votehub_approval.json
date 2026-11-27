@@ -1,0 +1,1641 @@
+[
+{
+"id": "appdonmar61644b77",
+"poll_type": "approval",
+"sample_size": 1340,
+"population": "a",
+"url": "https://maristpoll.marist.edu/wp-content/uploads/2026/06/NPR_PBS-News_Marist-Poll_USA-NOS-and-Tables_202606120857.pdf",
+"created_at": "2026-06-18",
+"start_date": "2026-06-08",
+"end_date": "2026-06-11",
+"pollster": "Marist University",
+"answers": [
+{
+"choice": "Approve",
+"pct": 36.0
+},
+{
+"choice": "Disapprove",
+"pct": 59.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"NPR",
+"PBS News"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonech98624dac",
+"poll_type": "approval",
+"sample_size": 1012,
+"population": "lv",
+"url": "https://echeloninsights.com/hubfs/_Media%20for%20Insights%20Blog/June%202026%20Voter%20Omnibus%20Topline%20-%20External.pdf",
+"created_at": "2026-06-18",
+"start_date": "2026-06-11",
+"end_date": "2026-06-14",
+"pollster": "Echelon Insights",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 59.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonipsb35d6ff5",
+"poll_type": "approval",
+"sample_size": 1195,
+"population": "rv",
+"url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-06/Reuters%20Ipsos%20America%20250%20Poll%20Topline%20June%202026_0.pdf",
+"created_at": "2026-06-17",
+"start_date": "2026-06-12",
+"end_date": "2026-06-15",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 60.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonipsb04fe7cb",
+"poll_type": "approval",
+"sample_size": 1537,
+"population": "a",
+"url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-06/Reuters%20Ipsos%20America%20250%20Poll%20Topline%20June%202026_0.pdf",
+"created_at": "2026-06-17",
+"start_date": "2026-06-12",
+"end_date": "2026-06-15",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Approve",
+"pct": 36.0
+},
+{
+"choice": "Disapprove",
+"pct": 62.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyouf5029f98",
+"poll_type": "approval",
+"sample_size": 1403,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_GpnDRNm.pdf#page=47",
+"created_at": "2026-06-17",
+"start_date": "2026-06-13",
+"end_date": "2026-06-15",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 41.0
+},
+{
+"choice": "Disapprove",
+"pct": 56.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyou591d5af4",
+"poll_type": "approval",
+"sample_size": 1549,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_GpnDRNm.pdf#page=47",
+"created_at": "2026-06-17",
+"start_date": "2026-06-13",
+"end_date": "2026-06-15",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 39.0
+},
+{
+"choice": "Disapprove",
+"pct": 56.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonbea7035f2d9",
+"poll_type": "approval",
+"sample_size": 1002,
+"population": "rv",
+"url": "https://static.foxnews.com/foxnews.com/content/uploads/2026/06/fox_june-12-15-2026_national_topline_june-17-release.pdf",
+"created_at": "2026-06-18",
+"start_date": "2026-06-12",
+"end_date": "2026-06-15",
+"pollster": "Beacon Research/Shaw & Co. Research",
+"answers": [
+{
+"choice": "Approve",
+"pct": 39.0
+},
+{
+"choice": "Disapprove",
+"pct": 60.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Fox News"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonmar846f107b",
+"poll_type": "approval",
+"sample_size": 1514,
+"population": "a",
+"url": "https://law.marquette.edu/poll/",
+"created_at": "2026-06-24",
+"start_date": "2026-06-09",
+"end_date": "2026-06-15",
+"pollster": "Marquette University Law School",
+"answers": [
+{
+"choice": "Approve",
+"pct": 38.0
+},
+{
+"choice": "Disapprove",
+"pct": 62.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonmor53d7f039",
+"poll_type": "approval",
+"sample_size": 2200,
+"population": "rv",
+"url": "https://pro-assets.morningconsult.com/wp-uploads/2026/06/MCPI-PI-Weekly_260622.html",
+"created_at": "2026-06-25",
+"start_date": "2026-06-12",
+"end_date": "2026-06-15",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Approve",
+"pct": 43.1
+},
+{
+"choice": "Disapprove",
+"pct": 53.4
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonthe259afea8",
+"poll_type": "approval",
+"sample_size": 1000,
+"population": "rv",
+"url": "https://cdn.prod.website-files.com/68f64c3625044325e169d107/6a3583631f77734f69af70c8_2026%20IC%20Nationwide%20News%20Survey%20Toplines%20(1).pdf",
+"created_at": "2026-06-22",
+"start_date": "2026-06-12",
+"end_date": "2026-06-16",
+"pollster": "The Bullfinch Group",
+"answers": [
+{
+"choice": "Approve",
+"pct": 42.0
+},
+{
+"choice": "Disapprove",
+"pct": 56.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Independent Center"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonthe3ee9a48a",
+"poll_type": "approval",
+"sample_size": 1200,
+"population": "a",
+"url": "https://cdn.prod.website-files.com/68f64c3625044325e169d107/6a3583631f77734f69af70c8_2026%20IC%20Nationwide%20News%20Survey%20Toplines%20(1).pdf",
+"created_at": "2026-06-22",
+"start_date": "2026-06-12",
+"end_date": "2026-06-16",
+"pollster": "The Bullfinch Group",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 56.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Independent Center"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonqua1fbaf73b",
+"poll_type": "approval",
+"sample_size": 1000,
+"population": "lv",
+"url": "https://polls.quantusinsights.org/polls/national-approval-june-17?tab=toplines",
+"created_at": "2026-06-19",
+"start_date": "2026-06-16",
+"end_date": "2026-06-17",
+"pollster": "Quantus Insights",
+"answers": [
+{
+"choice": "Approve",
+"pct": 43.0
+},
+{
+"choice": "Disapprove",
+"pct": 56.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonap-6dc2cc83",
+"poll_type": "approval",
+"sample_size": 3040,
+"population": "a",
+"url": "https://apnorc.org/wp-content/uploads/2026/06/June-2026-Topline.pdf",
+"created_at": "2026-06-19",
+"start_date": "2026-06-11",
+"end_date": "2026-06-17",
+"pollster": "AP-NORC",
+"answers": [
+{
+"choice": "Approve",
+"pct": 37.0
+},
+{
+"choice": "Disapprove",
+"pct": 62.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonrmg0715e331",
+"poll_type": "approval",
+"sample_size": 3000,
+"population": "rv",
+"url": "https://napolitannews.org/jobapproval#06-18-2026",
+"created_at": "2026-06-19",
+"start_date": "2026-06-10",
+"end_date": "2026-06-18",
+"pollster": "RMG Research",
+"answers": [
+{
+"choice": "Approve",
+"pct": 43.0
+},
+{
+"choice": "Disapprove",
+"pct": 55.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Napolitan Institute"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyoub00f2735",
+"poll_type": "approval",
+"sample_size": 2519,
+"population": "a",
+"url": "https://assets1.cbsnewsstatic.com/hub/cms/prod_cms_alt/file/2026/06/21/90063c95-6d0a-4a28-b9ab-528e08940916/cbsnews_20260621_sun.pdf",
+"created_at": "2026-06-22",
+"start_date": "2026-06-17",
+"end_date": "2026-06-19",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 38.0
+},
+{
+"choice": "Disapprove",
+"pct": 62.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"CBS News"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonameea0e73fc",
+"poll_type": "approval",
+"sample_size": 1006,
+"population": "rv",
+"url": "https://americanresearchgroup.com/economy/",
+"created_at": "2026-06-22",
+"start_date": "2026-06-16",
+"end_date": "2026-06-20",
+"pollster": "American Research Group",
+"answers": [
+{
+"choice": "Approve",
+"pct": 30.0
+},
+{
+"choice": "Disapprove",
+"pct": 67.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdoname2ec606c6",
+"poll_type": "approval",
+"sample_size": 1100,
+"population": "a",
+"url": "https://americanresearchgroup.com/economy/",
+"created_at": "2026-06-22",
+"start_date": "2026-06-16",
+"end_date": "2026-06-20",
+"pollster": "American Research Group",
+"answers": [
+{
+"choice": "Approve",
+"pct": 30.0
+},
+{
+"choice": "Disapprove",
+"pct": 66.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonj.l5a345c41",
+"poll_type": "approval",
+"sample_size": 1042,
+"population": "rv",
+"url": "https://www.dailymail.com/news/article-15921233/trump-approval-bounces-iran-deal.html",
+"created_at": "2026-06-24",
+"start_date": "2026-06-19",
+"end_date": "2026-06-21",
+"pollster": "J.L. Partners",
+"answers": [
+{
+"choice": "Approve",
+"pct": 47.0
+},
+{
+"choice": "Disapprove",
+"pct": 53.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Daily Mail"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyoub2fe3e15",
+"poll_type": "approval",
+"sample_size": 1517,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v8p0Pe8.pdf#page=4",
+"created_at": "2026-06-23",
+"start_date": "2026-06-19",
+"end_date": "2026-06-22",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 39.0
+},
+{
+"choice": "Disapprove",
+"pct": 58.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyoub30354d7",
+"poll_type": "approval",
+"sample_size": 1679,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v8p0Pe8.pdf#page=4",
+"created_at": "2026-06-23",
+"start_date": "2026-06-19",
+"end_date": "2026-06-22",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 36.0
+},
+{
+"choice": "Disapprove",
+"pct": 58.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonips8b682645",
+"poll_type": "approval",
+"sample_size": 978,
+"population": "rv",
+"url": "https://www.reuters.com/data/trumps-approval-rating-2025-01-21/",
+"created_at": "2026-06-24",
+"start_date": "2026-06-18",
+"end_date": "2026-06-22",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Approve",
+"pct": 34.0
+},
+{
+"choice": "Disapprove",
+"pct": 64.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonech4ae9eee2",
+"poll_type": "approval",
+"sample_size": 1003,
+"population": "lv",
+"url": "https://echeloninsights.com/insights/june-2026-america-250-verified-voter-omnibus",
+"created_at": "2026-06-24",
+"start_date": "2026-06-18",
+"end_date": "2026-06-22",
+"pollster": "Echelon Insights",
+"answers": [
+{
+"choice": "Approve",
+"pct": 41.0
+},
+{
+"choice": "Disapprove",
+"pct": 58.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonvera0a8d3f8",
+"poll_type": "approval",
+"sample_size": 2087,
+"population": "a",
+"url": "https://www.gelliottmorris.com/p/poll",
+"created_at": "2026-06-24",
+"start_date": "2026-06-17",
+"end_date": "2026-06-22",
+"pollster": "Verasight",
+"answers": [
+{
+"choice": "Approve",
+"pct": 37.0
+},
+{
+"choice": "Disapprove",
+"pct": 60.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Strength in Numbers"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonmord01ba943",
+"poll_type": "approval",
+"sample_size": 2200,
+"population": "rv",
+"url": "https://pro-assets.morningconsult.com/wp-uploads/2026/06/MCPI-PI-Weekly_260622.html",
+"created_at": "2026-06-25",
+"start_date": "2026-06-19",
+"end_date": "2026-06-22",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Approve",
+"pct": 43.1
+},
+{
+"choice": "Disapprove",
+"pct": 54.3
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonquic94c3045",
+"poll_type": "approval",
+"sample_size": 1165,
+"population": "rv",
+"url": "https://poll.qu.edu/poll-release?releaseid=3961",
+"created_at": "2026-06-25",
+"start_date": "2026-06-18",
+"end_date": "2026-06-22",
+"pollster": "Quinnipiac University",
+"answers": [
+{
+"choice": "Approve",
+"pct": 38.0
+},
+{
+"choice": "Disapprove",
+"pct": 55.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonrmgbdce1d04",
+"poll_type": "approval",
+"sample_size": 3000,
+"population": "rv",
+"url": "https://napolitannews.org/jobapproval",
+"created_at": "2026-06-26",
+"start_date": "2026-06-16",
+"end_date": "2026-06-23",
+"pollster": "RMG Research",
+"answers": [
+{
+"choice": "Approve",
+"pct": 43.0
+},
+{
+"choice": "Disapprove",
+"pct": 55.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Napolitan News Service"
+],
+"internal": false,
+"partisan": "REP",
+"subject": "Donald Trump"
+},
+{
+"id": "appdonmcl82c5b1de",
+"poll_type": "approval",
+"sample_size": 1000,
+"population": "lv",
+"url": "https://mclaughlinonline.com/pols/wp-content/uploads/2026/06/National-June-Presentation-RELEASE-June-2026.pdf",
+"created_at": "2026-06-26",
+"start_date": "2026-06-17",
+"end_date": "2026-06-23",
+"pollster": "McLaughlin & Associates",
+"answers": [
+{
+"choice": "Approve",
+"pct": 46.0
+},
+{
+"choice": "Disapprove",
+"pct": 50.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonbig21afe736",
+"poll_type": "approval",
+"sample_size": 2604,
+"population": "lv",
+"url": "https://www.bigdatapoll.com/blog/trump-bump-voters-overwhelmingly-support-iran-peace-deal/",
+"created_at": "2026-06-30",
+"start_date": "2026-06-26",
+"end_date": "2026-06-28",
+"pollster": "Big Data Poll",
+"answers": [
+{
+"choice": "Approve",
+"pct": 44.4
+},
+{
+"choice": "Disapprove",
+"pct": 53.3
+}
+],
+"seat_name": null,
+"sponsors": [
+"Public Polling Project"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyou319bfe49",
+"poll_type": "approval",
+"sample_size": 1428,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_1tbbxVr.pdf#page=4",
+"created_at": "2026-06-30",
+"start_date": "2026-06-26",
+"end_date": "2026-06-29",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 58.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonnob90e4a532",
+"poll_type": "approval",
+"sample_size": 2533,
+"population": "rv",
+"url": "https://www.thecentersquare.com/polls#08-16-2026",
+"created_at": "2026-08-26",
+"start_date": "2026-08-12",
+"end_date": "2026-08-16",
+"pollster": "Noble Predictive Insights",
+"answers": [
+{
+"choice": "Approve",
+"pct": 42.0
+},
+{
+"choice": "Disapprove",
+"pct": 56.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Center Square"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonrmga41ef363",
+"poll_type": "approval",
+"sample_size": 2000,
+"population": "rv",
+"url": "https://napolitannews.org/jobapproval#08-17-2026",
+"created_at": "2026-08-26",
+"start_date": "2026-08-10",
+"end_date": "2026-08-17",
+"pollster": "RMG Research",
+"answers": [
+{
+"choice": "Approve",
+"pct": 42.0
+},
+{
+"choice": "Disapprove",
+"pct": 55.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Napolitan Institute"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonips081c616d",
+"poll_type": "approval",
+"sample_size": 951,
+"population": "rv",
+"url": "https://www.ipsos.com/en-us/americans-continue-expect-extended-us-military-involvement-iran",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Approve",
+"pct": 37.0
+},
+{
+"choice": "Disapprove",
+"pct": 63.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonipseea3e8cc",
+"poll_type": "approval",
+"sample_size": 1215,
+"population": "a",
+"url": "https://www.ipsos.com/en-us/americans-continue-expect-extended-us-military-involvement-iran",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Approve",
+"pct": 33.0
+},
+{
+"choice": "Disapprove",
+"pct": 65.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyou5d559444",
+"poll_type": "approval",
+"sample_size": 1379,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v7iliA1.pdf#page=31",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 57.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyou4ecf53a0",
+"poll_type": "approval",
+"sample_size": 1536,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v7iliA1.pdf#page=31",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 36.0
+},
+{
+"choice": "Disapprove",
+"pct": 57.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "us-dontip0ec7e1c5",
+"poll_type": "approval",
+"sample_size": 1461,
+"population": "a",
+"url": "https://issuesinsights.com/2026/08/31/trumps-voter-approval-stays-strong-with-gop-but-weakens-with-indie-voters-ii-tipp-poll/",
+"created_at": "2026-08-31",
+"start_date": "2026-08-25",
+"end_date": "2026-08-28",
+"pollster": "TIPP Insights",
+"answers": [
+{
+"choice": "Approve",
+"pct": 38.0
+},
+{
+"choice": "Not Sure",
+"pct": 10.0
+},
+{
+"choice": "Disapprove",
+"pct": 52.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonpewda7eda24",
+"poll_type": "approval",
+"sample_size": 5062,
+"population": "a",
+"url": "https://www.pewresearch.org/politics/2026/10/08/with-americans-in-a-sour-mood-democratic-voters-are-more-engaged-in-midterms",
+"created_at": "2026-10-09",
+"start_date": "2026-09-30",
+"end_date": "2026-10-04",
+"pollster": "Pew Research Center",
+"answers": [
+{
+"choice": "Approve",
+"pct": 30.0
+},
+{
+"choice": "Disapprove",
+"pct": 68.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonrmgb3a47853",
+"poll_type": "approval",
+"sample_size": 2000,
+"population": "rv",
+"url": "https://napolitannews.org/jobapproval#10-06-2026",
+"created_at": "2026-10-09",
+"start_date": "2026-09-28",
+"end_date": "2026-10-06",
+"pollster": "RMG Research",
+"answers": [
+{
+"choice": "Approve",
+"pct": 43.0
+},
+{
+"choice": "Disapprove",
+"pct": 56.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Napolitan Institute"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonj.l59671df7",
+"poll_type": "approval",
+"sample_size": 1000,
+"population": "rv",
+"url": "https://jlpartners.com/sitting-out-the-surf",
+"created_at": "2026-11-18",
+"start_date": "2026-11-03",
+"end_date": "2026-11-03",
+"pollster": "J.L. Partners",
+"answers": [
+{
+"choice": "Approve",
+"pct": 39.0
+},
+{
+"choice": "Disapprove",
+"pct": 52.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdontav35690f1c",
+"poll_type": "approval",
+"sample_size": 3252,
+"population": "lv",
+"url": "https://election2026.tavernresearch.com/#11-04-2026",
+"created_at": "2026-11-25",
+"start_date": "2026-11-03",
+"end_date": "2026-11-04",
+"pollster": "Tavern Research",
+"answers": [
+{
+"choice": "Approve",
+"pct": 37.0
+},
+{
+"choice": "Disapprove",
+"pct": 61.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyoube43ac46",
+"poll_type": "approval",
+"sample_size": 1339,
+"population": "rv",
+"url": "https://democracycorps.com/national-surveys/briefing-deck-what-voters-told-us-about-the-2026-election",
+"created_at": "2026-11-18",
+"start_date": "2026-10-29",
+"end_date": "2026-11-06",
+"pollster": "YouGov Blue",
+"answers": [
+{
+"choice": "Approve",
+"pct": 39.0
+},
+{
+"choice": "Disapprove",
+"pct": 61.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Democracy Corps"
+],
+"internal": false,
+"partisan": "DEM",
+"subject": "Donald Trump"
+},
+{
+"id": "appdonmora140cb74",
+"poll_type": "approval",
+"sample_size": 2200,
+"population": "rv",
+"url": "https://eyokley.com/read/outlook-2026-11-09",
+"created_at": "2026-11-18",
+"start_date": "2026-11-06",
+"end_date": "2026-11-08",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 57.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonglob56ad910",
+"poll_type": "approval",
+"sample_size": 3000,
+"population": "lv",
+"url": "https://navigatorresearch.org/trump-disapproval-and-regret-fueled-the-blue-wave",
+"created_at": "2026-11-18",
+"start_date": "2026-10-28",
+"end_date": "2026-11-08",
+"pollster": "Global Strategy Group",
+"answers": [
+{
+"choice": "Approve",
+"pct": 37.0
+},
+{
+"choice": "Disapprove",
+"pct": 63.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Navigator Research"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonips03a82cf3",
+"poll_type": "approval",
+"sample_size": 1705,
+"population": "a",
+"url": "https://www.ipsos.com/en-us/reutersipsos-post-election-survey",
+"created_at": "2026-11-18",
+"start_date": "2026-11-06",
+"end_date": "2026-11-09",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Approve",
+"pct": 32.0
+},
+{
+"choice": "Disapprove",
+"pct": 65.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyou2d56a2c2",
+"poll_type": "approval",
+"sample_size": 1685,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_9PIqjA0.pdf#page=27",
+"created_at": "2026-11-18",
+"start_date": "2026-11-09",
+"end_date": "2026-11-11",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 32.0
+},
+{
+"choice": "Disapprove",
+"pct": 63.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonthe9e7d6157",
+"poll_type": "approval",
+"sample_size": 1001,
+"population": "lv",
+"url": "https://www.raineyfreedom.org/news-and-events/voter-priorities-post-election-cost-of-living-and-bipartisanship",
+"created_at": "2026-11-18",
+"start_date": "2026-11-08",
+"end_date": "2026-11-12",
+"pollster": "The Rainey Center",
+"answers": [
+{
+"choice": "Approve",
+"pct": 39.0
+},
+{
+"choice": "Disapprove",
+"pct": 60.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonverd846e0e2",
+"poll_type": "approval",
+"sample_size": 1403,
+"population": "rv",
+"url": "https://www.gelliottmorris.com/p/2026-11-18-november-strength-in-numbers-verasight-poll-release",
+"created_at": "2026-11-19",
+"start_date": "2026-11-11",
+"end_date": "2026-11-13",
+"pollster": "Verasight",
+"answers": [
+{
+"choice": "Approve",
+"pct": 32.0
+},
+{
+"choice": "Disapprove",
+"pct": 66.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Strength In Numbers"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonver26f8445c",
+"poll_type": "approval",
+"sample_size": 1528,
+"population": "a",
+"url": "https://www.gelliottmorris.com/p/2026-11-18-november-strength-in-numbers-verasight-poll-release",
+"created_at": "2026-11-19",
+"start_date": "2026-11-11",
+"end_date": "2026-11-13",
+"pollster": "Verasight",
+"answers": [
+{
+"choice": "Approve",
+"pct": 31.0
+},
+{
+"choice": "Disapprove",
+"pct": 66.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Strength In Numbers"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonmor5d540bf2",
+"poll_type": "approval",
+"sample_size": 2203,
+"population": "rv",
+"url": "https://eyokley.com/read/outlook-2026-11-16",
+"created_at": "2026-11-18",
+"start_date": "2026-11-13",
+"end_date": "2026-11-15",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 58.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonips45a4215e",
+"poll_type": "approval",
+"sample_size": 1521,
+"population": "a",
+"url": "https://www.ipsos.com/en-us/democrats-optimistic-republicans-discouraged-after-2026-midterms",
+"created_at": "2026-11-18",
+"start_date": "2026-11-13",
+"end_date": "2026-11-16",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Approve",
+"pct": 32.0
+},
+{
+"choice": "Disapprove",
+"pct": 66.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyou6913201b",
+"poll_type": "approval",
+"sample_size": 1628,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econtoplines_cFBSkiP.pdf",
+"created_at": "2026-11-18",
+"start_date": "2026-11-13",
+"end_date": "2026-11-16",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 35.0
+},
+{
+"choice": "Disapprove",
+"pct": 61.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonech181be440",
+"poll_type": "approval",
+"sample_size": 1027,
+"population": "lv",
+"url": "https://echeloninsights.com/hubfs/_Media%20for%20Insights%20Blog/November%202026%20-%20Voter%20Omnibus%20Topline%20-%20External.pdf",
+"created_at": "2026-11-18",
+"start_date": "2026-11-12",
+"end_date": "2026-11-16",
+"pollster": "Echelon Insights",
+"answers": [
+{
+"choice": "Approve",
+"pct": 36.0
+},
+{
+"choice": "Disapprove",
+"pct": 63.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdoneme80339688",
+"poll_type": "approval",
+"sample_size": 1000,
+"population": "rv",
+"url": "https://docs.google.com/spreadsheets/d/1ISaRqoYU9Tgw27qbPEZj5z7t0xrqButP/edit?gid=853284861#gid=853284861",
+"created_at": "2026-11-20",
+"start_date": "2026-11-14",
+"end_date": "2026-11-16",
+"pollster": "Emerson College",
+"answers": [
+{
+"choice": "Approve",
+"pct": 37.3
+},
+{
+"choice": "Disapprove",
+"pct": 54.1
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonrmgbb354cbc",
+"poll_type": "approval",
+"sample_size": 2000,
+"population": "rv",
+"url": "https://napolitannews.org/jobapproval#11-16-2026",
+"created_at": "2026-11-20",
+"start_date": "2026-11-09",
+"end_date": "2026-11-16",
+"pollster": "RMG Research",
+"answers": [
+{
+"choice": "Approve",
+"pct": 39.0
+},
+{
+"choice": "Disapprove",
+"pct": 58.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Napolitan Institute"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyou2a1bbff1",
+"poll_type": "approval",
+"sample_size": 1500,
+"population": "a",
+"url": "https://www.winthrop.edu/winthroppoll/2026-november-winthroppoll-unitedstates-release1.aspx",
+"created_at": "2026-11-25",
+"start_date": "2026-11-11",
+"end_date": "2026-11-16",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 34.0
+},
+{
+"choice": "Disapprove",
+"pct": 63.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Winthrop University Center for Public Opinion & Policy Research"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdoname6dda3669",
+"poll_type": "approval",
+"sample_size": 1001,
+"population": "rv",
+"url": "https://americanresearchgroup.com/economy#11-21-2026",
+"created_at": "2026-11-25",
+"start_date": "2026-11-16",
+"end_date": "2026-11-21",
+"pollster": "American Research Group",
+"answers": [
+{
+"choice": "Approve",
+"pct": 30.0
+},
+{
+"choice": "Disapprove",
+"pct": 70.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdoname2ee0c27a",
+"poll_type": "approval",
+"sample_size": 1100,
+"population": "a",
+"url": "https://americanresearchgroup.com/economy#11-21-2026",
+"created_at": "2026-11-25",
+"start_date": "2026-11-16",
+"end_date": "2026-11-21",
+"pollster": "American Research Group",
+"answers": [
+{
+"choice": "Approve",
+"pct": 29.0
+},
+{
+"choice": "Disapprove",
+"pct": 68.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonmor6b7cbfe9",
+"poll_type": "approval",
+"sample_size": 2201,
+"population": "rv",
+"url": "https://eyokley.com/read/outlook-2026-11-23/?return=%2Fread%2F%23archive",
+"created_at": "2026-11-25",
+"start_date": "2026-11-20",
+"end_date": "2026-11-22",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Approve",
+"pct": 40.0
+},
+{
+"choice": "Disapprove",
+"pct": 57.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyoue3cb5b62",
+"poll_type": "approval",
+"sample_size": 1360,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_6RSfRkJ.pdf#page=19",
+"created_at": "2026-11-25",
+"start_date": "2026-11-20",
+"end_date": "2026-11-23",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 35.0
+},
+{
+"choice": "Disapprove",
+"pct": 63.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+},
+{
+"id": "appdonyouac048b90",
+"poll_type": "approval",
+"sample_size": 1623,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_6RSfRkJ.pdf#page=19",
+"created_at": "2026-11-25",
+"start_date": "2026-11-20",
+"end_date": "2026-11-23",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Approve",
+"pct": 33.0
+},
+{
+"choice": "Disapprove",
+"pct": 63.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "Donald Trump"
+}
+]

@@ -1,0 +1,1892 @@
+{
+"SENATENE": {
+"events": [
+{
+"event_ticker": "SENATENE-26",
+"series_ticker": "SENATENE",
+"title": "Nebraska Senate winner?",
+"sub_title": "In 2026",
+"markets": [
+{
+"ticker": "SENATENE-26-R",
+"event_ticker": "SENATENE-26",
+"yes_sub_title": "Pete Ricketts",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9990",
+"custom_strike": {
+"political_party": "9244ed4c-9dfd-45cc-8211-996dc902f315",
+"politician": "60b04cb0-beaa-4543-ab80-09147caf3d3f"
+},
+"close_time": "2026-11-04T08:38:49Z"
+},
+{
+"ticker": "SENATENE-26-D",
+"event_ticker": "SENATENE-26",
+"yes_sub_title": "Cindy Burbank",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0010",
+"custom_strike": {
+"political_party": "57fa2293-3102-463b-9087-68cd9f6da0a6",
+"politician": "ce046c84-32a6-4120-b626-f47473c7717d"
+},
+"close_time": "2026-11-04T08:38:49Z"
+},
+{
+"ticker": "SENATENE-26-DOSB",
+"event_ticker": "SENATENE-26",
+"yes_sub_title": "Dan Osborn",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0010",
+"custom_strike": {
+"politician": "b2692465-6c0f-4106-8300-62660e250567"
+},
+"close_time": "2026-11-04T08:38:49Z"
+}
+]
+},
+{
+"event_ticker": "SENATENE-24",
+"series_ticker": "SENATENE",
+"title": "Who will win the Senate race in Nebraska?",
+"sub_title": "In 2024",
+"markets": []
+}
+]
+},
+"GOVPARTYMI": {
+"events": [
+{
+"event_ticker": "GOVPARTYMI-26",
+"series_ticker": "GOVPARTYMI",
+"title": "Michigan Governor winner?",
+"sub_title": "In 2026",
+"markets": [
+{
+"ticker": "GOVPARTYMI-26-D",
+"event_ticker": "GOVPARTYMI-26",
+"yes_sub_title": "Jocelyn Benson",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9990",
+"custom_strike": {
+"political_party": "57fa2293-3102-463b-9087-68cd9f6da0a6",
+"politician": "781126bf-82a3-4162-986a-50044b19da15"
+},
+"close_time": "2026-11-04T08:18:07Z"
+},
+{
+"ticker": "GOVPARTYMI-26-R",
+"event_ticker": "GOVPARTYMI-26",
+"yes_sub_title": "John James",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0010",
+"custom_strike": {
+"political_party": "9244ed4c-9dfd-45cc-8211-996dc902f315",
+"politician": "cff23818-4eea-4c28-a2c9-a17d74ae1300"
+},
+"close_time": "2026-11-04T08:18:07Z"
+},
+{
+"ticker": "GOVPARTYMI-26-MD",
+"event_ticker": "GOVPARTYMI-26",
+"yes_sub_title": "Mike Duggan",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0010",
+"custom_strike": {
+"Party": "Mike Duggan",
+"State": "Michigan"
+},
+"close_time": "2026-11-04T08:18:07Z"
+}
+]
+}
+]
+},
+"HOUSEMI8": {
+"events": [
+{
+"event_ticker": "HOUSEMI8-26",
+"series_ticker": "HOUSEMI8",
+"title": "MI-08 House winner?",
+"sub_title": "In 2026",
+"markets": [
+{
+"ticker": "HOUSEMI8-26-D",
+"event_ticker": "HOUSEMI8-26",
+"yes_sub_title": "Kristen McDonald Rivet",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9990",
+"custom_strike": {
+"political_party": "57fa2293-3102-463b-9087-68cd9f6da0a6",
+"politician": "9ffef0a3-eda6-47ba-92a8-0542df642395"
+},
+"close_time": "2026-11-04T06:43:10Z"
+},
+{
+"ticker": "HOUSEMI8-26-R",
+"event_ticker": "HOUSEMI8-26",
+"yes_sub_title": "Thomas J. Smith",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0500",
+"custom_strike": {
+"political_party": "9244ed4c-9dfd-45cc-8211-996dc902f315",
+"politician": "26f45cb1-f35d-4fe9-a363-207190d36a35"
+},
+"close_time": "2026-11-04T06:43:10Z"
+}
+]
+},
+{
+"event_ticker": "HOUSEMI8-24",
+"series_ticker": "HOUSEMI8",
+"title": "Who will win the House race for MI-8?",
+"sub_title": "In 2024",
+"markets": []
+}
+]
+},
+"CONTROLH": {
+"events": [
+{
+"event_ticker": "CONTROLH-2028",
+"series_ticker": "CONTROLH",
+"title": "2028 U.S. House winner?",
+"sub_title": "In 2028",
+"markets": [
+{
+"ticker": "CONTROLH-2028-D",
+"event_ticker": "CONTROLH-2028",
+"yes_sub_title": "Democratic party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.8000",
+"yes_ask_dollars": "0.8100",
+"last_price_dollars": "0.8000",
+"custom_strike": {
+"Chamber of Congress": "House",
+"Party": "Democratic",
+"political_party": "57fa2293-3102-463b-9087-68cd9f6da0a6"
+},
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "CONTROLH-2028-R",
+"event_ticker": "CONTROLH-2028",
+"yes_sub_title": "Republican party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1900",
+"yes_ask_dollars": "0.2100",
+"last_price_dollars": "0.1900",
+"custom_strike": {
+"Chamber of Congress": "House",
+"Party": "Republican",
+"political_party": "9244ed4c-9dfd-45cc-8211-996dc902f315"
+},
+"close_time": "2029-02-01T15:00:00Z"
+}
+]
+},
+{
+"event_ticker": "CONTROLH-2026",
+"series_ticker": "CONTROLH",
+"title": "Who will control the House?",
+"sub_title": "In 2026",
+"markets": [
+{
+"ticker": "CONTROLH-2026-D",
+"event_ticker": "CONTROLH-2026",
+"yes_sub_title": "Democratic Party",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9990",
+"custom_strike": {
+"politician": "57fa2293-3102-463b-9087-68cd9f6da0a6"
+},
+"close_time": "2026-11-04T05:02:53Z"
+},
+{
+"ticker": "CONTROLH-2026-R",
+"event_ticker": "CONTROLH-2026",
+"yes_sub_title": "Republican Party",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0010",
+"custom_strike": {
+"politician": "9244ed4c-9dfd-45cc-8211-996dc902f315"
+},
+"close_time": "2026-11-04T05:02:53Z"
+}
+]
+},
+{
+"event_ticker": "CONTROLH-2024",
+"series_ticker": "CONTROLH",
+"title": "Which party will win the House?",
+"sub_title": "In 2024",
+"markets": []
+}
+]
+},
+"CONTROLS": {
+"events": [
+{
+"event_ticker": "CONTROLS-2028",
+"series_ticker": "CONTROLS",
+"title": "2028 U.S. Senate winner?",
+"sub_title": "In 2028",
+"markets": [
+{
+"ticker": "CONTROLS-2028-D",
+"event_ticker": "CONTROLS-2028",
+"yes_sub_title": "Democratic party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.8800",
+"yes_ask_dollars": "0.8900",
+"last_price_dollars": "0.8700",
+"custom_strike": {
+"Chamber of Congress": "Senate",
+"Party": "Democratic",
+"political_party": "57fa2293-3102-463b-9087-68cd9f6da0a6"
+},
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "CONTROLS-2028-R",
+"event_ticker": "CONTROLS-2028",
+"yes_sub_title": "Republican party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1000",
+"yes_ask_dollars": "0.1100",
+"last_price_dollars": "0.1100",
+"custom_strike": {
+"Chamber of Congress": "Senate",
+"Party": "Republican",
+"political_party": "9244ed4c-9dfd-45cc-8211-996dc902f315"
+},
+"close_time": "2029-02-01T15:00:00Z"
+}
+]
+},
+{
+"event_ticker": "CONTROLS-2026",
+"series_ticker": "CONTROLS",
+"title": "Who will control the Senate?",
+"sub_title": "In 2026",
+"markets": [
+{
+"ticker": "CONTROLS-2026-D",
+"event_ticker": "CONTROLS-2026",
+"yes_sub_title": "Democratic Party",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9990",
+"custom_strike": {
+"politician": "57fa2293-3102-463b-9087-68cd9f6da0a6"
+},
+"close_time": "2026-11-04T04:46:52Z"
+},
+{
+"ticker": "CONTROLS-2026-R",
+"event_ticker": "CONTROLS-2026",
+"yes_sub_title": "Republican Party",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0010",
+"custom_strike": {
+"politician": "9244ed4c-9dfd-45cc-8211-996dc902f315"
+},
+"close_time": "2026-11-04T04:46:52Z"
+}
+]
+},
+{
+"event_ticker": "CONTROLS-2024",
+"series_ticker": "CONTROLS",
+"title": "Which party will win the Senate?",
+"sub_title": "In 2024",
+"markets": []
+}
+]
+},
+"KXPRESNOMD": {
+"events": [
+{
+"event_ticker": "KXPRESNOMD-28",
+"series_ticker": "KXPRESNOMD",
+"title": "2028 Democratic presidential nominee",
+"sub_title": "In 2028",
+"markets": [
+{
+"ticker": "KXPRESNOMD-28-JOSS",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Jon Ossoff",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.2200",
+"yes_ask_dollars": "0.2300",
+"last_price_dollars": "0.2300",
+"custom_strike": {
+"Candidate": "Jon Ossoff",
+"politician": "fe72b945-7d85-41a1-8981-5bfa83aaa6a5"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMD-28-AOC",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Alexandria Ocasio-Cortez",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1600",
+"yes_ask_dollars": "0.1700",
+"last_price_dollars": "0.1600",
+"custom_strike": {
+"Candidate": "Alexandria Ocasio-Cortez",
+"politician": "d25f169f-ba0b-44eb-8e68-763a803a55d5"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMD-28-GN",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Gavin Newsom",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1100",
+"yes_ask_dollars": "0.1200",
+"last_price_dollars": "0.1100",
+"custom_strike": {
+"Candidate": "Gavin Newsom",
+"politician": "767510cb-e613-43a2-819a-b69a6854b81a"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMD-28-PB",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Pete Buttigieg",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0550",
+"yes_ask_dollars": "0.0560",
+"last_price_dollars": "0.0560",
+"custom_strike": {
+"Candidate": "Pete Buttigieg",
+"politician": "250167e1-0ce1-5b00-9201-26e79cae6725"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMD-28-KH",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Kamala Harris",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0490",
+"yes_ask_dollars": "0.0500",
+"last_price_dollars": "0.0500",
+"custom_strike": {
+"Candidate": "Kamala Harris",
+"politician": "cae3e708-82e9-498f-aaf9-3c3ce74c16be"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMD-28-JS",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Josh Shapiro",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0470",
+"yes_ask_dollars": "0.0480",
+"last_price_dollars": "0.0480",
+"custom_strike": {
+"Candidate": "Josh Shapiro",
+"politician": "bce40b82-070c-4159-9016-4f068bf34484"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMD-28-RW",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Raphael Warnock",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0390",
+"yes_ask_dollars": "0.0400",
+"last_price_dollars": "0.0400",
+"custom_strike": {
+"Candidate": "Raphael Warnock",
+"politician": "552fca58-daa2-4282-9b37-b30c957505b8"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMD-28-AB",
+"event_ticker": "KXPRESNOMD-28",
+"yes_sub_title": "Andy Beshear",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0370",
+"yes_ask_dollars": "0.0380",
+"last_price_dollars": "0.0370",
+"custom_strike": {
+"Candidate": "Andy Beshear",
+"politician": "9fd45389-213d-4a99-9909-e2248e91823e"
+},
+"close_time": "2028-11-07T15:00:00Z"
+}
+]
+}
+]
+},
+"KXPRESNOMR": {
+"events": [
+{
+"event_ticker": "KXPRESNOMR-28",
+"series_ticker": "KXPRESNOMR",
+"title": "2028 Republican presidential nominee",
+"sub_title": "In 2028",
+"markets": [
+{
+"ticker": "KXPRESNOMR-28-JDV",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "J.D. Vance",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.3100",
+"yes_ask_dollars": "0.3200",
+"last_price_dollars": "0.3100",
+"custom_strike": {
+"Candidate": "J.D. Vance",
+"politician": "fd4839cb-8d08-4eff-ae0f-de8479cd4ceb"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMR-28-MR",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "Marco Rubio",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.2100",
+"yes_ask_dollars": "0.2200",
+"last_price_dollars": "0.2200",
+"custom_strike": {
+"Candidate": "Marco Rubio",
+"politician": "1d1b8e58-0256-4de2-89bb-5126fa9b3f85"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMR-28-RDS",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "Ron DeSantis",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1500",
+"yes_ask_dollars": "0.1600",
+"last_price_dollars": "0.1600",
+"custom_strike": {
+"Candidate": "Ron DeSantis",
+"politician": "eacbd3a0-62eb-4210-b7da-52d481dd507f"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMR-28-TCAR",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "Tucker Carlson",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0300",
+"yes_ask_dollars": "0.0320",
+"last_price_dollars": "0.0320",
+"custom_strike": {
+"Candidate": "Tucker Carlson"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMR-28-GY",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "Glenn Youngkin",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0240",
+"yes_ask_dollars": "0.0250",
+"last_price_dollars": "0.0250",
+"custom_strike": {
+"Candidate": "Glenn Youngkin",
+"politician": "4b8fb8d2-cff0-4944-ad5f-0b4e368a85d3"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMR-28-TC",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "Ted Cruz",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0240",
+"yes_ask_dollars": "0.0250",
+"last_price_dollars": "0.0250",
+"custom_strike": {
+"Candidate": "Ted Cruz",
+"politician": "e792b376-b66c-461c-a269-e7e2af1f91e7"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMR-28-JMCE",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "John McEntee",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0220",
+"yes_ask_dollars": "0.0230",
+"last_price_dollars": "0.0220",
+"custom_strike": {
+"Candidate": "John McEntee"
+},
+"close_time": "2028-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESNOMR-28-BK",
+"event_ticker": "KXPRESNOMR-28",
+"yes_sub_title": "Brian Kemp",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0180",
+"yes_ask_dollars": "0.0190",
+"last_price_dollars": "0.0190",
+"custom_strike": {
+"Candidate": "Brian Kemp",
+"politician": "0a597c3e-e61f-4777-8899-4183d12e7c3d"
+},
+"close_time": "2028-11-07T15:00:00Z"
+}
+]
+}
+]
+},
+"KXPRESPARTY": {
+"events": [
+{
+"event_ticker": "KXPRESPARTY-2032",
+"series_ticker": "KXPRESPARTY",
+"title": "Which party will win the 2032 Presidential Election?",
+"sub_title": "In 2032",
+"markets": [
+{
+"ticker": "KXPRESPARTY-2032-D",
+"event_ticker": "KXPRESPARTY-2032",
+"yes_sub_title": "Democratic party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.4900",
+"yes_ask_dollars": "0.5100",
+"last_price_dollars": "0.5100",
+"custom_strike": {
+"political_party": "57fa2293-3102-463b-9087-68cd9f6da0a6"
+},
+"close_time": "2033-11-02T14:00:00Z"
+},
+{
+"ticker": "KXPRESPARTY-2032-R",
+"event_ticker": "KXPRESPARTY-2032",
+"yes_sub_title": "Republican party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.4900",
+"yes_ask_dollars": "0.5200",
+"last_price_dollars": "0.5200",
+"custom_strike": {
+"political_party": "9244ed4c-9dfd-45cc-8211-996dc902f315"
+},
+"close_time": "2033-11-02T14:00:00Z"
+}
+]
+},
+{
+"event_ticker": "KXPRESPARTY-2028",
+"series_ticker": "KXPRESPARTY",
+"title": "2028 Presidential Election winner? (Party)",
+"sub_title": "In 2028",
+"markets": [
+{
+"ticker": "KXPRESPARTY-2028-D",
+"event_ticker": "KXPRESPARTY-2028",
+"yes_sub_title": "Democratic party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.6600",
+"yes_ask_dollars": "0.6700",
+"last_price_dollars": "0.6700",
+"custom_strike": {
+"political_party": "57fa2293-3102-463b-9087-68cd9f6da0a6"
+},
+"close_time": "2029-11-07T15:00:00Z"
+},
+{
+"ticker": "KXPRESPARTY-2028-R",
+"event_ticker": "KXPRESPARTY-2028",
+"yes_sub_title": "Republican party",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.3200",
+"yes_ask_dollars": "0.3300",
+"last_price_dollars": "0.3300",
+"custom_strike": {
+"political_party": "9244ed4c-9dfd-45cc-8211-996dc902f315"
+},
+"close_time": "2029-11-07T15:00:00Z"
+}
+]
+}
+]
+},
+"KXVHAPRPOTUS": {
+"events": [
+{
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"series_ticker": "KXVHAPRPOTUS",
+"title": "Trump's VoteHub approval rating on Nov 27, 2026?",
+"sub_title": "On Nov 27, 2026",
+"markets": [
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-U36.0",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "Below 36.0%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0100",
+"yes_ask_dollars": "0.0300",
+"last_price_dollars": "0.0500",
+"close_time": "2026-11-27T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-B36.1",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "36.0-36.2%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.7300",
+"yes_ask_dollars": "0.7700",
+"last_price_dollars": "0.7600",
+"floor_strike": 36,
+"close_time": "2026-11-27T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-B36.4",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "36.3-36.5%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1800",
+"yes_ask_dollars": "0.2400",
+"last_price_dollars": "0.2200",
+"floor_strike": 36.3,
+"close_time": "2026-11-27T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-B36.7",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "36.6-36.8%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0200",
+"last_price_dollars": "0.0200",
+"floor_strike": 36.6,
+"close_time": "2026-11-27T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-B37.0",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "36.9-37.1%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0200",
+"last_price_dollars": "0.0200",
+"floor_strike": 36.9,
+"close_time": "2026-11-27T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-B37.3",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "37.2-37.4%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0200",
+"last_price_dollars": "0.0200",
+"floor_strike": 37.2,
+"close_time": "2026-11-27T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-B37.6",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "37.5-37.7%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0200",
+"last_price_dollars": "0.0100",
+"floor_strike": 37.5,
+"close_time": "2026-11-27T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV27-A37.7",
+"event_ticker": "KXVHAPRPOTUS-26NOV27",
+"yes_sub_title": "Above 37.7%",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 37.7,
+"close_time": "2026-11-27T14:59:00Z"
+}
+]
+},
+{
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"series_ticker": "KXVHAPRPOTUS",
+"title": "Trump's VoteHub approval rating on Nov 20, 2026?",
+"sub_title": "On Nov 20, 2026",
+"markets": [
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-U37.5",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "Below 37.5%",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"close_time": "2026-11-20T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-B37.6",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "37.5-37.7%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0600",
+"floor_strike": 37.5,
+"close_time": "2026-11-20T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-B37.9",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "37.8-38.0%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0300",
+"floor_strike": 37.8,
+"close_time": "2026-11-20T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-B38.2",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "38.1-38.3%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0200",
+"floor_strike": 38.1,
+"close_time": "2026-11-20T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-B38.5",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "38.4-38.6%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.1700",
+"floor_strike": 38.4,
+"close_time": "2026-11-20T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-B38.8",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "38.7-38.9%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0300",
+"floor_strike": 38.7,
+"close_time": "2026-11-20T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-B39.1",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "39.0-39.2%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"floor_strike": 39,
+"close_time": "2026-11-20T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV20-A39.2",
+"event_ticker": "KXVHAPRPOTUS-26NOV20",
+"yes_sub_title": "Above 39.2%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"floor_strike": 39.2,
+"close_time": "2026-11-20T14:59:00Z"
+}
+]
+},
+{
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"series_ticker": "KXVHAPRPOTUS",
+"title": "Trump's VoteHub approval rating on Nov 13, 2026?",
+"sub_title": "On Nov 13, 2026",
+"markets": [
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-U37.5",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "Below 37.5%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"close_time": "2026-11-13T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-B37.6",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "37.5-37.7%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"floor_strike": 37.5,
+"close_time": "2026-11-13T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-B37.9",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "37.8-38.0%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"floor_strike": 37.8,
+"close_time": "2026-11-13T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-B38.2",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "38.1-38.3%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0300",
+"floor_strike": 38.1,
+"close_time": "2026-11-13T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-B38.5",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "38.4-38.6%",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9600",
+"floor_strike": 38.4,
+"close_time": "2026-11-13T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-B38.8",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "38.7-38.9%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"floor_strike": 38.7,
+"close_time": "2026-11-13T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-B39.1",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "39.0-39.2%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"floor_strike": 39,
+"close_time": "2026-11-13T14:59:00Z"
+},
+{
+"ticker": "KXVHAPRPOTUS-26NOV13-A39.2",
+"event_ticker": "KXVHAPRPOTUS-26NOV13",
+"yes_sub_title": "Above 39.2%",
+"status": "finalized",
+"result": "no",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.0000",
+"floor_strike": 39.2,
+"close_time": "2026-11-13T14:59:00Z"
+}
+]
+}
+]
+},
+"KXSENATESEATSD": {
+"events": [
+{
+"event_ticker": "KXSENATESEATSD-29",
+"series_ticker": "KXSENATESEATSD",
+"title": "Democratic Senate seats after 2028?",
+"sub_title": "When the new Senate convenes in Jan 2029",
+"markets": [
+{
+"ticker": "KXSENATESEATSD-29-42",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 42",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9800",
+"yes_ask_dollars": "0.9900",
+"last_price_dollars": "0.9800",
+"floor_strike": 42,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-44",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 44",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9600",
+"yes_ask_dollars": "0.9800",
+"last_price_dollars": "0.9700",
+"floor_strike": 44,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-46",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 46",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9600",
+"yes_ask_dollars": "0.9700",
+"last_price_dollars": "0.9600",
+"floor_strike": 46,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-47",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 47",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9500",
+"yes_ask_dollars": "0.9600",
+"last_price_dollars": "0.9600",
+"floor_strike": 47,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-48",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 48",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9500",
+"yes_ask_dollars": "0.9600",
+"last_price_dollars": "0.9600",
+"floor_strike": 48,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-49",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 49",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9200",
+"yes_ask_dollars": "0.9300",
+"last_price_dollars": "0.9000",
+"floor_strike": 49,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-50",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 50",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9100",
+"yes_ask_dollars": "0.9200",
+"last_price_dollars": "0.8900",
+"floor_strike": 50,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-51",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 51",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.8700",
+"yes_ask_dollars": "0.8800",
+"last_price_dollars": "0.8800",
+"floor_strike": 51,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-52",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 52",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.8300",
+"yes_ask_dollars": "0.8400",
+"last_price_dollars": "0.8400",
+"floor_strike": 52,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-53",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 53",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.7700",
+"yes_ask_dollars": "0.7800",
+"last_price_dollars": "0.7800",
+"floor_strike": 53,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-54",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 54",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.7300",
+"yes_ask_dollars": "0.7400",
+"last_price_dollars": "0.7500",
+"floor_strike": 54,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-55",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 55",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.6600",
+"yes_ask_dollars": "0.6900",
+"last_price_dollars": "0.6600",
+"floor_strike": 55,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-56",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 56",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.6500",
+"yes_ask_dollars": "0.6600",
+"last_price_dollars": "0.6600",
+"floor_strike": 56,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-57",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 57",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.6300",
+"yes_ask_dollars": "0.6400",
+"last_price_dollars": "0.6500",
+"floor_strike": 57,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-58",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 58",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.5000",
+"yes_ask_dollars": "0.5400",
+"last_price_dollars": "0.5500",
+"floor_strike": 58,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-59",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 59",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.3500",
+"yes_ask_dollars": "0.3800",
+"last_price_dollars": "0.3500",
+"floor_strike": 59,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-60",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 60",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.2800",
+"yes_ask_dollars": "0.2900",
+"last_price_dollars": "0.3000",
+"floor_strike": 60,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-61",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 61",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.2000",
+"yes_ask_dollars": "0.2600",
+"last_price_dollars": "0.2600",
+"floor_strike": 61,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-62",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 62",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1600",
+"yes_ask_dollars": "0.2000",
+"last_price_dollars": "0.2000",
+"floor_strike": 62,
+"close_time": "2029-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-29-63",
+"event_ticker": "KXSENATESEATSD-29",
+"yes_sub_title": "At least 63",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.1200",
+"yes_ask_dollars": "0.1300",
+"last_price_dollars": "0.1500",
+"floor_strike": 63,
+"close_time": "2029-02-01T15:00:00Z"
+}
+]
+},
+{
+"event_ticker": "KXSENATESEATSD-27",
+"series_ticker": "KXSENATESEATSD",
+"title": "How many Senate seats will Democrats hold after the 2026 election? (Directional)",
+"sub_title": "When the new Senate convenes in Jan 2027",
+"markets": [
+{
+"ticker": "KXSENATESEATSD-27-46",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 46",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 46,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-47",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 47",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 47,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-48",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 48",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 48,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-49",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 49",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 49,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-50",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 50",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 50,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-51",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 51",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 51,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-52",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 52",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 52,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-53",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 53",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 53,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-54",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 54",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 54,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-55",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 55",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9900",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 55,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-56",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 56",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9500",
+"yes_ask_dollars": "0.9700",
+"last_price_dollars": "0.9500",
+"floor_strike": 56,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-57",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 57",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0200",
+"yes_ask_dollars": "0.0300",
+"last_price_dollars": "0.0200",
+"floor_strike": 57,
+"close_time": "2027-02-01T15:00:00Z"
+},
+{
+"ticker": "KXSENATESEATSD-27-58",
+"event_ticker": "KXSENATESEATSD-27",
+"yes_sub_title": "At least 58",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 58,
+"close_time": "2027-02-01T15:00:00Z"
+}
+]
+}
+]
+},
+"KXDHOUSEWON": {
+"events": [
+{
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"series_ticker": "KXDHOUSEWON",
+"title": "How many House seats will Democrats win in the Midterms?",
+"sub_title": "of the 435 seats up in the 2026 U.S. House elections, based on media calls",
+"markets": [
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL210",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 210",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9700",
+"floor_strike": 210,
+"close_time": "2026-11-04T22:57:59Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL214",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 214",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 214,
+"close_time": "2026-11-04T22:57:59Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL218",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 218",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 218,
+"close_time": "2026-11-04T22:57:59Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL222",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 222",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 222,
+"close_time": "2026-11-04T22:58:00Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL226",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 226",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 226,
+"close_time": "2026-11-04T23:00:57Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL230",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 230",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 230,
+"close_time": "2026-11-04T23:00:57Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL234",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 234",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 234,
+"close_time": "2026-11-05T15:48:42Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL238",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 238",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 238,
+"close_time": "2026-11-06T13:42:51Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL242",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 242",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 242,
+"close_time": "2026-11-06T13:42:52Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL246",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 246",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 246,
+"close_time": "2026-11-06T13:42:52Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL250",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 250",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9800",
+"floor_strike": 250,
+"close_time": "2026-11-06T22:47:06Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL254",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 254",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 254,
+"close_time": "2026-11-10T17:43:38Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL258",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 258",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9800",
+"floor_strike": 258,
+"close_time": "2026-11-22T20:33:51Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL262",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 262",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0400",
+"yes_ask_dollars": "0.0900",
+"last_price_dollars": "0.0300",
+"floor_strike": 262,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL266",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 266",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0200",
+"floor_strike": 266,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL270",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 270",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0200",
+"floor_strike": 270,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL274",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 274",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 274,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXDHOUSEWON-26NOV03-AL278",
+"event_ticker": "KXDHOUSEWON-26NOV03",
+"yes_sub_title": "At least 278",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0000",
+"floor_strike": 278,
+"close_time": "2027-01-03T13:59:00Z"
+}
+]
+}
+]
+},
+"KXRHOUSEWON": {
+"events": [
+{
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"series_ticker": "KXRHOUSEWON",
+"title": "How many House seats will Republicans win in the Midterms?",
+"sub_title": "of the 435 seats up in the 2026 U.S. House elections, based on media calls",
+"markets": [
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL158",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 158",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 158,
+"close_time": "2026-11-18T14:52:20Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL162",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 162",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9900",
+"floor_strike": 162,
+"close_time": "2026-11-18T14:52:20Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL166",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 166",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9800",
+"floor_strike": 166,
+"close_time": "2026-11-18T14:52:21Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL170",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 170",
+"status": "finalized",
+"result": "yes",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9100",
+"floor_strike": 170,
+"close_time": "2026-11-18T14:52:21Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL174",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 174",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.9500",
+"yes_ask_dollars": "1.0000",
+"last_price_dollars": "0.9500",
+"floor_strike": 174,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL178",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 178",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0200",
+"floor_strike": 178,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL182",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 182",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0200",
+"floor_strike": 182,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL186",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 186",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 186,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL190",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 190",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 190,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL194",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 194",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 194,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL198",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 198",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 198,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL202",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 202",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 202,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL206",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 206",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 206,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL210",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 210",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 210,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL214",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 214",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 214,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL218",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 218",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 218,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL222",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 222",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 222,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL226",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 226",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0200",
+"floor_strike": 226,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL230",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 230",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 230,
+"close_time": "2027-01-03T13:59:00Z"
+},
+{
+"ticker": "KXRHOUSEWON-26NOV03-AL234",
+"event_ticker": "KXRHOUSEWON-26NOV03",
+"yes_sub_title": "At least 234",
+"status": "active",
+"result": "",
+"yes_bid_dollars": "0.0000",
+"yes_ask_dollars": "0.0100",
+"last_price_dollars": "0.0100",
+"floor_strike": 234,
+"close_time": "2027-01-03T13:59:00Z"
+}
+]
+}
+]
+}
+}

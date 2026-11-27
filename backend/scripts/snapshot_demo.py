@@ -24,7 +24,7 @@ from typing import Any
 ENDPOINTS = ("/slate", "/strategies", "/status/jobs", "/health",
              "/board", "/research/evidence", "/markets/browse", "/research/briefs", "/macro",
              "/sports", "/sports/nfl", "/sports/nba", "/sports/nhl", "/sports/ncaaf", "/sports/ncaab",
-             "/sports/epl", "/sports/mlb")
+             "/sports/epl", "/sports/mlb", "/politics")
 OUT = Path(__file__).resolve().parents[2] / "frontend/public/demo"
 FORBIDDEN = re.compile(r"(?i)balance|bankroll|position|account|user|email|order_id|client_order|kalshi_key")
 

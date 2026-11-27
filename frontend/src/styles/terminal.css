@@ -164,3 +164,30 @@ button { font: inherit; color: inherit; }
 .sp-count { margin-left: 6px; color: var(--good); }
 .sp-live { margin-left: 6px; }
 .link-btn { background: none; border: 0; padding: 6px 0 0; color: var(--accent); font: 500 11px var(--mono); cursor: pointer; }
+/* Politics */
+:root { --dem: #4d8dff; --rep: #f2555a; --ind: #a98bff; }
+.politics-grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.politics-grid .num { white-space: nowrap; }
+.pol-map-panel { grid-column: span 2; }
+@media (max-width: 860px) { .pol-map-panel { grid-column: 1 / -1; } }
+.pol-kinds { margin: 0; }
+.pol-kinds .sp-tab { padding: 3px 8px; font-size: 10px; }
+.pol-tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; max-width: 560px; margin: 6px 0; }
+.pol-tile { aspect-ratio: 1; font: 600 10px var(--mono); border: 1px solid var(--line); background: var(--bg);
+  color: var(--faint); padding: 0; cursor: pointer; }
+.pol-tile.none { cursor: default; opacity: .5; }
+.pol-tile.p-D { background: color-mix(in srgb, var(--dem) 70%, var(--bg)); color: #fff; border-color: var(--dem); }
+.pol-tile.p-R { background: color-mix(in srgb, var(--rep) 70%, var(--bg)); color: #fff; border-color: var(--rep); }
+.pol-tile.p-I { background: color-mix(in srgb, var(--ind) 70%, var(--bg)); color: #fff; border-color: var(--ind); }
+.pol-tile.open { background: transparent; color: var(--text); }
+.pol-tile.upset { outline: 2px dashed var(--warn); outline-offset: -4px; }
+.pol-tile.sel { box-shadow: 0 0 0 2px var(--text); }
+.pol-tile:not(.none):hover { filter: brightness(1.2); }
+.pol-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--faint); }
+.pol-dot.p-D { background: var(--dem); } .pol-dot.p-R { background: var(--rep); } .pol-dot.p-I { background: var(--ind); }
+.p-D-text { color: var(--dem); } .p-R-text { color: var(--rep); }
+.pol-h3 { margin: 10px 0 4px; font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pol-map-body { display: grid; grid-template-columns: minmax(0, 520px) minmax(220px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .pol-map-body { grid-template-columns: 1fr; } }
+.pol-detail + .pol-detail { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
+.pol-detail h3 { margin: 0 0 4px; font: 600 12px var(--sans); }

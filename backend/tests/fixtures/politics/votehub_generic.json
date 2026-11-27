@@ -1,0 +1,820 @@
+[
+{
+"id": "gen202ips6e1b4a09",
+"poll_type": "generic-ballot",
+"sample_size": 1195,
+"population": "rv",
+"url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-06/Reuters%20Ipsos%20America%20250%20Poll%20Topline%20June%202026_0.pdf",
+"created_at": "2026-06-17",
+"start_date": "2026-06-12",
+"end_date": "2026-06-15",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Dem",
+"pct": 41.0
+},
+{
+"choice": "Rep",
+"pct": 38.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202ipsc3892df0",
+"poll_type": "generic-ballot",
+"sample_size": 1537,
+"population": "a",
+"url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-06/Reuters%20Ipsos%20America%20250%20Poll%20Topline%20June%202026_0.pdf",
+"created_at": "2026-06-17",
+"start_date": "2026-06-12",
+"end_date": "2026-06-15",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Dem",
+"pct": 35.0
+},
+{
+"choice": "Rep",
+"pct": 31.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202youda6c5c1c",
+"poll_type": "generic-ballot",
+"sample_size": 1402,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_GpnDRNm.pdf#page=74",
+"created_at": "2026-06-17",
+"start_date": "2026-06-13",
+"end_date": "2026-06-15",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Dem",
+"pct": 46.0
+},
+{
+"choice": "Rep",
+"pct": 44.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202you92365a96",
+"poll_type": "generic-ballot",
+"sample_size": 1547,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_GpnDRNm.pdf#page=74",
+"created_at": "2026-06-17",
+"start_date": "2026-06-13",
+"end_date": "2026-06-15",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Dem",
+"pct": 39.0
+},
+{
+"choice": "Rep",
+"pct": 36.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "genconmar0fdfbf72",
+"poll_type": "generic-ballot",
+"sample_size": 827,
+"population": "lv",
+"url": "https://law.marquette.edu/assets/community/poll/MLSPSC33/PressRelease_America250pt2.pdf",
+"created_at": "2026-06-25",
+"start_date": "2026-06-09",
+"end_date": "2026-06-15",
+"pollster": "Marquette University Law School",
+"answers": [
+{
+"choice": "Dem",
+"pct": 53.0
+},
+{
+"choice": "Rep",
+"pct": 45.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202the175e2ddd",
+"poll_type": "generic-ballot",
+"sample_size": 1000,
+"population": "rv",
+"url": "https://cdn.prod.website-files.com/68f64c3625044325e169d107/6a3583631f77734f69af70c8_2026%20IC%20Nationwide%20News%20Survey%20Toplines%20(1).pdf",
+"created_at": "2026-06-22",
+"start_date": "2026-06-12",
+"end_date": "2026-06-16",
+"pollster": "The Bullfinch Group",
+"answers": [
+{
+"choice": "Dem",
+"pct": 44.0
+},
+{
+"choice": "Rep",
+"pct": 36.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Independent Center"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202the035c13b4",
+"poll_type": "generic-ballot",
+"sample_size": 1200,
+"population": "a",
+"url": "https://cdn.prod.website-files.com/68f64c3625044325e169d107/6a3583631f77734f69af70c8_2026%20IC%20Nationwide%20News%20Survey%20Toplines%20(1).pdf",
+"created_at": "2026-06-22",
+"start_date": "2026-06-12",
+"end_date": "2026-06-16",
+"pollster": "The Bullfinch Group",
+"answers": [
+{
+"choice": "Dem",
+"pct": 43.0
+},
+{
+"choice": "Rep",
+"pct": 34.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Independent Center"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202qua445d984b",
+"poll_type": "generic-ballot",
+"sample_size": 1000,
+"population": "lv",
+"url": "https://polls.quantusinsights.org/polls/national-approval-june-17?tab=toplines",
+"created_at": "2026-06-19",
+"start_date": "2026-06-16",
+"end_date": "2026-06-17",
+"pollster": "Quantus Insights",
+"answers": [
+{
+"choice": "Dem",
+"pct": 47.0
+},
+{
+"choice": "Rep",
+"pct": 43.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "genconyouc499c5b3",
+"poll_type": "generic-ballot",
+"sample_size": 1517,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v8p0Pe8.pdf#page=58",
+"created_at": "2026-06-23",
+"start_date": "2026-06-19",
+"end_date": "2026-06-22",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Dem",
+"pct": 45.0
+},
+{
+"choice": "Rep",
+"pct": 43.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "genconyou0df1e8df",
+"poll_type": "generic-ballot",
+"sample_size": 1679,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v8p0Pe8.pdf#page=58",
+"created_at": "2026-06-23",
+"start_date": "2026-06-19",
+"end_date": "2026-06-22",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Rep",
+"pct": 35.0
+},
+{
+"choice": "Dem",
+"pct": 38.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "genconips46ba18f1",
+"poll_type": "generic-ballot",
+"sample_size": 978,
+"population": "rv",
+"url": "https://www.reuters.com/data/trumps-approval-rating-2025-01-21/",
+"created_at": "2026-06-24",
+"start_date": "2026-06-18",
+"end_date": "2026-06-22",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Dem",
+"pct": 41.0
+},
+{
+"choice": "Rep",
+"pct": 36.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "genconechc98db130",
+"poll_type": "generic-ballot",
+"sample_size": 1003,
+"population": "lv",
+"url": "https://echeloninsights.com/insights/june-2026-america-250-verified-voter-omnibus",
+"created_at": "2026-06-24",
+"start_date": "2026-06-18",
+"end_date": "2026-06-22",
+"pollster": "Echelon Insights",
+"answers": [
+{
+"choice": "Dem",
+"pct": 51.0
+},
+{
+"choice": "Rep",
+"pct": 45.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "genconver13f348b3",
+"poll_type": "generic-ballot",
+"sample_size": 1896,
+"population": "rv",
+"url": "https://www.gelliottmorris.com/p/poll",
+"created_at": "2026-06-24",
+"start_date": "2026-06-17",
+"end_date": "2026-06-22",
+"pollster": "Verasight",
+"answers": [
+{
+"choice": "Dem",
+"pct": 50.0
+},
+{
+"choice": "Rep",
+"pct": 43.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Strength in Numbers"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "genconmor6c6e87b1",
+"poll_type": "generic-ballot",
+"sample_size": null,
+"population": "rv",
+"url": "https://pro-assets.morningconsult.com/wp-uploads/2026/06/MCPI-PI-Weekly_260622.html",
+"created_at": "2026-06-25",
+"start_date": "2026-06-19",
+"end_date": "2026-06-22",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Dem",
+"pct": 46.0
+},
+{
+"choice": "Rep",
+"pct": 42.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202big285b1b90",
+"poll_type": "generic-ballot",
+"sample_size": 2604,
+"population": "lv",
+"url": "https://www.bigdatapoll.com/blog/trump-bump-voters-overwhelmingly-support-iran-peace-deal/",
+"created_at": "2026-06-30",
+"start_date": "2026-06-26",
+"end_date": "2026-06-28",
+"pollster": "Big Data Poll",
+"answers": [
+{
+"choice": "Dem",
+"pct": 50.2
+},
+{
+"choice": "Rep",
+"pct": 41.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Public Polling Project"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202youa37aee72",
+"poll_type": "generic-ballot",
+"sample_size": 1426,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_1tbbxVr.pdf#page=58",
+"created_at": "2026-06-30",
+"start_date": "2026-06-26",
+"end_date": "2026-06-29",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Dem",
+"pct": 45.0
+},
+{
+"choice": "Rep",
+"pct": 42.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202foc8381e6bc",
+"poll_type": "generic-ballot",
+"sample_size": 1795,
+"population": "rv",
+"url": "https://www.focaldata.com/blog/ossoffism-and-the-gops-elite-problem",
+"created_at": "2026-07-06",
+"start_date": "2026-06-26",
+"end_date": "2026-06-30",
+"pollster": "Focaldata",
+"answers": [
+{
+"choice": "Dem",
+"pct": 50.0
+},
+{
+"choice": "Rep",
+"pct": 43.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Financial Times"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202mora1cc2932",
+"poll_type": "generic-ballot",
+"sample_size": 24000,
+"population": "rv",
+"url": "https://pro-assets.morningconsult.com/wp-uploads/2026/08/MCPI-PI-Weekly.html#07-12-2026",
+"created_at": "2026-08-26",
+"start_date": "2026-07-06",
+"end_date": "2026-07-12",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Dem",
+"pct": 46.0
+},
+{
+"choice": "Rep",
+"pct": 43.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202nob71129946",
+"poll_type": "generic-ballot",
+"sample_size": 2533,
+"population": "rv",
+"url": "https://www.thecentersquare.com/polls#08-16-2026",
+"created_at": "2026-08-26",
+"start_date": "2026-08-12",
+"end_date": "2026-08-16",
+"pollster": "Noble Predictive Insights",
+"answers": [
+{
+"choice": "Dem",
+"pct": 47.0
+},
+{
+"choice": "Rep",
+"pct": 42.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Center Square"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202ipsc06cf7d6",
+"poll_type": "generic-ballot",
+"sample_size": 951,
+"population": "rv",
+"url": "https://www.ipsos.com/en-us/americans-continue-expect-extended-us-military-involvement-iran",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Dem",
+"pct": 41.0
+},
+{
+"choice": "Rep",
+"pct": 35.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202ips32a4331e",
+"poll_type": "generic-ballot",
+"sample_size": 1215,
+"population": "a",
+"url": "https://www.ipsos.com/en-us/americans-continue-expect-extended-us-military-involvement-iran",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Dem",
+"pct": 35.0
+},
+{
+"choice": "Rep",
+"pct": 29.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202you3f6356b0",
+"poll_type": "generic-ballot",
+"sample_size": 1377,
+"population": "rv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v7iliA1.pdf#page=17",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Dem",
+"pct": 46.0
+},
+{
+"choice": "Rep",
+"pct": 40.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202youc1d6d31f",
+"poll_type": "generic-ballot",
+"sample_size": 1534,
+"population": "a",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_v7iliA1.pdf#page=17",
+"created_at": "2026-08-26",
+"start_date": "2026-08-21",
+"end_date": "2026-08-24",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Dem",
+"pct": 37.0
+},
+{
+"choice": "Rep",
+"pct": 31.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202mor1928580e",
+"poll_type": "generic-ballot",
+"sample_size": 2203,
+"population": "rv",
+"url": "https://drive.google.com/file/d/1tRrQzrZUZ4MZJ953Ir3hf8vSZx0vuHlv/view?usp=sharing",
+"created_at": "2026-09-09",
+"start_date": "2026-09-04",
+"end_date": "2026-09-06",
+"pollster": "Morning Consult",
+"answers": [
+{
+"choice": "Dem",
+"pct": 46.0
+},
+{
+"choice": "Rep",
+"pct": 42.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202you883b1d2b",
+"poll_type": "generic-ballot",
+"sample_size": 1015,
+"population": "lv",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_SlcWdVd.pdf",
+"created_at": "2026-09-09",
+"start_date": "2026-09-04",
+"end_date": "2026-09-08",
+"pollster": "YouGov",
+"answers": [
+{
+"choice": "Dem",
+"pct": 49.0
+},
+{
+"choice": "Rep",
+"pct": 38.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"The Economist"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202theeb8b068f",
+"poll_type": "generic-ballot",
+"sample_size": null,
+"population": "lv",
+"url": "https://www.theargumentmag.com/p/the-least-popular-war-since-vietnam",
+"created_at": "2026-09-30",
+"start_date": "2026-09-16",
+"end_date": "2026-09-22",
+"pollster": "The Argument/Verasight",
+"answers": [
+{
+"choice": "Dem",
+"pct": 55.0
+},
+{
+"choice": "Rep",
+"pct": 45.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202har55021d5f",
+"poll_type": "generic-ballot",
+"sample_size": null,
+"population": "lv",
+"url": "https://harvardharrispoll.com/assets/uploads/2026/09/HHP_Sep2026_KeyResults.pdf",
+"created_at": "2026-09-30",
+"start_date": "2026-09-26",
+"end_date": "2026-09-28",
+"pollster": "HarrisX/Harris",
+"answers": [
+{
+"choice": "Dem",
+"pct": 51.0
+},
+{
+"choice": "Rep",
+"pct": 49.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Harvard University Center for American Political Studies"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202you9adbf42a",
+"poll_type": "generic-ballot",
+"sample_size": 1572,
+"population": "lv",
+"url": "https://assets1.cbsnewsstatic.com/hub/cms/prod_cms_alt/file/2026/10/04/0957ee32-a848-4872-b659-14303d3d3734/cbsnews_20261004_sun.pdf",
+"created_at": "2026-10-04",
+"start_date": "2026-09-30",
+"end_date": "2026-10-02",
+"pollster": "YouGov - CBS News",
+"answers": [
+{
+"choice": "Dem",
+"pct": 54.0
+},
+{
+"choice": "Rep",
+"pct": 45.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202pew7314f461",
+"poll_type": "generic-ballot",
+"sample_size": 3917,
+"population": "rv",
+"url": "https://www.pewresearch.org/politics/2026/10/08/with-americans-in-a-sour-mood-democratic-voters-are-more-engaged-in-midterms",
+"created_at": "2026-10-09",
+"start_date": "2026-09-30",
+"end_date": "2026-10-04",
+"pollster": "Pew Research Center",
+"answers": [
+{
+"choice": "Dem",
+"pct": 44.0
+},
+{
+"choice": "Rep",
+"pct": 36.0
+}
+],
+"seat_name": null,
+"sponsors": [],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+},
+{
+"id": "gen202ips86625ab0",
+"poll_type": "generic-ballot",
+"sample_size": 1212,
+"population": "lv",
+"url": "https://www.ipsos.com/en-us/reutersipsos-early-november-survey",
+"created_at": "2026-11-03",
+"start_date": "2026-10-29",
+"end_date": "2026-11-02",
+"pollster": "Ipsos",
+"answers": [
+{
+"choice": "Dem",
+"pct": 52.0
+},
+{
+"choice": "Rep",
+"pct": 44.0
+}
+],
+"seat_name": null,
+"sponsors": [
+"Reuters"
+],
+"internal": false,
+"partisan": null,
+"subject": "2026"
+}
+]

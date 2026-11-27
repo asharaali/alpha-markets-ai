@@ -5,7 +5,7 @@ export const SECTIONS = [
   { path: "markets", label: "Markets", module: null, title: "Prediction-market terminal" },
   { path: "sports", label: "Sports", module: null, title: "Sports" },
   { path: "macro", label: "Macro", module: null, title: "Macro & rates" },
-  { path: "politics", label: "Politics", module: 6, title: "Politics" },
+  { path: "politics", label: "Politics", module: null, title: "Politics" },
   { path: "pnl", label: "P&L", module: null, title: "P&L" },
   { path: "research", label: "Research", module: null, title: "Research & analysis" },
 ] as const;

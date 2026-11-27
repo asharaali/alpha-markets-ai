@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
+import { SECTIONS } from "./sections";
 import { SLATE, stubFetch } from "./test-fetch";
 
 afterEach(() => { vi.unstubAllGlobals(); window.history.pushState({}, "", "/"); });
@@ -55,9 +56,10 @@ describe("App shell", () => {
     expect(calls.filter((c) => c.startsWith("/api/"))).toEqual([]);
   });
 
-  it("unbuilt sections say which module brings them", async () => {
-    stubFetch({ "/api/me": [200, { user: "ashar" }], "/api/slate": [200, SLATE] });
+  it("every section is built, the last one being Politics (module 6)", async () => {
+    expect(SECTIONS.filter((s) => s.module !== null)).toEqual([]);
+    stubFetch({ "/api/me": [200, { user: "ashar" }], "/api/politics": [200, { ready: false }] });
     renderAt("/politics");
-    expect(await screen.findByText(/module 6/i)).toBeInTheDocument();
+    expect(await screen.findByText(/No politics data yet/)).toBeInTheDocument();
   });
 });

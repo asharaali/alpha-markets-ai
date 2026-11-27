@@ -1,0 +1,3555 @@
+{
+"ready": true,
+"built_at": 1795745591.477258,
+"sections": {
+"approval": {
+"current": {
+"date": "2026-11-27",
+"a": 35.28,
+"b": 61.3,
+"net": -26.01,
+"pollsters": 7
+},
+"final": {
+"date": "2026-11-23",
+"a": 35.17,
+"b": 61.56,
+"net": -26.38,
+"pollsters": 9
+},
+"dormant": false,
+"change_30d": null,
+"series": [
+{
+"date": "2026-10-05",
+"a": 30.0,
+"b": 68.0,
+"net": -38.0,
+"pollsters": 1
+},
+{
+"date": "2026-10-06",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-07",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-08",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-09",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-10",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-11",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-12",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-13",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-14",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-15",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-16",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-17",
+"a": 36.48,
+"b": 62.01,
+"net": -25.53,
+"pollsters": 2
+},
+{
+"date": "2026-10-18",
+"a": 43.0,
+"b": 56.0,
+"net": -13.0,
+"pollsters": 1
+},
+{
+"date": "2026-10-19",
+"a": 43.0,
+"b": 56.0,
+"net": -13.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-03",
+"a": 39.0,
+"b": 52.0,
+"net": -13.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-04",
+"a": 37.69,
+"b": 57.91,
+"net": -20.22,
+"pollsters": 2
+},
+{
+"date": "2026-11-05",
+"a": 37.69,
+"b": 57.91,
+"net": -20.22,
+"pollsters": 2
+},
+{
+"date": "2026-11-06",
+"a": 37.69,
+"b": 57.91,
+"net": -20.22,
+"pollsters": 2
+},
+{
+"date": "2026-11-07",
+"a": 37.69,
+"b": 57.91,
+"net": -20.22,
+"pollsters": 2
+},
+{
+"date": "2026-11-08",
+"a": 38.14,
+"b": 59.41,
+"net": -21.27,
+"pollsters": 4
+},
+{
+"date": "2026-11-09",
+"a": 36.76,
+"b": 60.66,
+"net": -23.9,
+"pollsters": 5
+},
+{
+"date": "2026-11-10",
+"a": 36.76,
+"b": 60.66,
+"net": -23.9,
+"pollsters": 5
+},
+{
+"date": "2026-11-11",
+"a": 35.74,
+"b": 61.16,
+"net": -25.42,
+"pollsters": 6
+},
+{
+"date": "2026-11-12",
+"a": 36.24,
+"b": 60.98,
+"net": -24.74,
+"pollsters": 7
+},
+{
+"date": "2026-11-13",
+"a": 35.34,
+"b": 61.85,
+"net": -26.52,
+"pollsters": 8
+},
+{
+"date": "2026-11-14",
+"a": 35.34,
+"b": 61.85,
+"net": -26.52,
+"pollsters": 8
+},
+{
+"date": "2026-11-15",
+"a": 35.86,
+"b": 61.53,
+"net": -25.67,
+"pollsters": 8
+},
+{
+"date": "2026-11-16",
+"a": 36.41,
+"b": 60.62,
+"net": -24.21,
+"pollsters": 11
+},
+{
+"date": "2026-11-17",
+"a": 36.34,
+"b": 60.85,
+"net": -24.51,
+"pollsters": 10
+},
+{
+"date": "2026-11-18",
+"a": 36.3,
+"b": 60.85,
+"net": -24.54,
+"pollsters": 9
+},
+{
+"date": "2026-11-19",
+"a": 36.3,
+"b": 60.85,
+"net": -24.54,
+"pollsters": 9
+},
+{
+"date": "2026-11-20",
+"a": 36.3,
+"b": 60.85,
+"net": -24.54,
+"pollsters": 9
+},
+{
+"date": "2026-11-21",
+"a": 35.2,
+"b": 61.93,
+"net": -26.73,
+"pollsters": 10
+},
+{
+"date": "2026-11-22",
+"a": 35.62,
+"b": 61.19,
+"net": -25.57,
+"pollsters": 9
+},
+{
+"date": "2026-11-23",
+"a": 35.17,
+"b": 61.56,
+"net": -26.38,
+"pollsters": 9
+},
+{
+"date": "2026-11-24",
+"a": 35.17,
+"b": 61.56,
+"net": -26.38,
+"pollsters": 9
+},
+{
+"date": "2026-11-25",
+"a": 35.17,
+"b": 61.56,
+"net": -26.38,
+"pollsters": 9
+},
+{
+"date": "2026-11-26",
+"a": 34.97,
+"b": 61.64,
+"net": -26.67,
+"pollsters": 8
+},
+{
+"date": "2026-11-27",
+"a": 35.28,
+"b": 61.3,
+"net": -26.01,
+"pollsters": 7
+}
+],
+"last_poll": "2026-11-23",
+"n_polls": 1003,
+"window_days": 14,
+"gaps": [
+{
+"from": "2026-07-12",
+"to": "2026-08-16"
+},
+{
+"from": "2026-09-10",
+"to": "2026-10-04"
+},
+{
+"from": "2026-10-19",
+"to": "2026-11-03"
+}
+],
+"subject": "Donald Trump",
+"source": "VoteHub",
+"kind": "our_average"
+},
+"generic": {
+"current": null,
+"final": {
+"date": "2026-11-02",
+"a": 51.35,
+"b": 43.35,
+"net": 8.0,
+"pollsters": 2
+},
+"dormant": true,
+"change_30d": null,
+"series": [
+{
+"date": "2026-10-19",
+"a": 48.5,
+"b": 40.7,
+"net": 7.79,
+"pollsters": 4
+},
+{
+"date": "2026-10-20",
+"a": 48.5,
+"b": 40.7,
+"net": 7.79,
+"pollsters": 4
+},
+{
+"date": "2026-10-21",
+"a": 48.5,
+"b": 40.7,
+"net": 7.79,
+"pollsters": 4
+},
+{
+"date": "2026-10-22",
+"a": 48.09,
+"b": 40.44,
+"net": 7.66,
+"pollsters": 3
+},
+{
+"date": "2026-10-23",
+"a": 48.09,
+"b": 40.44,
+"net": 7.66,
+"pollsters": 3
+},
+{
+"date": "2026-10-24",
+"a": 48.09,
+"b": 40.44,
+"net": 7.66,
+"pollsters": 3
+},
+{
+"date": "2026-10-25",
+"a": 48.09,
+"b": 40.44,
+"net": 7.66,
+"pollsters": 3
+},
+{
+"date": "2026-10-26",
+"a": 48.09,
+"b": 40.44,
+"net": 7.66,
+"pollsters": 3
+},
+{
+"date": "2026-10-27",
+"a": 48.09,
+"b": 40.44,
+"net": 7.66,
+"pollsters": 3
+},
+{
+"date": "2026-10-28",
+"a": 47.73,
+"b": 39.35,
+"net": 8.37,
+"pollsters": 2
+},
+{
+"date": "2026-10-29",
+"a": 47.73,
+"b": 39.35,
+"net": 8.37,
+"pollsters": 2
+},
+{
+"date": "2026-10-30",
+"a": 47.73,
+"b": 39.35,
+"net": 8.37,
+"pollsters": 2
+},
+{
+"date": "2026-10-31",
+"a": 47.73,
+"b": 39.35,
+"net": 8.37,
+"pollsters": 2
+},
+{
+"date": "2026-11-01",
+"a": 44.0,
+"b": 36.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-02",
+"a": 51.35,
+"b": 43.35,
+"net": 8.0,
+"pollsters": 2
+},
+{
+"date": "2026-11-03",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-04",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-05",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-06",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-07",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-08",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-09",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-10",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-11",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-12",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-13",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-14",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-15",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-16",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-17",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-18",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-19",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-20",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-21",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-22",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-23",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-24",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-25",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-26",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+},
+{
+"date": "2026-11-27",
+"a": 52.0,
+"b": 44.0,
+"net": 8.0,
+"pollsters": 1
+}
+],
+"last_poll": "2026-11-02",
+"n_polls": 520,
+"window_days": 30,
+"gaps": [],
+"cycle": "2026",
+"source": "VoteHub",
+"kind": "our_average"
+},
+"watch": [
+{
+"id": "appdonyouac048b90",
+"type": "approval",
+"pollster": "YouGov",
+"start": "2026-11-20",
+"end": "2026-11-23",
+"n": 1623,
+"pop": "a",
+"a": 33.0,
+"b": 63.0,
+"subject": "Donald Trump",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_6RSfRkJ.pdf#page=19"
+},
+{
+"id": "appdonyoue3cb5b62",
+"type": "approval",
+"pollster": "YouGov",
+"start": "2026-11-20",
+"end": "2026-11-23",
+"n": 1360,
+"pop": "rv",
+"a": 35.0,
+"b": 63.0,
+"subject": "Donald Trump",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_6RSfRkJ.pdf#page=19"
+},
+{
+"id": "appdonmor6b7cbfe9",
+"type": "approval",
+"pollster": "Morning Consult",
+"start": "2026-11-20",
+"end": "2026-11-22",
+"n": 2201,
+"pop": "rv",
+"a": 40.0,
+"b": 57.0,
+"subject": "Donald Trump",
+"url": "https://eyokley.com/read/outlook-2026-11-23/?return=%2Fread%2F%23archive"
+},
+{
+"id": "appdoname2ee0c27a",
+"type": "approval",
+"pollster": "American Research Group",
+"start": "2026-11-16",
+"end": "2026-11-21",
+"n": 1100,
+"pop": "a",
+"a": 29.0,
+"b": 68.0,
+"subject": "Donald Trump",
+"url": "https://americanresearchgroup.com/economy#11-21-2026"
+},
+{
+"id": "appdoname6dda3669",
+"type": "approval",
+"pollster": "American Research Group",
+"start": "2026-11-16",
+"end": "2026-11-21",
+"n": 1001,
+"pop": "rv",
+"a": 30.0,
+"b": 70.0,
+"subject": "Donald Trump",
+"url": "https://americanresearchgroup.com/economy#11-21-2026"
+},
+{
+"id": "appdonrmgbb354cbc",
+"type": "approval",
+"pollster": "RMG Research",
+"start": "2026-11-09",
+"end": "2026-11-16",
+"n": 2000,
+"pop": "rv",
+"a": 39.0,
+"b": 58.0,
+"subject": "Donald Trump",
+"url": "https://napolitannews.org/jobapproval#11-16-2026"
+},
+{
+"id": "appdonyou6913201b",
+"type": "approval",
+"pollster": "YouGov",
+"start": "2026-11-13",
+"end": "2026-11-16",
+"n": 1628,
+"pop": "a",
+"a": 35.0,
+"b": 61.0,
+"subject": "Donald Trump",
+"url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econtoplines_cFBSkiP.pdf"
+},
+{
+"id": "appdonips45a4215e",
+"type": "approval",
+"pollster": "Ipsos",
+"start": "2026-11-13",
+"end": "2026-11-16",
+"n": 1521,
+"pop": "a",
+"a": 32.0,
+"b": 66.0,
+"subject": "Donald Trump",
+"url": "https://www.ipsos.com/en-us/democrats-optimistic-republicans-discouraged-after-2026-midterms"
+},
+{
+"id": "appdonyou2a1bbff1",
+"type": "approval",
+"pollster": "YouGov",
+"start": "2026-11-11",
+"end": "2026-11-16",
+"n": 1500,
+"pop": "a",
+"a": 34.0,
+"b": 63.0,
+"subject": "Donald Trump",
+"url": "https://www.winthrop.edu/winthroppoll/2026-november-winthroppoll-unitedstates-release1.aspx"
+},
+{
+"id": "appdonech181be440",
+"type": "approval",
+"pollster": "Echelon Insights",
+"start": "2026-11-12",
+"end": "2026-11-16",
+"n": 1027,
+"pop": "lv",
+"a": 36.0,
+"b": 63.0,
+"subject": "Donald Trump",
+"url": "https://echeloninsights.com/hubfs/_Media%20for%20Insights%20Blog/November%202026%20-%20Voter%20Omnibus%20Topline%20-%20External.pdf"
+},
+{
+"id": "appdoneme80339688",
+"type": "approval",
+"pollster": "Emerson College",
+"start": "2026-11-14",
+"end": "2026-11-16",
+"n": 1000,
+"pop": "rv",
+"a": 37.3,
+"b": 54.1,
+"subject": "Donald Trump",
+"url": "https://docs.google.com/spreadsheets/d/1ISaRqoYU9Tgw27qbPEZj5z7t0xrqButP/edit?gid=853284861#gid=853284861"
+},
+{
+"id": "appdonmor5d540bf2",
+"type": "approval",
+"pollster": "Morning Consult",
+"start": "2026-11-13",
+"end": "2026-11-15",
+"n": 2203,
+"pop": "rv",
+"a": 40.0,
+"b": 58.0,
+"subject": "Donald Trump",
+"url": "https://eyokley.com/read/outlook-2026-11-16"
+},
+{
+"id": "appdonver26f8445c",
+"type": "approval",
+"pollster": "Verasight",
+"start": "2026-11-11",
+"end": "2026-11-13",
+"n": 1528,
+"pop": "a",
+"a": 31.0,
+"b": 66.0,
+"subject": "Donald Trump",
+"url": "https://www.gelliottmorris.com/p/2026-11-18-november-strength-in-numbers-verasight-poll-release"
+},
+{
+"id": "appdonverd846e0e2",
+"type": "approval",
+"pollster": "Verasight",
+"start": "2026-11-11",
+"end": "2026-11-13",
+"n": 1403,
+"pop": "rv",
+"a": 32.0,
+"b": 66.0,
+"subject": "Donald Trump",
+"url": "https://www.gelliottmorris.com/p/2026-11-18-november-strength-in-numbers-verasight-poll-release"
+}
+],
+"markets": {
+"control_house": {
+"event": "CONTROLH-2026",
+"title": "Who will control the House?",
+"rows": [
+{
+"label": "Democratic Party",
+"prob": 1.0,
+"ticker": "CONTROLH-2026-D"
+},
+{
+"label": "Republican Party",
+"prob": 0.0,
+"ticker": "CONTROLH-2026-R"
+}
+],
+"settled": true,
+"url": "https://kalshi.com/markets/controlh",
+"kind": "market",
+"source": "Kalshi"
+},
+"control_senate": {
+"event": "CONTROLS-2026",
+"title": "Who will control the Senate?",
+"rows": [
+{
+"label": "Democratic Party",
+"prob": 1.0,
+"ticker": "CONTROLS-2026-D"
+},
+{
+"label": "Republican Party",
+"prob": 0.0,
+"ticker": "CONTROLS-2026-R"
+}
+],
+"settled": true,
+"url": "https://kalshi.com/markets/controls",
+"kind": "market",
+"source": "Kalshi"
+},
+"next_house": {
+"event": "CONTROLH-2028",
+"title": "2028 U.S. House winner?",
+"rows": [
+{
+"label": "Democratic party",
+"prob": 0.805,
+"ticker": "CONTROLH-2028-D"
+},
+{
+"label": "Republican party",
+"prob": 0.2,
+"ticker": "CONTROLH-2028-R"
+}
+],
+"settled": false,
+"url": "https://kalshi.com/markets/controlh",
+"kind": "market",
+"source": "Kalshi"
+},
+"next_senate": {
+"event": "CONTROLS-2028",
+"title": "2028 U.S. Senate winner?",
+"rows": [
+{
+"label": "Democratic party",
+"prob": 0.885,
+"ticker": "CONTROLS-2028-D"
+},
+{
+"label": "Republican party",
+"prob": 0.105,
+"ticker": "CONTROLS-2028-R"
+}
+],
+"settled": false,
+"url": "https://kalshi.com/markets/controls",
+"kind": "market",
+"source": "Kalshi"
+},
+"president_party": {
+"event": "KXPRESPARTY-2028",
+"title": "2028 Presidential Election winner? (Party)",
+"rows": [
+{
+"label": "Democratic party",
+"prob": 0.665,
+"ticker": "KXPRESPARTY-2028-D"
+},
+{
+"label": "Republican party",
+"prob": 0.325,
+"ticker": "KXPRESPARTY-2028-R"
+}
+],
+"settled": false,
+"url": "https://kalshi.com/markets/kxpresparty",
+"kind": "market",
+"source": "Kalshi"
+},
+"nominee_d": {
+"event": "KXPRESNOMD-28",
+"title": "2028 Democratic presidential nominee",
+"rows": [
+{
+"label": "Jon Ossoff",
+"prob": 0.225,
+"ticker": "KXPRESNOMD-28-JOSS"
+},
+{
+"label": "Alexandria Ocasio-Cortez",
+"prob": 0.165,
+"ticker": "KXPRESNOMD-28-AOC"
+},
+{
+"label": "Gavin Newsom",
+"prob": 0.115,
+"ticker": "KXPRESNOMD-28-GN"
+},
+{
+"label": "Pete Buttigieg",
+"prob": 0.0555,
+"ticker": "KXPRESNOMD-28-PB"
+},
+{
+"label": "Kamala Harris",
+"prob": 0.0495,
+"ticker": "KXPRESNOMD-28-KH"
+},
+{
+"label": "Josh Shapiro",
+"prob": 0.0475,
+"ticker": "KXPRESNOMD-28-JS"
+},
+{
+"label": "Raphael Warnock",
+"prob": 0.0395,
+"ticker": "KXPRESNOMD-28-RW"
+},
+{
+"label": "Andy Beshear",
+"prob": 0.0375,
+"ticker": "KXPRESNOMD-28-AB"
+}
+],
+"settled": false,
+"url": "https://kalshi.com/markets/kxpresnomd",
+"kind": "market",
+"source": "Kalshi"
+},
+"nominee_r": {
+"event": "KXPRESNOMR-28",
+"title": "2028 Republican presidential nominee",
+"rows": [
+{
+"label": "J.D. Vance",
+"prob": 0.315,
+"ticker": "KXPRESNOMR-28-JDV"
+},
+{
+"label": "Marco Rubio",
+"prob": 0.215,
+"ticker": "KXPRESNOMR-28-MR"
+},
+{
+"label": "Ron DeSantis",
+"prob": 0.155,
+"ticker": "KXPRESNOMR-28-RDS"
+},
+{
+"label": "Tucker Carlson",
+"prob": 0.031,
+"ticker": "KXPRESNOMR-28-TCAR"
+},
+{
+"label": "Glenn Youngkin",
+"prob": 0.0245,
+"ticker": "KXPRESNOMR-28-GY"
+},
+{
+"label": "Ted Cruz",
+"prob": 0.0245,
+"ticker": "KXPRESNOMR-28-TC"
+},
+{
+"label": "John McEntee",
+"prob": 0.0225,
+"ticker": "KXPRESNOMR-28-JMCE"
+},
+{
+"label": "Brian Kemp",
+"prob": 0.0185,
+"ticker": "KXPRESNOMR-28-BK"
+}
+],
+"settled": false,
+"url": "https://kalshi.com/markets/kxpresnomr",
+"kind": "market",
+"source": "Kalshi"
+},
+"president": {
+"event": "KXPRESPERSON-28",
+"title": "2028 U.S. Presidential Election winner?",
+"rows": [
+{
+"label": "Jon Ossoff",
+"prob": 0.165,
+"ticker": "KXPRESPERSON-28-JOSS"
+},
+{
+"label": "Alexandria Ocasio-Cortez",
+"prob": 0.115,
+"ticker": "KXPRESPERSON-28-AOCA"
+},
+{
+"label": "J.D. Vance",
+"prob": 0.115,
+"ticker": "KXPRESPERSON-28-JVAN"
+},
+{
+"label": "Marco Rubio",
+"prob": 0.095,
+"ticker": "KXPRESPERSON-28-MRUB"
+},
+{
+"label": "Gavin Newsom",
+"prob": 0.0715,
+"ticker": "KXPRESPERSON-28-GNEWS"
+},
+{
+"label": "Ron DeSantis",
+"prob": 0.0535,
+"ticker": "KXPRESPERSON-28-RDES"
+},
+{
+"label": "Kamala Harris",
+"prob": 0.0305,
+"ticker": "KXPRESPERSON-28-KHAR"
+},
+{
+"label": "Pete Buttigieg",
+"prob": 0.0295,
+"ticker": "KXPRESPERSON-28-PBUT"
+}
+],
+"settled": false,
+"url": "https://kalshi.com/markets/kxpresperson",
+"kind": "market",
+"source": "Kalshi"
+},
+"approval_market": {
+"event": "KXVHAPRPOTUS-26NOV27",
+"title": "Trump's VoteHub approval rating on Nov 27, 2026?",
+"rows": [
+{
+"label": "Below 36.0%",
+"prob": 0.0195,
+"order": -64.0
+},
+{
+"label": "36.0-36.2%",
+"prob": 0.7317,
+"order": 36.1
+},
+{
+"label": "36.3-36.5%",
+"prob": 0.2049,
+"order": 36.4
+},
+{
+"label": "36.6-36.8%",
+"prob": 0.0098,
+"order": 36.7
+},
+{
+"label": "36.9-37.1%",
+"prob": 0.0098,
+"order": 37.0
+},
+{
+"label": "37.2-37.4%",
+"prob": 0.0098,
+"order": 37.3
+},
+{
+"label": "37.5-37.7%",
+"prob": 0.0098,
+"order": 37.6
+},
+{
+"label": "Above 37.7%",
+"prob": 0.0049,
+"order": 37.7
+}
+],
+"mode": {
+"label": "36.0-36.2%",
+"prob": 0.7317,
+"order": 36.1
+},
+"url": "https://kalshi.com/markets/kxvhaprpotus",
+"kind": "market",
+"source": "Kalshi"
+},
+"senate_seats_d": {
+"at_least": 56,
+"settled": false,
+"event": "KXSENATESEATSD-27",
+"title": "How many Senate seats will Democrats hold after the 2026 election? (Directional)"
+},
+"house_won_d": {
+"at_least": 258,
+"settled": false,
+"event": "KXDHOUSEWON-26NOV03",
+"title": "How many House seats will Democrats win in the Midterms?"
+},
+"house_won_r": {
+"at_least": 174,
+"settled": false,
+"event": "KXRHOUSEWON-26NOV03",
+"title": "How many House seats will Republicans win in the Midterms?"
+}
+},
+"races": {
+"cycle": 2026,
+"total": 133,
+"settled": 131,
+"series_known": 173,
+"pending": 0,
+"map": {
+"senate": {
+"AK": [
+{
+"event": "SENATEAK-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Democratic party",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Democratic party",
+"party": "D",
+"ticker": "SENATEAK-26-D",
+"won": true,
+"pre": 0.6931,
+"now": null
+},
+{
+"name": "Republican party",
+"party": "R",
+"ticker": "SENATEAK-26-R",
+"won": false,
+"pre": 0.3069,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateak"
+}
+],
+"AL": [
+{
+"event": "SENATEAL-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Barry Moore",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Barry Moore",
+"party": "R",
+"ticker": "SENATEAL-26-R",
+"won": true,
+"pre": 0.9839,
+"now": null
+},
+{
+"name": "Everett Wess",
+"party": "D",
+"ticker": "SENATEAL-26-D",
+"won": false,
+"pre": 0.0161,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateal"
+}
+],
+"AR": [
+{
+"event": "SENATEAR-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Tom Cotton",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Tom Cotton",
+"party": "R",
+"ticker": "SENATEAR-26-R",
+"won": true,
+"pre": 0.9751,
+"now": null
+},
+{
+"name": "Hallie Shoffner",
+"party": "D",
+"ticker": "SENATEAR-26-D",
+"won": false,
+"pre": 0.0249,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatear"
+}
+],
+"CO": [
+{
+"event": "SENATECO-26",
+"settled": true,
+"winner_party": "D",
+"winner": "John Hickenlooper",
+"leader_party": "D",
+"candidates": [
+{
+"name": "John Hickenlooper",
+"party": "D",
+"ticker": "SENATECO-26-D",
+"won": true,
+"pre": 0.985,
+"now": null
+},
+{
+"name": "Mark Baisley",
+"party": "R",
+"ticker": "SENATECO-26-R",
+"won": false,
+"pre": 0.015,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateco"
+}
+],
+"DE": [
+{
+"event": "SENATEDE-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Chris Coons",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Chris Coons",
+"party": "D",
+"ticker": "SENATEDE-26-D",
+"won": true,
+"pre": 0.9905,
+"now": null
+},
+{
+"name": "Michael Katz",
+"party": "R",
+"ticker": "SENATEDE-26-R",
+"won": false,
+"pre": 0.0095,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatede"
+}
+],
+"GA": [
+{
+"event": "SENATEGA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Jon Ossoff",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Jon Ossoff",
+"party": "D",
+"ticker": "SENATEGA-26-D",
+"won": true,
+"pre": 0.9691,
+"now": null
+},
+{
+"name": "Mike Collins",
+"party": "R",
+"ticker": "SENATEGA-26-R",
+"won": false,
+"pre": 0.0309,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatega"
+}
+],
+"IA": [
+{
+"event": "SENATEIA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Josh Turek",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Josh Turek",
+"party": "D",
+"ticker": "SENATEIA-26-D",
+"won": true,
+"pre": 0.5149,
+"now": null
+},
+{
+"name": "Ashley Hinson",
+"party": "R",
+"ticker": "SENATEIA-26-R",
+"won": false,
+"pre": 0.4851,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateia"
+}
+],
+"ID": [
+{
+"event": "SENATEID-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Jim Risch",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Jim Risch",
+"party": "R",
+"ticker": "SENATEID-26-R",
+"won": true,
+"pre": 0.9563,
+"now": null
+},
+{
+"name": "Todd Achilles",
+"party": "I",
+"ticker": "SENATEID-26-TACH",
+"won": false,
+"pre": 0.0397,
+"now": null
+},
+{
+"name": "David Roth",
+"party": "D",
+"ticker": "SENATEID-26-D",
+"won": false,
+"pre": 0.004,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateid"
+}
+],
+"IL": [
+{
+"event": "SENATEIL-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Juliana Stratton",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Juliana Stratton",
+"party": "D",
+"ticker": "SENATEIL-26-D",
+"won": true,
+"pre": 0.9855,
+"now": null
+},
+{
+"name": "Don Tracy",
+"party": "R",
+"ticker": "SENATEIL-26-R",
+"won": false,
+"pre": 0.0145,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateil"
+}
+],
+"KS": [
+{
+"event": "SENATEKS-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Adam Hamilton",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Adam Hamilton",
+"party": "D",
+"ticker": "SENATEKS-26-D",
+"won": true,
+"pre": 0.6238,
+"now": null
+},
+{
+"name": "Roger Marshall",
+"party": "R",
+"ticker": "SENATEKS-26-R",
+"won": false,
+"pre": 0.3762,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateks"
+}
+],
+"LA": [
+{
+"event": "SENATELA-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Andy Barr",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Andy Barr",
+"party": "R",
+"ticker": "SENATELA-26-R",
+"won": true,
+"pre": 0.97,
+"now": null
+},
+{
+"name": "Charles Booker",
+"party": "D",
+"ticker": "SENATELA-26-D",
+"won": false,
+"pre": 0.03,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatela"
+}
+],
+"MA": [
+{
+"event": "SENATEMA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Ed Markey",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Ed Markey",
+"party": "D",
+"ticker": "SENATEMA-26-D",
+"won": true,
+"pre": 0.989,
+"now": null
+},
+{
+"name": "John Deaton",
+"party": "R",
+"ticker": "SENATEMA-26-R",
+"won": false,
+"pre": 0.011,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatema"
+}
+],
+"ME": [
+{
+"event": "SENATEME-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Troy Jackson",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Troy Jackson",
+"party": "D",
+"ticker": "SENATEME-26-D",
+"won": true,
+"pre": 0.7228,
+"now": null
+},
+{
+"name": "Susan Collins",
+"party": "R",
+"ticker": "SENATEME-26-R",
+"won": false,
+"pre": 0.2772,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateme"
+}
+],
+"MI": [
+{
+"event": "SENATEMI-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Abdul El-Sayed",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Abdul El-Sayed",
+"party": "D",
+"ticker": "SENATEMI-26-D",
+"won": true,
+"pre": 0.7941,
+"now": null
+},
+{
+"name": "Mike Rogers",
+"party": "R",
+"ticker": "SENATEMI-26-R",
+"won": false,
+"pre": 0.2059,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatemi"
+}
+],
+"MN": [
+{
+"event": "SENATEMN-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Peggy Flanagan",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Peggy Flanagan",
+"party": "D",
+"ticker": "SENATEMN-26-D",
+"won": true,
+"pre": 0.912,
+"now": null
+},
+{
+"name": "Michele Tafoya",
+"party": "R",
+"ticker": "SENATEMN-26-R",
+"won": false,
+"pre": 0.088,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatemn"
+}
+],
+"MS": [
+{
+"event": "SENATEMS-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Scott Colom",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Cindy Hyde-Smith",
+"party": "R",
+"ticker": "SENATEMS-26-R",
+"won": false,
+"pre": 0.86,
+"now": null
+},
+{
+"name": "Scott Colom",
+"party": "D",
+"ticker": "SENATEMS-26-D",
+"won": true,
+"pre": 0.14,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatems"
+}
+],
+"MT": [
+{
+"event": "SENATEMT-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Kurt Alme",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Kurt Alme",
+"party": "R",
+"ticker": "SENATEMT-26-R",
+"won": true,
+"pre": 0.8831,
+"now": null
+},
+{
+"name": "Seth Bodnar",
+"party": "I",
+"ticker": "SENATEMT-26-IND",
+"won": false,
+"pre": 0.1085,
+"now": null
+},
+{
+"name": "Alani Bankhead",
+"party": "D",
+"ticker": "SENATEMT-26-D",
+"won": false,
+"pre": 0.0084,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatemt"
+}
+],
+"NC": [
+{
+"event": "SENATENC-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Roy Cooper",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Roy Cooper",
+"party": "D",
+"ticker": "SENATENC-26-D",
+"won": true,
+"pre": 0.9731,
+"now": null
+},
+{
+"name": "Michael Whatley",
+"party": "R",
+"ticker": "SENATENC-26-R",
+"won": false,
+"pre": 0.0269,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatenc"
+}
+],
+"NE": [
+{
+"event": "SENATENE-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Pete Ricketts",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Pete Ricketts",
+"party": "R",
+"ticker": "SENATENE-26-R",
+"won": true,
+"pre": 0.6727,
+"now": null
+},
+{
+"name": "Dan Osborn",
+"party": "I",
+"ticker": "SENATENE-26-DOSB",
+"won": false,
+"pre": 0.3213,
+"now": null
+},
+{
+"name": "Cindy Burbank",
+"party": "D",
+"ticker": "SENATENE-26-D",
+"won": false,
+"pre": 0.006,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatene"
+}
+],
+"NH": [
+{
+"event": "SENATENH-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Chris Pappas",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Chris Pappas",
+"party": "D",
+"ticker": "SENATENH-26-D",
+"won": true,
+"pre": 0.9301,
+"now": null
+},
+{
+"name": "John E. Sununu",
+"party": "R",
+"ticker": "SENATENH-26-R",
+"won": false,
+"pre": 0.0699,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatenh"
+}
+],
+"NJ": [
+{
+"event": "SENATENJ-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Cory Booker",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Cory Booker",
+"party": "D",
+"ticker": "SENATENJ-26-D",
+"won": true,
+"pre": 0.982,
+"now": null
+},
+{
+"name": "Justin Murphy",
+"party": "R",
+"ticker": "SENATENJ-26-R",
+"won": false,
+"pre": 0.018,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatenj"
+}
+],
+"NM": [
+{
+"event": "SENATENM-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Ben Ray Luj\u00e1n",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Ben Ray Luj\u00e1n",
+"party": "D",
+"ticker": "SENATENM-26-D",
+"won": true,
+"pre": 0.982,
+"now": null
+},
+{
+"name": "Larry E. Marker",
+"party": "R",
+"ticker": "SENATENM-26-R",
+"won": false,
+"pre": 0.018,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatenm"
+}
+],
+"OK": [
+{
+"event": "SENATEOK-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Kevin Hern",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Kevin Hern",
+"party": "R",
+"ticker": "SENATEOK-26-R",
+"won": true,
+"pre": 0.9742,
+"now": null
+},
+{
+"name": "N\u2019Kiyla Thomas",
+"party": "D",
+"ticker": "SENATEOK-26-D",
+"won": false,
+"pre": 0.0258,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateok"
+}
+],
+"OR": [
+{
+"event": "SENATEOR-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Jeff Merkley",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Jeff Merkley",
+"party": "D",
+"ticker": "SENATEOR-26-D",
+"won": true,
+"pre": 0.986,
+"now": null
+},
+{
+"name": "David Brock Smith",
+"party": "R",
+"ticker": "SENATEOR-26-R",
+"won": false,
+"pre": 0.014,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateor"
+}
+],
+"RI": [
+{
+"event": "SENATERI-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Jack Reed",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Jack Reed",
+"party": "D",
+"ticker": "SENATERI-26-D",
+"won": true,
+"pre": 0.989,
+"now": null
+},
+{
+"name": "Raymond McKay",
+"party": "R",
+"ticker": "SENATERI-26-R",
+"won": false,
+"pre": 0.011,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateri"
+}
+],
+"SC": [
+{
+"event": "SENATESC-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Annie Andrews",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Darline Graham",
+"party": "R",
+"ticker": "SENATESC-26-R",
+"won": false,
+"pre": 0.6733,
+"now": null
+},
+{
+"name": "Annie Andrews",
+"party": "D",
+"ticker": "SENATESC-26-D",
+"won": true,
+"pre": 0.3267,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatesc"
+}
+],
+"SD": [
+{
+"event": "SENATESD-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Mike Rounds",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Mike Rounds",
+"party": "R",
+"ticker": "SENATESD-26-R",
+"won": true,
+"pre": 0.9351,
+"now": null
+},
+{
+"name": "Brian Bengs",
+"party": "I",
+"ticker": "SENATESD-26-BBEN",
+"won": false,
+"pre": 0.0595,
+"now": null
+},
+{
+"name": "Julian Beaudion",
+"party": "D",
+"ticker": "SENATESD-26-D",
+"won": false,
+"pre": 0.0055,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatesd"
+}
+],
+"TN": [
+{
+"event": "SENATETN-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Bill Hagerty",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Bill Hagerty",
+"party": "R",
+"ticker": "SENATETN-26-R",
+"won": true,
+"pre": 0.983,
+"now": null
+},
+{
+"name": "Marquita Bradshaw",
+"party": "D",
+"ticker": "SENATETN-26-D",
+"won": false,
+"pre": 0.017,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatetn"
+}
+],
+"TX": [
+{
+"event": "SENATETX-26",
+"settled": true,
+"winner_party": "D",
+"winner": "James Talarico",
+"leader_party": "D",
+"candidates": [
+{
+"name": "James Talarico",
+"party": "D",
+"ticker": "SENATETX-26-D",
+"won": true,
+"pre": 0.7327,
+"now": null
+},
+{
+"name": "Ken Paxton",
+"party": "R",
+"ticker": "SENATETX-26-R",
+"won": false,
+"pre": 0.2673,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatetx"
+}
+],
+"VA": [
+{
+"event": "SENATEVA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Mark Warner",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Mark Warner",
+"party": "D",
+"ticker": "SENATEVA-26-D",
+"won": true,
+"pre": 0.991,
+"now": null
+},
+{
+"name": "Bert Mizusawa",
+"party": "R",
+"ticker": "SENATEVA-26-R",
+"won": false,
+"pre": 0.009,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senateva"
+}
+],
+"WV": [
+{
+"event": "SENATEWV-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Shelley Moore Capito",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Shelley Moore Capito",
+"party": "R",
+"ticker": "SENATEWV-26-R",
+"won": true,
+"pre": 0.99,
+"now": null
+},
+{
+"name": "Rachel Fetty Anderson",
+"party": "D",
+"ticker": "SENATEWV-26-D",
+"won": false,
+"pre": 0.01,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatewv"
+}
+],
+"WY": [
+{
+"event": "SENATEWY-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Harriet Hageman",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Harriet Hageman",
+"party": "R",
+"ticker": "SENATEWY-26-R",
+"won": true,
+"pre": 0.9821,
+"now": null
+},
+{
+"name": "James Byrd",
+"party": "D",
+"ticker": "SENATEWY-26-D",
+"won": false,
+"pre": 0.0179,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/senatewy"
+}
+]
+},
+"governor": {
+"AK": [
+{
+"event": "KXGOVPARTYAK-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Democratic party",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Democratic party",
+"party": "D",
+"ticker": "KXGOVPARTYAK-26-D",
+"won": true,
+"pre": 0.8915,
+"now": null
+},
+{
+"name": "Republican party",
+"party": "R",
+"ticker": "KXGOVPARTYAK-26-R",
+"won": false,
+"pre": 0.1085,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/kxgovpartyak"
+}
+],
+"AL": [
+{
+"event": "GOVPARTYAL-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Tommy Tuberville",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Tommy Tuberville",
+"party": "R",
+"ticker": "GOVPARTYAL-26-R",
+"won": true,
+"pre": 0.9271,
+"now": null
+},
+{
+"name": "Doug Jones",
+"party": "D",
+"ticker": "GOVPARTYAL-26-D",
+"won": false,
+"pre": 0.0729,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyal"
+}
+],
+"AR": [
+{
+"event": "GOVPARTYAR-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Sarah Huckabee Sanders",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Sarah Huckabee Sanders",
+"party": "R",
+"ticker": "GOVPARTYAR-26-R",
+"won": true,
+"pre": 0.975,
+"now": null
+},
+{
+"name": "Fred Love",
+"party": "D",
+"ticker": "GOVPARTYAR-26-D",
+"won": false,
+"pre": 0.025,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyar"
+}
+],
+"AZ": [
+{
+"event": "GOVPARTYAZ-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Katie Hobbs",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Katie Hobbs",
+"party": "D",
+"ticker": "GOVPARTYAZ-26-D",
+"won": true,
+"pre": 0.9202,
+"now": null
+},
+{
+"name": "Andy Biggs",
+"party": "R",
+"ticker": "GOVPARTYAZ-26-R",
+"won": false,
+"pre": 0.0798,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyaz"
+}
+],
+"CA": [
+{
+"event": "GOVPARTYCA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Xavier Becerra",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Xavier Becerra",
+"party": "D",
+"ticker": "GOVPARTYCA-26-D",
+"won": true,
+"pre": 0.9711,
+"now": null
+},
+{
+"name": "Steve Hilton",
+"party": "R",
+"ticker": "GOVPARTYCA-26-R",
+"won": false,
+"pre": 0.0289,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyca"
+}
+],
+"CO": [
+{
+"event": "GOVPARTYCO-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Phil Weiser",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Phil Weiser",
+"party": "D",
+"ticker": "GOVPARTYCO-26-D",
+"won": true,
+"pre": 0.9751,
+"now": null
+},
+{
+"name": "Victor Marx",
+"party": "R",
+"ticker": "GOVPARTYCO-26-R",
+"won": false,
+"pre": 0.0249,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyco"
+}
+],
+"CT": [
+{
+"event": "GOVPARTYCT-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Ned Lamont",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Ned Lamont",
+"party": "D",
+"ticker": "GOVPARTYCT-26-D",
+"won": true,
+"pre": 0.9791,
+"now": null
+},
+{
+"name": "Ryan Fazio",
+"party": "R",
+"ticker": "GOVPARTYCT-26-R",
+"won": false,
+"pre": 0.0209,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyct"
+}
+],
+"FL": [
+{
+"event": "GOVPARTYFL-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Byron Donalds",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Byron Donalds",
+"party": "R",
+"ticker": "GOVPARTYFL-26-R",
+"won": true,
+"pre": 0.63,
+"now": null
+},
+{
+"name": "David Jolly",
+"party": "D",
+"ticker": "GOVPARTYFL-26-D",
+"won": false,
+"pre": 0.37,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyfl"
+}
+],
+"GA": [
+{
+"event": "GOVPARTYGA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Keisha Lance Bottoms",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Keisha Lance Bottoms",
+"party": "D",
+"ticker": "GOVPARTYGA-26-D",
+"won": true,
+"pre": 0.7129,
+"now": null
+},
+{
+"name": "Rick Jackson",
+"party": "R",
+"ticker": "GOVPARTYGA-26-R",
+"won": false,
+"pre": 0.2871,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyga"
+}
+],
+"HI": [
+{
+"event": "GOVPARTYHI-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Josh Green",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Josh Green",
+"party": "D",
+"ticker": "GOVPARTYHI-26-D",
+"won": true,
+"pre": 0.9741,
+"now": null
+},
+{
+"name": "Gary Cordery",
+"party": "R",
+"ticker": "GOVPARTYHI-26-R",
+"won": false,
+"pre": 0.0259,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyhi"
+}
+],
+"IA": [
+{
+"event": "GOVPARTYIA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Rob Sand",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Rob Sand",
+"party": "D",
+"ticker": "GOVPARTYIA-26-D",
+"won": true,
+"pre": 0.87,
+"now": null
+},
+{
+"name": "Zach Lahn",
+"party": "R",
+"ticker": "GOVPARTYIA-26-R",
+"won": false,
+"pre": 0.13,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyia"
+}
+],
+"ID": [
+{
+"event": "GOVPARTYID-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Brad Little",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Brad Little",
+"party": "R",
+"ticker": "GOVPARTYID-26-R",
+"won": true,
+"pre": 0.9815,
+"now": null
+},
+{
+"name": "Terri Pickens",
+"party": "D",
+"ticker": "GOVPARTYID-26-D",
+"won": false,
+"pre": 0.0185,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyid"
+}
+],
+"IL": [
+{
+"event": "GOVPARTYIL-26",
+"settled": true,
+"winner_party": "D",
+"winner": "JB Pritzker",
+"leader_party": "D",
+"candidates": [
+{
+"name": "JB Pritzker",
+"party": "D",
+"ticker": "GOVPARTYIL-26-D",
+"won": true,
+"pre": 0.978,
+"now": null
+},
+{
+"name": "Darren Bailey",
+"party": "R",
+"ticker": "GOVPARTYIL-26-R",
+"won": false,
+"pre": 0.022,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyil"
+}
+],
+"MA": [
+{
+"event": "GOVPARTYMA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Maura Healey",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Maura Healey",
+"party": "D",
+"ticker": "GOVPARTYMA-26-D",
+"won": true,
+"pre": 0.981,
+"now": null
+},
+{
+"name": "Mike Minogue",
+"party": "R",
+"ticker": "GOVPARTYMA-26-R",
+"won": false,
+"pre": 0.019,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyma"
+}
+],
+"MD": [
+{
+"event": "GOVPARTYMD-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Wes Moore",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Wes Moore",
+"party": "D",
+"ticker": "GOVPARTYMD-26-D",
+"won": true,
+"pre": 0.987,
+"now": null
+},
+{
+"name": "Dan Cox",
+"party": "R",
+"ticker": "GOVPARTYMD-26-R",
+"won": false,
+"pre": 0.013,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartymd"
+}
+],
+"ME": [
+{
+"event": "GOVPARTYME-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Hannah Pingree",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Hannah Pingree",
+"party": "D",
+"ticker": "GOVPARTYME-26-D",
+"won": true,
+"pre": 0.9593,
+"now": null
+},
+{
+"name": "Robert Charles",
+"party": "R",
+"ticker": "GOVPARTYME-26-R",
+"won": false,
+"pre": 0.0358,
+"now": null
+},
+{
+"name": "Rick Bennett",
+"party": "I",
+"ticker": "GOVPARTYME-26-RBEN",
+"won": false,
+"pre": 0.005,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyme"
+}
+],
+"MI": [
+{
+"event": "GOVPARTYMI-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Jocelyn Benson",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Jocelyn Benson",
+"party": "D",
+"ticker": "GOVPARTYMI-26-D",
+"won": true,
+"pre": 0.9418,
+"now": null
+},
+{
+"name": "John James",
+"party": "R",
+"ticker": "GOVPARTYMI-26-R",
+"won": false,
+"pre": 0.0577,
+"now": null
+},
+{
+"name": "Mike Duggan",
+"party": "I",
+"ticker": "GOVPARTYMI-26-MD",
+"won": false,
+"pre": 0.0005,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartymi"
+}
+],
+"MN": [
+{
+"event": "GOVPARTYMN-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Amy Klobuchar",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Amy Klobuchar",
+"party": "D",
+"ticker": "GOVPARTYMN-26-D",
+"won": true,
+"pre": 0.9641,
+"now": null
+},
+{
+"name": "Lisa Demuth",
+"party": "R",
+"ticker": "GOVPARTYMN-26-R",
+"won": false,
+"pre": 0.0359,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartymn"
+}
+],
+"NE": [
+{
+"event": "GOVPARTYNE-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Jim Pillen",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Jim Pillen",
+"party": "R",
+"ticker": "GOVPARTYNE-26-R",
+"won": true,
+"pre": 0.8911,
+"now": null
+},
+{
+"name": "Lynne Walz",
+"party": "D",
+"ticker": "GOVPARTYNE-26-D",
+"won": false,
+"pre": 0.1089,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyne"
+}
+],
+"NM": [
+{
+"event": "GOVPARTYNM-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Deb Haaland",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Deb Haaland",
+"party": "D",
+"ticker": "GOVPARTYNM-26-D",
+"won": true,
+"pre": 0.9452,
+"now": null
+},
+{
+"name": "Greggory D. Hull",
+"party": "R",
+"ticker": "GOVPARTYNM-26-R",
+"won": false,
+"pre": 0.0548,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartynm"
+}
+],
+"NV": [
+{
+"event": "GOVPARTYNV-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Aaron Ford",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Aaron Ford",
+"party": "D",
+"ticker": "GOVPARTYNV-26-D",
+"won": true,
+"pre": 0.75,
+"now": null
+},
+{
+"name": "Joe Lombardo",
+"party": "R",
+"ticker": "GOVPARTYNV-26-R",
+"won": false,
+"pre": 0.25,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartynv"
+}
+],
+"NY": [
+{
+"event": "GOVPARTYNY-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Kathy Hochul",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Kathy Hochul",
+"party": "D",
+"ticker": "GOVPARTYNY-26-D",
+"won": true,
+"pre": 0.957,
+"now": null
+},
+{
+"name": "Bruce Blakeman",
+"party": "R",
+"ticker": "GOVPARTYNY-26-R",
+"won": false,
+"pre": 0.043,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyny"
+}
+],
+"OH": [
+{
+"event": "GOVPARTYOH-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Amy Acton",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Amy Acton",
+"party": "D",
+"ticker": "GOVPARTYOH-26-D",
+"won": true,
+"pre": 0.8218,
+"now": null
+},
+{
+"name": "Vivek Ramaswamy",
+"party": "R",
+"ticker": "GOVPARTYOH-26-R",
+"won": false,
+"pre": 0.1782,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyoh"
+}
+],
+"OK": [
+{
+"event": "GOVPARTYOK-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Mike Mazzei",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Mike Mazzei",
+"party": "R",
+"ticker": "GOVPARTYOK-26-R",
+"won": true,
+"pre": 0.895,
+"now": null
+},
+{
+"name": "Cyndi Munson",
+"party": "D",
+"ticker": "GOVPARTYOK-26-D",
+"won": false,
+"pre": 0.105,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyok"
+}
+],
+"OR": [
+{
+"event": "GOVPARTYOR-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Tina Kotek",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Tina Kotek",
+"party": "D",
+"ticker": "GOVPARTYOR-26-D",
+"won": true,
+"pre": 0.8317,
+"now": null
+},
+{
+"name": "Christine Drazan",
+"party": "R",
+"ticker": "GOVPARTYOR-26-R",
+"won": false,
+"pre": 0.1683,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyor"
+}
+],
+"PA": [
+{
+"event": "GOVPARTYPA-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Josh Shapiro",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Josh Shapiro",
+"party": "D",
+"ticker": "GOVPARTYPA-26-D",
+"won": true,
+"pre": 0.985,
+"now": null
+},
+{
+"name": "Stacy Garrity",
+"party": "R",
+"ticker": "GOVPARTYPA-26-R",
+"won": false,
+"pre": 0.015,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartypa"
+}
+],
+"RI": [
+{
+"event": "GOVPARTYRI-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Helena Foulkes",
+"leader_party": "D",
+"candidates": [
+{
+"name": "Helena Foulkes",
+"party": "D",
+"ticker": "GOVPARTYRI-26-D",
+"won": true,
+"pre": 0.9654,
+"now": null
+},
+{
+"name": "Ken Block",
+"party": "I",
+"ticker": "GOVPARTYRI-26-KBLO",
+"won": false,
+"pre": 0.0296,
+"now": null
+},
+{
+"name": "Aaron Guckian",
+"party": "R",
+"ticker": "GOVPARTYRI-26-R",
+"won": false,
+"pre": 0.0049,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyri"
+}
+],
+"SC": [
+{
+"event": "GOVPARTYSC-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Alan Wilson",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Alan Wilson",
+"party": "R",
+"ticker": "GOVPARTYSC-26-R",
+"won": true,
+"pre": 0.9405,
+"now": null
+},
+{
+"name": "Jermaine Johnson",
+"party": "D",
+"ticker": "GOVPARTYSC-26-D",
+"won": false,
+"pre": 0.0595,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartysc"
+}
+],
+"SD": [
+{
+"event": "GOVPARTYSD-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Larry Rhoden",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Larry Rhoden",
+"party": "R",
+"ticker": "GOVPARTYSD-26-R",
+"won": true,
+"pre": 0.982,
+"now": null
+},
+{
+"name": "Dan Ahlers",
+"party": "D",
+"ticker": "GOVPARTYSD-26-D",
+"won": false,
+"pre": 0.018,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartysd"
+}
+],
+"TN": [
+{
+"event": "GOVPARTYTN-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Marsha Blackburn",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Marsha Blackburn",
+"party": "R",
+"ticker": "GOVPARTYTN-26-R",
+"won": true,
+"pre": 0.9353,
+"now": null
+},
+{
+"name": "Jerri Green",
+"party": "D",
+"ticker": "GOVPARTYTN-26-D",
+"won": false,
+"pre": 0.0597,
+"now": null
+},
+{
+"name": "David Hatley",
+"party": "I",
+"ticker": "GOVPARTYTN-26-DHAT",
+"won": false,
+"pre": 0.005,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartytn"
+}
+],
+"TX": [
+{
+"event": "GOVPARTYTX-26",
+"settled": true,
+"winner_party": "D",
+"winner": "Gina Hinojosa",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Greg Abbott",
+"party": "R",
+"ticker": "GOVPARTYTX-26-R",
+"won": false,
+"pre": 0.604,
+"now": null
+},
+{
+"name": "Gina Hinojosa",
+"party": "D",
+"ticker": "GOVPARTYTX-26-D",
+"won": true,
+"pre": 0.396,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartytx"
+}
+],
+"VT": [
+{
+"event": "GOVPARTYVT-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Phil Scott",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Phil Scott",
+"party": "R",
+"ticker": "GOVPARTYVT-26-R",
+"won": true,
+"pre": 0.67,
+"now": null
+},
+{
+"name": "Amanda Janoo",
+"party": "D",
+"ticker": "GOVPARTYVT-26-D",
+"won": false,
+"pre": 0.33,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartyvt"
+}
+],
+"WI": [
+{
+"event": "GOVPARTYWI-26",
+"settled": true,
+"winner_party": "D",
+"winner": "David Crowley",
+"leader_party": "D",
+"candidates": [
+{
+"name": "David Crowley",
+"party": "D",
+"ticker": "GOVPARTYWI-26-D",
+"won": true,
+"pre": 0.8515,
+"now": null
+},
+{
+"name": "Tom Tiffany",
+"party": "R",
+"ticker": "GOVPARTYWI-26-R",
+"won": false,
+"pre": 0.1485,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartywi"
+}
+],
+"WY": [
+{
+"event": "GOVPARTYWY-26",
+"settled": true,
+"winner_party": "R",
+"winner": "Eric Barlow",
+"leader_party": "R",
+"candidates": [
+{
+"name": "Eric Barlow",
+"party": "R",
+"ticker": "GOVPARTYWY-26-R",
+"won": true,
+"pre": 0.99,
+"now": null
+},
+{
+"name": "Kenneth Casner",
+"party": "D",
+"ticker": "GOVPARTYWY-26-D",
+"won": false,
+"pre": 0.01,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/govpartywy"
+}
+]
+}
+},
+"house": [
+{
+"series": "HOUSEAKAL",
+"event": "HOUSEAKAL-26",
+"kind": "house",
+"state": "AK",
+"district": "AL",
+"title": "Alaska House winner?",
+"settled": true,
+"winner_party": "R",
+"candidates": [
+{
+"name": "Nick Begich III",
+"party": "R",
+"ticker": "HOUSEAKAL-26-R",
+"won": true,
+"pre": 0.7792,
+"now": null
+},
+{
+"name": "Bill Hill",
+"party": "I",
+"ticker": "HOUSEAKAL-26-BHIL",
+"won": false,
+"pre": 0.2134,
+"now": null
+},
+{
+"name": "Eric Hafner",
+"party": "D",
+"ticker": "HOUSEAKAL-26-D",
+"won": false,
+"pre": 0.0074,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseakal"
+},
+{
+"series": "HOUSEAZ1",
+"event": "HOUSEAZ1-26",
+"kind": "house",
+"state": "AZ",
+"district": "1",
+"title": "AZ-01 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Amish Shah",
+"party": "D",
+"ticker": "HOUSEAZ1-26-D",
+"won": true,
+"pre": 0.79,
+"now": null
+},
+{
+"name": "Jay Feely",
+"party": "R",
+"ticker": "HOUSEAZ1-26-R",
+"won": false,
+"pre": 0.21,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseaz1"
+},
+{
+"series": "HOUSEAZ2",
+"event": "HOUSEAZ2-26",
+"kind": "house",
+"state": "AZ",
+"district": "2",
+"title": "AZ-02 House winner?",
+"settled": true,
+"winner_party": "R",
+"candidates": [
+{
+"name": "Eli Crane",
+"party": "R",
+"ticker": "HOUSEAZ2-26-R",
+"won": true,
+"pre": 0.5588,
+"now": null
+},
+{
+"name": "Jonathan Nez",
+"party": "D",
+"ticker": "HOUSEAZ2-26-D",
+"won": false,
+"pre": 0.4412,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseaz2"
+},
+{
+"series": "HOUSEAZ6",
+"event": "HOUSEAZ6-26",
+"kind": "house",
+"state": "AZ",
+"district": "6",
+"title": "AZ-06 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "JoAnna Mendoza",
+"party": "D",
+"ticker": "HOUSEAZ6-26-D",
+"won": true,
+"pre": 0.9154,
+"now": null
+},
+{
+"name": "Juan Ciscomani",
+"party": "R",
+"ticker": "HOUSEAZ6-26-R",
+"won": false,
+"pre": 0.0846,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseaz6"
+},
+{
+"series": "HOUSECA13",
+"event": "HOUSECA13-26",
+"kind": "house",
+"state": "CA",
+"district": "13",
+"title": "CA-13 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Adam Gray",
+"party": "D",
+"ticker": "HOUSECA13-26-D",
+"won": true,
+"pre": 0.9342,
+"now": null
+},
+{
+"name": "Kevin Lincoln",
+"party": "R",
+"ticker": "HOUSECA13-26-R",
+"won": false,
+"pre": 0.0658,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca13"
+},
+{
+"series": "HOUSECA21",
+"event": "HOUSECA21-26",
+"kind": "house",
+"state": "CA",
+"district": "21",
+"title": "CA-21 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Jim Costa",
+"party": "D",
+"ticker": "HOUSECA21-26-D",
+"won": true,
+"pre": 0.9689,
+"now": null
+},
+{
+"name": "Kyle Kirkland",
+"party": "R",
+"ticker": "HOUSECA21-26-R",
+"won": false,
+"pre": 0.0311,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca21"
+},
+{
+"series": "HOUSECA22",
+"event": "HOUSECA22-26",
+"kind": "house",
+"state": "CA",
+"district": "22",
+"title": "CA-22 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Randy Villegas",
+"party": "D",
+"ticker": "HOUSECA22-26-D",
+"won": true,
+"pre": 0.9234,
+"now": null
+},
+{
+"name": "David Valadao",
+"party": "R",
+"ticker": "HOUSECA22-26-R",
+"won": false,
+"pre": 0.0766,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca22"
+},
+{
+"series": "HOUSECA27",
+"event": "HOUSECA27-26",
+"kind": "house",
+"state": "CA",
+"district": "27",
+"title": "CA-27 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "George Whitesides",
+"party": "D",
+"ticker": "HOUSECA27-26-D",
+"won": true,
+"pre": 0.9874,
+"now": null
+},
+{
+"name": "Jason Gibbs",
+"party": "R",
+"ticker": "HOUSECA27-26-R",
+"won": false,
+"pre": 0.0126,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca27"
+},
+{
+"series": "HOUSECA3",
+"event": "HOUSECA3-26",
+"kind": "house",
+"state": "CA",
+"district": "3",
+"title": "CA-03 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Ami Bera",
+"party": "D",
+"ticker": "HOUSECA3-26-D",
+"won": true,
+"pre": 0.9704,
+"now": null
+},
+{
+"name": "Robb Tucker",
+"party": "R",
+"ticker": "HOUSECA3-26-R",
+"won": false,
+"pre": 0.0296,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca3"
+},
+{
+"series": "HOUSECA40",
+"event": "HOUSECA40-26",
+"kind": "house",
+"state": "CA",
+"district": "40",
+"title": "CA-40 House winner?",
+"settled": false,
+"winner_party": null,
+"candidates": [],
+"url": "https://kalshi.com/markets/houseca40"
+},
+{
+"series": "HOUSECA41",
+"event": "HOUSECA41-26",
+"kind": "house",
+"state": "CA",
+"district": "41",
+"title": "CA-41 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Linda S\u00e1nchez",
+"party": "D",
+"ticker": "HOUSECA41-26-D",
+"won": true,
+"pre": 0.9859,
+"now": null
+},
+{
+"name": "Mitch Clemmons",
+"party": "R",
+"ticker": "HOUSECA41-26-R",
+"won": false,
+"pre": 0.0141,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca41"
+},
+{
+"series": "HOUSECA45",
+"event": "HOUSECA45-26",
+"kind": "house",
+"state": "CA",
+"district": "45",
+"title": "CA-45 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Derek Tran",
+"party": "D",
+"ticker": "HOUSECA45-26-D",
+"won": true,
+"pre": 0.9332,
+"now": null
+},
+{
+"name": "Chuong Vo",
+"party": "R",
+"ticker": "HOUSECA45-26-R",
+"won": false,
+"pre": 0.0668,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca45"
+},
+{
+"series": "HOUSECA47",
+"event": "HOUSECA47-26",
+"kind": "house",
+"state": "CA",
+"district": "47",
+"title": "CA-47 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Dave Min",
+"party": "D",
+"ticker": "HOUSECA47-26-D",
+"won": true,
+"pre": 0.9773,
+"now": null
+},
+{
+"name": "Jenny Le Roux",
+"party": "R",
+"ticker": "HOUSECA47-26-R",
+"won": false,
+"pre": 0.0227,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca47"
+},
+{
+"series": "HOUSECA49",
+"event": "HOUSECA49-26",
+"kind": "house",
+"state": "CA",
+"district": "49",
+"title": "CA-49 House winner?",
+"settled": true,
+"winner_party": "D",
+"candidates": [
+{
+"name": "Mike Levin",
+"party": "D",
+"ticker": "HOUSECA49-26-D",
+"won": true,
+"pre": 0.9909,
+"now": null
+},
+{
+"name": "Armen Kurdian",
+"party": "R",
+"ticker": "HOUSECA49-26-R",
+"won": false,
+"pre": 0.0091,
+"now": null
+}
+],
+"url": "https://kalshi.com/markets/houseca49"
+}
+],
+"record": {
+"all": {
+"n": 131,
+"favorite_won": 0.9695,
+"brier": 0.0801,
+"logloss": 0.1583
+},
+"competitive": {
+"n": 32,
+"favorite_won": 0.9062,
+"brier": 0.2588,
+"logloss": 0.4307
+},
+"buckets": [
+{
+"lo": 0.5,
+"hi": 0.6,
+"n": 7,
+"priced": 0.5599,
+"won": 0.8571
+},
+{
+"lo": 0.6,
+"hi": 0.7,
+"n": 11,
+"priced": 0.651,
+"won": 0.8182
+},
+{
+"lo": 0.7,
+"hi": 0.8,
+"n": 9,
+"priced": 0.7572,
+"won": 1.0
+},
+{
+"lo": 0.8,
+"hi": 0.9,
+"n": 19,
+"priced": 0.8655,
+"won": 0.9474
+},
+{
+"lo": 0.9,
+"hi": 1.0,
+"n": 85,
+"priced": 0.9622,
+"won": 1.0
+}
+],
+"upsets": [
+{
+"series": "SENATEMS",
+"kind": "senate",
+"state": "MS",
+"district": null,
+"winner": "Scott Colom",
+"party": "D",
+"pre": 0.14
+},
+{
+"series": "SENATESC",
+"kind": "senate",
+"state": "SC",
+"district": null,
+"winner": "Annie Andrews",
+"party": "D",
+"pre": 0.3267
+},
+{
+"series": "GOVPARTYTX",
+"kind": "governor",
+"state": "TX",
+"district": null,
+"winner": "Gina Hinojosa",
+"party": "D",
+"pre": 0.396
+},
+{
+"series": "HOUSECO3",
+"kind": "house",
+"state": "CO",
+"district": "3",
+"winner": "Jeff Hurd",
+"party": "R",
+"pre": 0.401
+}
+],
+"unscored": 0,
+"cutoff": 1793700000
+}
+}
+},
+"errors": {},
+"sources": {
+"polls": "VoteHub",
+"markets": "Kalshi"
+}
+}
