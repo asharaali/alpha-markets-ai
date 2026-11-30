@@ -11,6 +11,10 @@ export interface BoardCard {
   price: number; hit: number; raw_hit: number; market_prob: number | null; edge_cents: number;
   max_entry_price: number; robust: boolean; reasons: string[]; missing: string[]; warnings: string[];
   evidence: CardEvidence; stake: number; contracts: number; model_version: string | null;
+  /** Which limit bound the stake ("per-trade cap", "daily cap", ...), or null if Kelly alone. */
+  capped_by: string | null;
+  /** How the stake was sized, or why it is zero. */
+  sizing_note: string;
   trade: { url: string; in_app: boolean };
 }
 

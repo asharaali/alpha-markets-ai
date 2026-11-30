@@ -24,7 +24,9 @@ export function TradeCard({ card, onTrade }: { card: BoardCard; onTrade: (c: Boa
         <span>{ev.reason}</span>
         {ev.roi_after_fees != null && <span className="num"> · ROI after fees {(ev.roi_after_fees * 100).toFixed(1)}%</span>}
         <span className="num"> · max entry {cents(card.max_entry_price)}</span>
-        {card.stake > 0 ? <span className="num"> · stake ${card.stake.toFixed(0)}</span> : <span> · no stake until proven</span>}
+        {card.stake > 0
+          ? <span className="num" title={card.sizing_note}> · stake ${card.stake.toFixed(2)} ({card.contracts} contracts){card.capped_by ? ` · ${card.capped_by}` : ""}</span>
+          : <span> · {ev.state === "PROVEN" ? `no stake: ${card.sizing_note}` : "no stake until proven"}</span>}
       </p>
       {card.missing.length > 0 && <p className="missing">{card.missing.join(" ")}</p>}
       <button className="trade-btn" onClick={() => onTrade(card)}>TRADE</button>

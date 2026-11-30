@@ -8,14 +8,16 @@ const base: BoardCard = {
   reasons: ["QB injury not priced", "line moved 2 pts our way"], missing: [], warnings: [],
   evidence: { state: "PROVEN", calls: 212, clusters: 60, reason: "Beats the market on 60 games.",
     model_log_loss: 0.6, market_log_loss: 0.62, roi_after_fees: 0.04 },
-  stake: 40, contracts: 100, model_version: "v9",
+  stake: 25, contracts: 100, model_version: "v9", capped_by: "per-trade cap",
+  sizing_note: "25% Kelly on the calibrated hit % (full Kelly 12.0% of bankroll)",
   trade: { url: "https://kalshi.com/markets/kxnflgame", in_app: false },
 };
 
 export const card = (over: Partial<BoardCard> = {}): BoardCard => ({ ...base, ...over });
 
 export const watching = (id: string, matchup: string): BoardCard => card({
-  id, matchup, ticker: `KX-${id}`, stake: 0, edge_cents: 2.1,
+  id, matchup, ticker: `KX-${id}`, stake: 0, contracts: 0, capped_by: null, edge_cents: 2.1,
+  sizing_note: "No stake until this kind of bet is PROVEN.",
   evidence: { ...base.evidence, state: "WATCHING", calls: 14, clusters: 14, reason: "Only 14 games settled (needs 40)." },
 });
 

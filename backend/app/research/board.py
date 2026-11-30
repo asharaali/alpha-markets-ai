@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from typing import Any, Dict, Iterable, List, Optional
 
+from app.config import settings
 from app.research.calibration import Calibrator
 from app.research.evidence import Evidence
 from app.risk import fees
+from app.risk.bankroll import RiskSettings
+from app.strategies import pricing
 from app.strategies.recommendation import Recommendation
 
 BOARD_STRATEGY = "ensemble"     # board cards come from the ensemble's signals
@@ -22,8 +25,31 @@ def _evidence_dict(e: Optional[Evidence]) -> Dict[str, Any]:
             "roi_after_fees": e.roi_after_fees}
 
 
+def _size(hit: float, price: float, fee_each: float, risk: Optional[RiskSettings]):
+    """Fractional Kelly on the calibrated hit at the after-fee price, capped per trade.
+    Returns (stake, capped_by, note)."""
+    if risk is None or risk.bankroll <= 0 or price <= 0:
+        return 0.0, None, "No bankroll set."
+    full = pricing.kelly_fraction(hit, price + fee_each)
+    if full <= 0:
+        return 0.0, None, "Kelly at the calibrated hit % says not to bet this."
+    stake = risk.bankroll * full * risk.kelly_fraction
+    note = f"{risk.kelly_fraction:.0%} Kelly on the calibrated hit % (full Kelly {full:.1%} of bankroll)"
+    capped_by = None
+    for name, limit in (("per-bet % of bankroll", risk.bankroll * risk.max_stake_pct),
+                        ("per-trade cap", settings.HARD_MAX_STAKE)):
+        if limit < stake:
+            stake, capped_by = limit, name
+    return stake, capped_by, note
+
+
+def _contracts(stake: float, price: float) -> int:
+    return int(stake / price + 1e-9) if price > 0 else 0
+
+
 def to_board_card(card: Recommendation, *, evidence: Optional[Evidence],
-                  calibrator: Optional[Calibrator], live_allowed: bool) -> Dict[str, Any]:
+                  calibrator: Optional[Calibrator], live_allowed: bool,
+                  risk: Optional[RiskSettings] = None) -> Dict[str, Any]:
     price = float(card.cost)
     cal = calibrator or Calibrator()
     if card.side == "no":       # calibrators are fit on P(YES): calibrate the YES side, then flip
@@ -34,6 +60,11 @@ def to_board_card(card: Recommendation, *, evidence: Optional[Evidence],
     contracts = max(int(card.contracts or 0), 1)
     fee_each = fees.trading_fee(contracts=contracts, price=price) / contracts
     ev = _evidence_dict(evidence)
+    if ev["state"] == "PROVEN":
+        stake, capped_by, sizing_note = _size(hit, price, fee_each, risk)
+    else:
+        stake, capped_by, sizing_note = 0.0, None, "No stake until this kind of bet is PROVEN."
+    stake = round(stake, 2)
     series = (card.ticker or "").split("-")[0]
     return {
         "id": card.recommendation_id, "venue": "kalshi", "ticker": card.ticker, "series": series,
@@ -46,15 +77,16 @@ def to_board_card(card: Recommendation, *, evidence: Optional[Evidence],
         "max_entry_price": card.max_entry_price, "robust": card.robust,
         "reasons": list(card.supporting), "missing": list(card.missing), "warnings": list(card.warnings),
         "evidence": ev,
-        "stake": card.recommended_stake if ev["state"] == "PROVEN" else 0,
-        "contracts": card.contracts, "model_version": card.model_version,
+        "stake": stake, "contracts": _contracts(stake, price),
+        "capped_by": capped_by, "sizing_note": sizing_note, "model_version": card.model_version,
         "trade": {"url": f"https://kalshi.com/markets/{series.lower()}", "in_app": bool(live_allowed)},
     }
 
 
 def assemble(cards: Iterable[Recommendation], *, evidence: Dict, calibrators: Dict,
-             live_allowed: bool) -> List[Dict[str, Any]]:
-    """Board cards, one per ticker+side (best edge kept), positive edge only, best first."""
+             live_allowed: bool, risk: Optional[RiskSettings] = None) -> List[Dict[str, Any]]:
+    """Board cards, one per ticker+side (best edge kept), positive edge only, best first.
+    Stakes are trimmed best edge first so the board's total never exceeds the daily cap."""
     best: Dict[str, Dict[str, Any]] = {}
     for c in cards:
         side = "no" if c.side == "no" else "yes"
@@ -62,9 +94,17 @@ def assemble(cards: Iterable[Recommendation], *, evidence: Dict, calibrators: Di
         # and to_board_card complements it for NO cards.
         b = to_board_card(c, evidence=evidence.get((BOARD_STRATEGY, c.market_type, side)),
                           calibrator=calibrators.get((BOARD_STRATEGY, c.market_type, "yes")),
-                          live_allowed=live_allowed)
+                          live_allowed=live_allowed, risk=risk)
         key = f"{b['ticker']}|{b['side']}"
         if key not in best or b["edge_cents"] > best[key]["edge_cents"]:
             best[key] = b
-    return sorted((b for b in best.values() if b["edge_cents"] > 0),
-                  key=lambda b: -b["edge_cents"])
+    out = sorted((b for b in best.values() if b["edge_cents"] > 0),
+                 key=lambda b: -b["edge_cents"])
+    left = settings.HARD_DAILY_CAP
+    for b in out:
+        if b["stake"] > left:
+            b["stake"] = round(max(left, 0.0), 2)
+            b["contracts"] = _contracts(b["stake"], b["price"])
+            b["capped_by"] = "daily cap"
+        left -= b["stake"]
+    return out

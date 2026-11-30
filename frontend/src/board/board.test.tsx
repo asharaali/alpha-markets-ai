@@ -32,6 +32,14 @@ describe("Trade Board", () => {
     expect(screen.getByText("QB injury not priced · line moved 2 pts our way")).toBeInTheDocument();
   });
 
+  it("shows the stake with its contracts and the cap that bound it, or why a proven card has none", async () => {
+    stubFetch({ "/api/board": [200, board([card(), card({ id: "c2", ticker: "KX-2", matchup: "Jets at Bills", stake: 0, contracts: 0,
+      capped_by: null, sizing_note: "Kelly at the calibrated hit % says not to bet this." })])] });
+    renderBoard();
+    expect(await screen.findByText(/stake \$25\.00 \(100 contracts\) · per-trade cap/)).toBeInTheDocument();
+    expect(screen.getByText(/no stake: Kelly at the calibrated hit % says not to bet this\./)).toBeInTheDocument();
+  });
+
   it("hosted: TRADE opens the venue and offers to log the trade in the journal", async () => {
     const open = vi.fn();
     vi.stubGlobal("open", open);

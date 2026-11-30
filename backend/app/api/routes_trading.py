@@ -499,8 +499,9 @@ async def board_payload(user):
     analysis = await engine.cached_analysis()
     value_cards, likely_cards = await build_cards(analysis, user)
     ev_map, cal_map = await evidence.load()       # computed out of process (GIL)
+    risk = (await execution.live_risk(user))[0] if user else None
     cards = board_mod.assemble(value_cards + likely_cards, evidence=ev_map, calibrators=cal_map,
-                               live_allowed=live_trading_available(user)[0])
+                               live_allowed=live_trading_available(user)[0], risk=risk)
     counts = {s: sum(1 for c in cards if c["evidence"]["state"] == s)
               for s in ("PROVEN", "WATCHING", "FAILING")}
     return {

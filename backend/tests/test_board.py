@@ -6,10 +6,13 @@ from fastapi.testclient import TestClient
 
 from app import auth
 from app.main import app
-from app.research.board import to_board_card
+from app.config import settings
+from app.research.board import assemble, to_board_card
 from app.research.calibration import Calibrator
 from app.research.evidence import Evidence
 from app.risk import fees
+from app.risk.bankroll import RiskSettings
+from app.strategies import pricing
 from app.strategies.recommendation import Recommendation
 
 
@@ -35,16 +38,62 @@ def ev(state, **over):
     return Evidence(**base)
 
 
-def test_watching_family_gets_zero_stake():
+class FixedHit:
+    """A calibrator stub: every YES probability calibrates to `p`."""
+    def __init__(self, p):
+        self.p = p
+
+    def apply(self, prob, market_prob=None):
+        return self.p
+
+
+def risk(bankroll=1000.0):
+    return RiskSettings(bankroll=bankroll, kelly_fraction=0.25, max_stake_pct=0.05)
+
+
+@pytest.fixture
+def caps(monkeypatch):
+    monkeypatch.setattr(settings, "HARD_MAX_STAKE", 25.0)
+    monkeypatch.setattr(settings, "HARD_DAILY_CAP", 100.0)
+
+
+def test_watching_family_gets_zero_stake(caps):
     card = to_board_card(make_card(), evidence=ev("WATCHING", reason="Only 14 games settled (needs 40)."),
-                         calibrator=None, live_allowed=False)
+                         calibrator=FixedHit(0.40), live_allowed=False, risk=risk())
     assert card["stake"] == 0
+    assert card["contracts"] == 0
     assert card["evidence"]["state"] == "WATCHING"
 
 
-def test_proven_family_keeps_the_sized_stake():
-    card = to_board_card(make_card(), evidence=ev("PROVEN"), calibrator=None, live_allowed=False)
-    assert card["stake"] == 40.0
+def test_proven_stake_is_sized_on_the_calibrated_hit_not_the_raw_prob(caps):
+    """Raw 0.60 at 25c is a huge Kelly; the calibrated 0.27 is a sliver of one."""
+    card = to_board_card(make_card(final_prob=0.60), evidence=ev("PROVEN"), calibrator=FixedHit(0.27),
+                         live_allowed=False, risk=risk())
+    fee_each = fees.trading_fee(contracts=100, price=0.25) / 100
+    expected = 1000.0 * 0.25 * pricing.kelly_fraction(0.27, 0.25 + fee_each)
+    assert 0 < expected < 5
+    assert card["stake"] == pytest.approx(round(expected, 2))
+    assert card["contracts"] == int(card["stake"] / 0.25)
+    assert card["capped_by"] is None
+
+
+def test_proven_card_with_no_kelly_at_the_calibrated_hit_gets_zero(caps):
+    card = to_board_card(make_card(final_prob=0.60), evidence=ev("PROVEN"), calibrator=FixedHit(0.24),
+                         live_allowed=False, risk=risk())
+    assert card["stake"] == 0 and card["contracts"] == 0
+
+
+def test_per_trade_hard_cap_binds(caps):
+    card = to_board_card(make_card(), evidence=ev("PROVEN"), calibrator=FixedHit(0.40),
+                         live_allowed=False, risk=risk())      # quarter Kelly ~$45, 5% of bankroll = $50
+    assert card["stake"] == 25.0
+    assert card["contracts"] == 100
+    assert card["capped_by"] == "per-trade cap"
+
+
+def test_no_bankroll_means_no_stake(caps):
+    card = to_board_card(make_card(), evidence=ev("PROVEN"), calibrator=FixedHit(0.40), live_allowed=False)
+    assert card["stake"] == 0 and card["contracts"] == 0
 
 
 def test_hit_is_calibrated_and_edge_uses_it():
@@ -101,8 +150,22 @@ def test_kalshi_link_from_series_and_trade_mode():
     assert card["trade"] == {"url": "https://kalshi.com/markets/kxnflgame", "in_app": True}
 
 
-def test_no_card_reads_the_no_family_not_the_yes_family():
-    from app.research.board import assemble
+def test_daily_cap_trims_the_board_best_edge_first(caps, monkeypatch):
+    monkeypatch.setattr(settings, "HARD_DAILY_CAP", 60.0)
+    fam = ("ensemble", "moneyline", "yes")
+    cal = {fam: FixedHit(0.40)}
+    cards = [make_card(recommendation_id=f"r{i}", ticker=f"KXNFLGAME-26NOV23T{i}-T{i}", cost=cost)
+             for i, cost in enumerate((0.25, 0.22, 0.28))]        # each one alone hits the $25 cap
+    out = assemble(cards, evidence={fam: ev("PROVEN", family=fam)}, calibrators=cal,
+                   live_allowed=False, risk=risk())
+    assert [c["price"] for c in out] == [0.22, 0.25, 0.28]        # best edge first
+    assert [c["stake"] for c in out] == [25.0, 25.0, 10.0]
+    assert sum(c["stake"] for c in out) == pytest.approx(60.0)
+    assert out[2]["capped_by"] == "daily cap"
+    assert out[2]["contracts"] == int(10.0 / 0.28)
+
+
+def test_no_card_reads_the_no_family_not_the_yes_family(caps):
     yes_fam, no_fam = ("ensemble", "spread", "yes"), ("ensemble", "spread", "no")
     evidence = {yes_fam: ev("PROVEN", family=yes_fam, roi_after_fees=0.12),
                 no_fam: ev("WATCHING", family=no_fam, roi_after_fees=-0.03,
@@ -111,9 +174,9 @@ def test_no_card_reads_the_no_family_not_the_yes_family():
                   market_prob=0.35, cost=0.25)          # uncalibrated hit = market price: positive edge
     cards = assemble([make_card(side="yes", selection="Bengals win by 3+", **common),
                       make_card(recommendation_id="r2", side="no", selection="Commanders +3", **common)],
-                     evidence=evidence, calibrators={}, live_allowed=False)
+                     evidence=evidence, calibrators={}, live_allowed=False, risk=risk())
     by_side = {c["side"]: c for c in cards}
-    assert by_side["yes"]["evidence"]["state"] == "PROVEN" and by_side["yes"]["stake"] == 40.0
+    assert by_side["yes"]["evidence"]["state"] == "PROVEN" and by_side["yes"]["stake"] == 25.0
     assert by_side["no"]["evidence"]["state"] == "WATCHING"
     assert by_side["no"]["evidence"]["roi_after_fees"] == -0.03
     assert by_side["no"]["stake"] == 0
