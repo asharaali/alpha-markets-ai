@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
 import type { PanelStatus } from "../lib/api";
 
-const hhmm = (epochSec: number) =>
-  new Date(epochSec * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+/** HH:MM for today; "Nov 29 14:30" otherwise, so yesterday's data can't pass for today's. */
+const stamp = (epochSec: number) => {
+  const d = new Date(epochSec * 1000);
+  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+  if (d.toDateString() === new Date().toDateString()) return time;
+  return `${d.toLocaleDateString([], { month: "short", day: "numeric" })} ${time}`;
+};
 
 export function Panel(props: {
   title: string; source: string; status: PanelStatus; asOf: number | null;
@@ -23,7 +28,7 @@ export function Panel(props: {
       </div>
       <footer className="panel-foot">
         <span>{source}</span>
-        {asOf != null && <time>{hhmm(asOf)}</time>}
+        {asOf != null && <time>{stamp(asOf)}</time>}
       </footer>
     </section>
   );

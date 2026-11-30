@@ -67,6 +67,15 @@ describe("Trade Board", () => {
     await waitFor(() => expect(confirm).toBeEnabled());
   });
 
+  it("marks an old analysis STALE and shows its warnings", async () => {
+    const warning = "Showing the last successful analysis — the live refresh failed.";
+    stubFetch({ "/api/board": [200, { ...board([card()]), built_at: Date.now() / 1000 - 3600, warnings: [warning] }] });
+    renderBoard();
+    expect(await screen.findByText(warning)).toBeInTheDocument();
+    expect(screen.getByText("STALE")).toBeInTheDocument();
+    expect(screen.queryByText("LIVE")).not.toBeInTheDocument();
+  });
+
   it("filters by the team abbreviation in ?q= from search", async () => {
     stubFetch({ "/api/board": [200, board([card(), card({ id: "c2", ticker: "KX-2", matchup: "Jets at Bills", selection: "Jets", game_id: "2026_11_NYJ_BUF" })])] });
     renderBoard("/board?q=CIN");

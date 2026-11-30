@@ -18,4 +18,6 @@ export interface BoardResponse {
   season: number; week: number; built_at: number; cards: BoardCard[];
   counts: Record<EvidenceState, number>; thresholds: { min_calls: number; min_clusters: number };
   empty_reason: string | null;
+  /** The analysis's own warnings, e.g. that a failed refresh is serving an older build. */
+  warnings?: string[];
 }

@@ -19,6 +19,14 @@ describe("ModelVsMarket", () => {
     expect(within(row).getByText("0.287")).toBeInTheDocument();
   });
 
+  it("dates the panel by when the record was graded, not when it was fetched", async () => {
+    const graded = new Date(2026, 10, 23, 14, 5).getTime() / 1000;
+    stubFetch({ "/api/strategies": [200, { ...STRATEGIES, computed_at: graded }] });
+    render(<ModelVsMarket />);
+    expect(await screen.findByText("Nov 23 14:05")).toBeInTheDocument();
+    expect(screen.getByText("STALE")).toBeInTheDocument();
+  });
+
   it("leaves out strategies with no meaningful record", async () => {
     stubFetch({ "/api/strategies": [200, STRATEGIES] });
     render(<ModelVsMarket />);

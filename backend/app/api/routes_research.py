@@ -265,6 +265,8 @@ async def strategies():
 
 def strategies_report() -> Dict[str, Any]:
     """The /api/strategies payload. Runs in the research child process."""
+    import time as _time
+
     from app.tracking import metrics
 
     from app.evaluation import protocol
@@ -292,6 +294,8 @@ def strategies_report() -> Dict[str, Any]:
             for meta in STRATEGY_META
         ],
         "ensemble": ensemble.explain_weights(),
+        # When this grading ran: the report is cached, so fetch time is not its age.
+        "computed_at": _time.time(),
     }
 
 

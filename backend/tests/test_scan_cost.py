@@ -36,6 +36,14 @@ def test_strategies_report_is_unchanged_by_the_sql_path():
         assert record == ref, key
 
 
+def test_strategies_report_stamps_when_the_record_was_graded():
+    """The cached report is served for up to 30 minutes, so it carries its own as-of."""
+    from app.api import routes_research
+    before = time.time()
+    report = routes_research.strategies_report()
+    assert before <= report["computed_at"] <= time.time()
+
+
 def test_page_load_serves_the_newest_finished_result_without_starting_a_scan(tmp_path, monkeypatch):
     monkeypatch.setattr(research, "RESULT_DIR", tmp_path)
     (tmp_path / "evidence_oldkey.json").write_text(json.dumps({"result": {"families": [], "stale": True}}))

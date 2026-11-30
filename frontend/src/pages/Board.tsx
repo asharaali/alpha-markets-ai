@@ -45,6 +45,7 @@ export function Board() {
             <option value="edge">Edge</option><option value="hit">Hit %</option><option value="kickoff">Kickoff</option>
           </select>
         </div>}>
+        {data?.warnings?.map((w) => <p key={w} className="footnote warn" role="alert">{w}</p>)}
         {data && (
           <p className="footnote">
             {data.counts.PROVEN} proven · {watching} watching · {data.counts.FAILING} failing. PROVEN needs ≥{data.thresholds.min_calls} calls on

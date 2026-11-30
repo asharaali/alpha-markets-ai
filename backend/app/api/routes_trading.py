@@ -491,7 +491,6 @@ async def default_backtest():
 async def board_payload(user):
     """The Trade Board payload (shared by /api/board and the research briefs)."""
     import asyncio
-    import time as _time
 
     from app.config import live_trading_available
     from app.research import board as board_mod
@@ -505,8 +504,9 @@ async def board_payload(user):
     counts = {s: sum(1 for c in cards if c["evidence"]["state"] == s)
               for s in ("PROVEN", "WATCHING", "FAILING")}
     return {
-        "season": analysis.season, "week": analysis.week, "built_at": _time.time(),
-        "cards": cards, "counts": counts, "thresholds": evidence.thresholds(),
+        # When the analysis was built, not now: a stale cached analysis must read as stale.
+        "season": analysis.season, "week": analysis.week, "built_at": analysis.built_at,
+        "warnings": list(analysis.warnings), "cards": cards, "counts": counts, "thresholds": evidence.thresholds(),
         "empty_reason": None if cards else (
             "No contract on the board has a positive edge after fees at the calibrated hit %."),
     }

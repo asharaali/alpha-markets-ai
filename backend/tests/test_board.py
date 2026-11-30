@@ -123,6 +123,36 @@ def test_board_endpoint_is_private():
     assert TestClient(app).get("/api/board").status_code == 401
 
 
+def test_board_reports_the_analysis_build_time_and_its_warnings(monkeypatch):
+    """A stale cached analysis must not look fresh: built_at is when it was built, not now."""
+    import asyncio
+    from types import SimpleNamespace
+
+    from app import engine
+    from app.api import routes_trading
+    from app.research import evidence
+
+    stale = "Showing the last successful analysis — the live refresh failed."
+    old = time.time() - 3600
+    analysis = SimpleNamespace(season=2026, week=11, built_at=old, warnings=[stale])
+
+    async def cached(**_):
+        return analysis
+
+    async def cards(a, user):
+        return [], []
+
+    async def ev_load():
+        return {}, {}
+
+    monkeypatch.setattr(engine, "cached_analysis", cached)
+    monkeypatch.setattr(routes_trading, "build_cards", cards)
+    monkeypatch.setattr(evidence, "load", ev_load)
+    payload = asyncio.run(routes_trading.board_payload(None))
+    assert payload["built_at"] == old
+    assert payload["warnings"] == [stale]
+
+
 def test_build_cards_runs_on_an_empty_analysis():
     """Smoke: the extracted helper builds a real card (it lost an import once)."""
     import asyncio
