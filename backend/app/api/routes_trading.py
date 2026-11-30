@@ -1,6 +1,7 @@
 """Parlays, portfolio, execution, bankroll and performance endpoints."""
 from __future__ import annotations
 
+import logging
 import time
 from typing import Any, Dict, List, Optional
 
@@ -18,6 +19,7 @@ from app.risk import fees as fee_model
 from app.tracking import metrics, store
 
 router = APIRouter()
+log = logging.getLogger(__name__)
 
 
 @router.get("/api/parlays")
@@ -488,6 +490,23 @@ async def default_backtest():
     return await research.run("backtest", seasons=[s for s in seasons if s >= 1999])
 
 
+async def _with_x_context(cards):
+    """Attach each game's stored X snapshot: one lookup for the whole board, off the event
+    loop. A failed read keeps the board up with every card OFF instead of failing it."""
+    import asyncio
+
+    from app.research import x_context, x_context_store
+
+    now = time.time()
+    try:
+        snapshots = await asyncio.to_thread(
+            x_context_store.latest_by_game_ids, x_context.game_ids(cards), now=now)
+    except Exception as exc:  # noqa: BLE001 - X context is optional display data
+        log.warning("x-context lookup failed; board cards show OFF: %s", exc)
+        snapshots = {}
+    return x_context.attach(cards, snapshots, now=now)
+
+
 async def board_payload(user):
     """The Trade Board payload (shared by /api/board and the research briefs)."""
     import asyncio
@@ -502,6 +521,7 @@ async def board_payload(user):
     risk = (await execution.live_risk(user))[0] if user else None
     cards = board_mod.assemble(value_cards + likely_cards, evidence=ev_map, calibrators=cal_map,
                                live_allowed=live_trading_available(user)[0], risk=risk)
+    cards = await _with_x_context(cards)
     counts = {s: sum(1 for c in cards if c["evidence"]["state"] == s)
               for s in ("PROVEN", "WATCHING", "FAILING")}
     return {

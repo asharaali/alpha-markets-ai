@@ -16,6 +16,23 @@ export interface BoardCard {
   /** How the stake was sized, or why it is zero. */
   sizing_note: string;
   trade: { url: string; in_app: boolean };
+  /** The game's stored X research. Display context only: never changes hit, edge or stake. */
+  x_context?: XContext;
+}
+
+/** LIVE: as_of within 45 min. STALE: older, still shown but marked. OFF: no research stored. */
+export type XContextStatus = "LIVE" | "STALE" | "OFF";
+
+export interface XContext {
+  status: XContextStatus;
+  /** When the research was current (UNIX seconds); null when OFF. */
+  as_of: number | null;
+  summary: string;
+  posts: { url: string; posted_at?: string }[];
+  features: Record<string, unknown>;
+  hard_news: boolean;
+  hard_news_text: string;
+  stale: boolean;
 }
 
 export interface BoardResponse {
