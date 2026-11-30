@@ -61,6 +61,28 @@ def test_hit_is_calibrated_and_edge_uses_it():
     assert card["edge_cents"] < (0.30 - 0.25) * 100
 
 
+def test_no_card_uses_complement_of_yes_calibration():
+    """The calibrator is fit on YES probabilities; a NO card must read the YES-side record, not the
+    record of unrelated YES calls that happen to share the NO card's probability."""
+    def rows(p, hits, n, tag):
+        return [{"game_id": f"{tag}{i}", "strategy": "ensemble", "market_type": "total", "selection": "s",
+                 "created_at": 1.0, "outcome": int(i < hits), "fair_prob": p, "model_prob": p,
+                 "market_prob": p} for i in range(n)]
+    cal = Calibrator().fit(rows(0.85, 120, 300, "hi") + rows(0.15, 45, 300, "lo"))  # 85% YES calls hit 40%
+    common = dict(ticker="KXNFLTOTAL-26NOV23CINWAS-45", market_type="total", contracts=100)
+    yes = to_board_card(make_card(side="yes", selection="Over 45.5", final_prob=0.15, market_prob=0.14,
+                                  cost=0.15, **common), evidence=None, calibrator=cal, live_allowed=False)
+    no = to_board_card(make_card(side="no", selection="Under 45.5", final_prob=0.85, market_prob=0.86,
+                                 cost=0.86, **common), evidence=None, calibrator=cal, live_allowed=False)
+    assert yes["hit"] == pytest.approx(cal.apply(0.15, 0.14), abs=1e-4)
+    assert no["hit"] == pytest.approx(1 - yes["hit"], abs=1e-4)
+    naive = cal.apply(0.85, 0.86)
+    assert abs(no["hit"] - naive) > 0.3
+    assert no["raw_hit"] == 0.85
+    fee = fees.trading_fee(contracts=100, price=0.86) / 100
+    assert no["edge_cents"] == pytest.approx(round((no["hit"] - 0.86) * 100 - fee * 100, 1))
+
+
 def test_no_calibrator_falls_back_to_market_price():
     card = to_board_card(make_card(), evidence=None, calibrator=None, live_allowed=False)
     assert card["hit"] == pytest.approx(0.24)

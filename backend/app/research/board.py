@@ -25,7 +25,12 @@ def _evidence_dict(e: Optional[Evidence]) -> Dict[str, Any]:
 def to_board_card(card: Recommendation, *, evidence: Optional[Evidence],
                   calibrator: Optional[Calibrator], live_allowed: bool) -> Dict[str, Any]:
     price = float(card.cost)
-    hit = (calibrator or Calibrator()).apply(card.final_prob, card.market_prob)
+    cal = calibrator or Calibrator()
+    if card.side == "no":       # calibrators are fit on P(YES): calibrate the YES side, then flip
+        yes_market = None if card.market_prob is None else 1.0 - card.market_prob
+        hit = 1.0 - cal.apply(1.0 - card.final_prob, yes_market)
+    else:
+        hit = cal.apply(card.final_prob, card.market_prob)
     contracts = max(int(card.contracts or 0), 1)
     fee_each = fees.trading_fee(contracts=contracts, price=price) / contracts
     ev = _evidence_dict(evidence)
