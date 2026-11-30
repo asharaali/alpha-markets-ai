@@ -58,6 +58,32 @@ def test_a_no_side_trade_wins_when_yes_loses():
     assert entry["outcome"] == "won" and entry["pnl"] == pytest.approx(5 * 0.30)
 
 
+@pytest.mark.parametrize("yes_outcome,expected,pnl", [(0, "won", 4 * (1 - 0.45)), (1, "lost", -4 * 0.45)])
+def test_a_no_card_with_mirror_wording_settles_from_the_yes_row(yes_outcome, expected, pnl):
+    # Predictions only store the YES side ("Over 45.5"); the NO card reads "Under 45.5".
+    user, ticker = _user(), f"KX-{uuid.uuid4().hex[:6]}"
+    journal.record(user, {**_card(ticker, selection="Under 45.5"), "side": "no"}, price=0.45, contracts=4)
+    _settle(ticker, "Over 45.5", yes_outcome)
+    [entry] = journal.entries(user)
+    assert entry["outcome"] == expected and entry["pnl"] == pytest.approx(pnl)
+
+
+def test_a_no_card_stays_open_until_its_own_contract_settles():
+    user, ticker = _user(), f"KX-{uuid.uuid4().hex[:6]}"
+    journal.record(user, {**_card(ticker, selection="Under 45.5"), "side": "no"}, price=0.45, contracts=4)
+    _settle(f"KX-{uuid.uuid4().hex[:6]}", "Over 45.5", 0)  # a different contract settling
+    [entry] = journal.entries(user)
+    assert entry["outcome"] == "open" and entry["pnl"] is None
+
+
+def test_a_card_without_a_ticker_never_matches_a_tickerless_prediction():
+    user = _user()
+    journal.record(user, {**_card(""), "side": "no"}, price=0.45, contracts=4)
+    _settle("", "Over 45.5", 0)
+    [entry] = journal.entries(user)
+    assert entry["outcome"] == "open"
+
+
 def test_summary_groups_by_evidence_state_at_trade_time():
     user = _user()
     t1, t2 = f"KX-{uuid.uuid4().hex[:6]}", f"KX-{uuid.uuid4().hex[:6]}"

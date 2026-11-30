@@ -23,15 +23,15 @@ def record(username: str, card: Dict[str, Any], *, price: float, contracts: int,
     return jid
 
 
-def _yes_outcome(ticker: str, selection: Optional[str]) -> Optional[int]:
-    """Latest settled YES outcome for this contract, from the graded predictions."""
-    conn = store.connection()
-    q = "SELECT outcome FROM predictions WHERE ticker=? AND status='settled' AND outcome IS NOT NULL"
-    params: List[Any] = [ticker]
-    if selection:
-        q += " AND selection=?"
-        params.append(selection)
-    row = conn.execute(q + " ORDER BY settled_at DESC LIMIT 1", params).fetchone()
+def _yes_outcome(ticker: str) -> Optional[int]:
+    """Latest settled YES outcome for this contract, from the graded predictions. Keyed on the
+    ticker alone: it identifies one contract, and predictions only store the YES wording, so a
+    NO card's mirrored selection ("Under 45.5") would never match. No ticker -> no match."""
+    if not ticker:
+        return None
+    row = store.connection().execute(
+        "SELECT outcome FROM predictions WHERE ticker=? AND status='settled' AND outcome IS NOT NULL"
+        " ORDER BY settled_at DESC LIMIT 1", (ticker,)).fetchone()
     return None if row is None else int(row["outcome"])
 
 
@@ -42,7 +42,7 @@ def entries(username: str) -> List[Dict[str, Any]]:
     out = []
     for r in rows:
         card = json.loads(r["card_json"])
-        yes = _yes_outcome(r["ticker"], card.get("selection"))
+        yes = _yes_outcome(r["ticker"])
         if yes is None:
             outcome, pnl = "open", None
         else:
