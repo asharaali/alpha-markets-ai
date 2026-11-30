@@ -76,6 +76,11 @@ services:
       # Unset (or < 32 chars) = the push route answers 404.
       - key: PNL_PUSH_TOKEN
         sync: false
+      # X context: a scheduled routine pulls the slate (GET /api/research/x-context/slate)
+      # and pushes X findings (POST /api/research/x-context) with this bearer token. Set it in
+      # the dashboard only. Unset (or < 32 chars) = both routes answer 404.
+      - key: X_CONTEXT_TOKEN
+        sync: false
     disk:
       name: data
       mountPath: /var/data       # holds the SQLite database, feed cache and accounts

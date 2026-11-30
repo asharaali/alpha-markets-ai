@@ -11,7 +11,11 @@ PUBLIC_API_PATHS: frozenset[str] = frozenset(
 # Machine routes: no session, but NOT public. Each one checks its own bearer token and answers
 # 404 when that token is not configured. Kept separate from PUBLIC_API_PATHS on purpose so the
 # "exactly four public paths" guarantee stays literally true.
-MACHINE_API_PATHS: frozenset[str] = frozenset({"/api/pnl/push"})
+MACHINE_API_PATHS: frozenset[str] = frozenset({
+    "/api/pnl/push",
+    "/api/research/x-context/slate",   # X_CONTEXT_TOKEN
+    "/api/research/x-context",         # X_CONTEXT_TOKEN (POST)
+})
 
 UNAUTHORIZED_MESSAGE = "Log in to use the terminal."
 
