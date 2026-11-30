@@ -230,6 +230,8 @@ MIGRATIONS: List[Tuple[str, str, str]] = [
     ("predictions", "horizon_hours", "REAL"),
     ("predictions", "model_version", "TEXT"),
     ("predictions", "closing_at", "REAL"),
+    # Frozen inputs a strategy used for the call (model_x: the LIVE X features), JSON or NULL.
+    ("predictions", "features", "TEXT"),
     # Parlays record which product was actually bought.
     ("parlays", "product", "TEXT"),
     ("parlays", "executable", "INTEGER"),
@@ -379,8 +381,8 @@ def record_predictions(entries: Sequence[Dict[str, Any]]) -> int:
                    (id, created_at, season, week, game_id, kickoff, strategy, market_type,
                     ticker, selection, label, team, player, line, model_prob, fair_prob,
                     market_prob, edge, ev_per_dollar, confidence, cost, depth_usd,
-                    reasoning, forecast_key, kickoff_ts, horizon_hours, model_version)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    reasoning, forecast_key, kickoff_ts, horizon_hours, model_version, features)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (uuid.uuid4().hex[:16], now, entry["season"], entry["week"],
                  entry["game_id"], entry.get("kickoff"), entry["strategy"],
                  entry["market_type"], entry.get("ticker"), entry["selection"],
@@ -394,7 +396,8 @@ def record_predictions(entries: Sequence[Dict[str, Any]]) -> int:
                           ("game_id", "strategy", "market_type", "selection")),
                  _kickoff_ts(entry.get("kickoff")),
                  _horizon_hours(entry.get("kickoff"), now),
-                 entry.get("model_version")),
+                 entry.get("model_version"),
+                 json.dumps(entry["features"]) if entry.get("features") is not None else None),
             )
             written += 1
     if written:

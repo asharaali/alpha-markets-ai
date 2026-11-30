@@ -107,6 +107,13 @@ async def _snapshot_once() -> Dict[str, Any]:
     written = store.record_snapshots(analysis.quotes)
     predictions = store.record_predictions(engine.prediction_rows(analysis))
     predictions += store.record_predictions(engine.per_strategy_rows(analysis))
+    # "model + X": the ensemble shifted by LIVE X features, its own family (app.research.model_x).
+    # X is optional research data: a failed read must not cost this tick's other predictions.
+    try:
+        from app.research import model_x
+        predictions += model_x.record(analysis)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("model_x predictions skipped: %s", exc)
     return {"quotes": len(analysis.quotes), "snapshots": written,
             "predictions_recorded": predictions,
             "week": analysis.week}

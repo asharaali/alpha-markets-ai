@@ -24,10 +24,12 @@ from app.risk import fees
 Family = Tuple[str, str, str]          # (strategy, market_type, side)
 State = Literal["PROVEN", "WATCHING", "FAILING"]
 _EPS = 1e-4
-# Market types the board also offers as NO cards (app.strategies.sides.MIRRORED), and the one
-# strategy whose signals get mirrored there (the board's ensemble).
+# Market types the board also offers as NO cards (app.strategies.sides.MIRRORED), and the
+# strategies whose signals get mirrored there: the board's ensemble, and "model + X"
+# (app.research.model_x), a view on the same board contracts that is also graded by side.
 MIRRORED_TYPES = frozenset({"spread", "total", "team_total"})
 MIRRORED_STRATEGY = "ensemble"
+MIRRORED_STRATEGIES = frozenset({MIRRORED_STRATEGY, "model_x"})
 
 
 def family_key(row: Dict[str, Any]) -> Family:
@@ -98,7 +100,7 @@ def with_no_sides(groups: Dict[Family, List[Dict[str, Any]]]) -> Dict[Family, Li
     """YES families as grouped, plus a NO family for every mirrored (board) YES family."""
     out = dict(groups)
     for (strategy, market_type, side), rows in groups.items():
-        if side == "yes" and strategy == MIRRORED_STRATEGY and market_type in MIRRORED_TYPES:
+        if side == "yes" and strategy in MIRRORED_STRATEGIES and market_type in MIRRORED_TYPES:
             out[(strategy, market_type, "no")] = no_side_rows(rows)
     return out
 

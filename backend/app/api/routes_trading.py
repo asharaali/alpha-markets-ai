@@ -490,21 +490,18 @@ async def default_backtest():
     return await research.run("backtest", seasons=[s for s in seasons if s >= 1999])
 
 
-async def _with_x_context(cards):
-    """Attach each game's stored X snapshot: one lookup for the whole board, off the event
-    loop. A failed read keeps the board up with every card OFF instead of failing it."""
+async def _x_snapshots(game_ids, now):
+    """Each game's stored X snapshot: one lookup for the whole board, off the event loop.
+    A failed read keeps the board up with every card OFF (and no model_x) instead of failing."""
     import asyncio
 
-    from app.research import x_context, x_context_store
+    from app.research import x_context_store
 
-    now = time.time()
     try:
-        snapshots = await asyncio.to_thread(
-            x_context_store.latest_by_game_ids, x_context.game_ids(cards), now=now)
-    except Exception as exc:  # noqa: BLE001 - X context is optional display data
+        return await asyncio.to_thread(x_context_store.latest_by_game_ids, game_ids, now=now)
+    except Exception as exc:  # noqa: BLE001 - X context is optional research data
         log.warning("x-context lookup failed; board cards show OFF: %s", exc)
-        snapshots = {}
-    return x_context.attach(cards, snapshots, now=now)
+        return {}
 
 
 async def board_payload(user):
@@ -519,9 +516,15 @@ async def board_payload(user):
     value_cards, likely_cards = await build_cards(analysis, user)
     ev_map, cal_map = await evidence.load()       # computed out of process (GIL)
     risk = (await execution.live_risk(user))[0] if user else None
-    cards = board_mod.assemble(value_cards + likely_cards, evidence=ev_map, calibrators=cal_map,
-                               live_allowed=live_trading_available(user)[0], risk=risk)
-    cards = await _with_x_context(cards)
+    from app.research import model_x, x_context
+
+    recs = value_cards + likely_cards
+    now = time.time()
+    snapshots = await _x_snapshots(x_context.game_ids({"game_id": r.game_id} for r in recs), now)
+    cards = board_mod.assemble(recs, evidence=ev_map, calibrators=cal_map,
+                               live_allowed=live_trading_available(user)[0], risk=risk,
+                               model_x_views=model_x.views(analysis, snapshots, now=now))
+    cards = x_context.attach(cards, snapshots, now=now)
     counts = {s: sum(1 for c in cards if c["evidence"]["state"] == s)
               for s in ("PROVEN", "WATCHING", "FAILING")}
     return {

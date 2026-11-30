@@ -83,10 +83,59 @@ def to_board_card(card: Recommendation, *, evidence: Optional[Evidence],
     }
 
 
+def model_x_card(card: Recommendation, *, view: Optional[Dict[str, Any]],
+                 evidence: Optional[Evidence], calibrator: Optional[Calibrator],
+                 risk: Optional[RiskSettings] = None) -> Dict[str, Any]:
+    """The card's "model + X" view (app.research.model_x), separate from the ensemble's.
+
+    Always present. Without a LIVE X view `applied` is false and no number is invented.
+    The hit is calibrated by the model_x family's own calibrator when one exists, else it is
+    the adjusted raw probability. Stake is 0 unless the model_x family (this side) is PROVEN.
+    """
+    from app.research import model_x
+
+    ev = _evidence_dict(evidence)
+    if not view:
+        return model_x.not_applied(ev)
+    price = float(card.cost)
+    yes_ens = card.final_prob if card.side != "no" else 1.0 - card.final_prob
+    yes_x = model_x.apply_shift(yes_ens, view["shift"])
+    raw = yes_x if card.side != "no" else 1.0 - yes_x
+    if calibrator is None:
+        hit = raw
+    elif card.side == "no":       # calibrators are fit on P(YES): calibrate YES, then flip
+        yes_market = None if card.market_prob is None else 1.0 - card.market_prob
+        hit = 1.0 - calibrator.apply(yes_x, yes_market)
+    else:
+        hit = calibrator.apply(yes_x, card.market_prob)
+    contracts = max(int(card.contracts or 0), 1)
+    fee_each = fees.trading_fee(contracts=contracts, price=price) / contracts
+    if ev["state"] == "PROVEN":
+        stake, capped_by, note = _size(hit, price, fee_each, risk)
+    else:
+        stake, capped_by, note = 0.0, None, "No stake until model + X is PROVEN for this kind of bet."
+    stake = round(stake, 2)
+    return {"strategy": model_x.STRATEGY, "applied": True,
+            "hit": round(hit, 4), "raw_hit": round(raw, 4),
+            "edge_cents": round((hit - price) * 100 - fee_each * 100, 1),
+            "evidence": ev, "stake": stake, "contracts": _contracts(stake, price),
+            "capped_by": capped_by, "sizing_note": note,
+            "shift": view["shift"], "x_as_of": view.get("x_as_of"),
+            "adjustment": "; ".join(view["reasons"]), "reasons": list(view["reasons"])}
+
+
 def assemble(cards: Iterable[Recommendation], *, evidence: Dict, calibrators: Dict,
-             live_allowed: bool, risk: Optional[RiskSettings] = None) -> List[Dict[str, Any]]:
+             live_allowed: bool, risk: Optional[RiskSettings] = None,
+             model_x_views: Optional[Dict[str, Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
     """Board cards, one per ticker+side (best edge kept), positive edge only, best first.
-    Stakes are trimmed best edge first so the board's total never exceeds the daily cap."""
+    Stakes are trimmed best edge first so the board's total never exceeds the daily cap.
+
+    With `model_x_views` (ticker -> shift, from app.research.model_x.views) every card also
+    gets a separate `model_x` object. The ensemble fields are computed exactly as without it,
+    and the daily-cap trim below applies to the ensemble stake only.
+    """
+    from app.research.model_x import STRATEGY as MODEL_X
+
     best: Dict[str, Dict[str, Any]] = {}
     for c in cards:
         side = "no" if c.side == "no" else "yes"
@@ -95,6 +144,11 @@ def assemble(cards: Iterable[Recommendation], *, evidence: Dict, calibrators: Di
         b = to_board_card(c, evidence=evidence.get((BOARD_STRATEGY, c.market_type, side)),
                           calibrator=calibrators.get((BOARD_STRATEGY, c.market_type, "yes")),
                           live_allowed=live_allowed, risk=risk)
+        if model_x_views is not None:
+            b["model_x"] = model_x_card(
+                c, view=model_x_views.get(c.ticker or ""),
+                evidence=evidence.get((MODEL_X, c.market_type, side)),
+                calibrator=calibrators.get((MODEL_X, c.market_type, "yes")), risk=risk)
         key = f"{b['ticker']}|{b['side']}"
         if key not in best or b["edge_cents"] > best[key]["edge_cents"]:
             best[key] = b

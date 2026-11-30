@@ -18,7 +18,27 @@ export interface BoardCard {
   trade: { url: string; in_app: boolean };
   /** The game's stored X research. Display context only: never changes hit, edge or stake. */
   x_context?: XContext;
+  /** Separate "model + X" family. WATCHING / stake 0 until PROVEN. Does not replace ensemble numbers. */
+  model_x?: ModelXView;
 }
+
+export interface ModelXView {
+  strategy: "model_x";
+  applied: boolean;
+  hit: number | null;
+  raw_hit: number | null;
+  edge_cents: number | null;
+  evidence: CardEvidence;
+  stake: number;
+  contracts: number;
+  adjustment: string | null;
+  reasons?: string[];
+  shift?: number;
+  x_as_of?: number;
+  capped_by?: string | null;
+  sizing_note?: string;
+}
+
 
 /** LIVE: as_of within 45 min. STALE: older, still shown but marked. OFF: no research stored. */
 export type XContextStatus = "LIVE" | "STALE" | "OFF";
