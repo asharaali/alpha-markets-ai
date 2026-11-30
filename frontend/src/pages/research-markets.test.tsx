@@ -15,6 +15,12 @@ const EVIDENCE = {
       model_log_loss: 0.457, market_log_loss: 0.435, difference: 0.02, ci95: [0.007, 0.056], roi_after_fees: -0.08,
       reason: "Significantly worse than the market price.",
       calibration: [{ bucket: "10-20%", n: 167, predicted: 0.146, observed: 0.06 }] },
+    { strategy: "ensemble", market_type: "spread", side: "yes", state: "PROVEN", calls: 300, clusters: 60,
+      model_log_loss: 0.5, market_log_loss: 0.6, difference: -0.1, ci95: [-0.12, -0.08], roi_after_fees: 0.12,
+      reason: "Beats the market on 60 games.", calibration: [] },
+    { strategy: "ensemble", market_type: "spread", side: "no", state: "WATCHING", calls: 300, clusters: 60,
+      model_log_loss: 0.5, market_log_loss: 0.6, difference: -0.1, ci95: [-0.12, -0.08], roi_after_fees: -0.04,
+      reason: "Beats the market but loses money after fees.", calibration: [] },
   ],
 };
 const JOURNAL = { entries: [], summary: {} };
@@ -32,6 +38,18 @@ describe("Research page", () => {
     const cal = screen.getByRole("region", { name: "Calibration" });
     expect(within(cal).getByText("15%")).toBeInTheDocument();   // predicted
     expect(within(cal).getByText("6%")).toBeInTheDocument();    // observed
+  });
+
+  it("lists the YES and NO sides of a family as separate rows with their own verdicts", async () => {
+    stubFetch({ "/api/research/evidence": [200, EVIDENCE], "/api/journal": [200, JOURNAL], "/api/research/briefs": [200, BRIEFS_OFF] });
+    render(<MemoryRouter><Research /></MemoryRouter>);
+    const panel = await screen.findByRole("region", { name: "Evidence gate" });
+    const yes = (await within(panel).findByText("ensemble · spread · YES")).closest("tr")!;
+    const no = within(panel).getByText("ensemble · spread · NO").closest("tr")!;
+    expect(within(yes).getByText("PROVEN")).toBeInTheDocument();
+    expect(within(yes).getByText("12.0%")).toBeInTheDocument();
+    expect(within(no).getByText("WATCHING")).toBeInTheDocument();
+    expect(within(no).getByText("-4.0%")).toBeInTheDocument();
   });
 
   it("says briefs are off when no API key is configured", async () => {

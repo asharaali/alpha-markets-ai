@@ -100,7 +100,7 @@ def test_endpoint_is_private_and_lists_thresholds(account):
 def test_endpoint_includes_each_familys_calibration_table(account, monkeypatch):
     from app.research import calibration
     rows = _rows(60, model_skill=1.0, market_skill=0.3)
-    monkeypatch.setattr(evidence, "group_settled", lambda **kw: {("ensemble", "spread"): rows})
+    monkeypatch.setattr(evidence, "group_settled", lambda **kw: {("ensemble", "spread", "yes"): rows})
 
     async def child(kind, **params):          # stands in for the out-of-process scan
         return evidence.snapshot()
@@ -110,8 +110,12 @@ def test_endpoint_includes_each_familys_calibration_table(account, monkeypatch):
     calibration._CACHE.update(value=None)
     client = TestClient(app)
     client.post("/api/login", json={"username": account, "password": "evidence-password"})
-    [fam] = client.get("/api/research/evidence").json()["families"]
+    fams = {f["side"]: f for f in client.get("/api/research/evidence").json()["families"]}
+    assert set(fams) == {"yes", "no"}
+    fam = fams["yes"]
+    assert (fam["strategy"], fam["market_type"]) == ("ensemble", "spread")
     assert fam["calibration"] and {"bucket", "n", "predicted", "observed"} <= set(fam["calibration"][0])
+    assert fams["no"]["calibration"] == []          # YES-only; the board complements it
     evidence._LOADED.clear()
     evidence._CACHE.update(value=None)
     calibration._CACHE.update(value=None)
@@ -132,6 +136,58 @@ def test_grouping_streams_and_keeps_only_the_latest_forecast():
     groups = evidence.dedupe_by_family(stream())
     assert consumed == 14 * 5 * 500                       # it read everything...
     assert sum(len(v) for v in groups.values()) == 70     # ...but kept one row per forecast
-    kept = groups[("ensemble", "spread")]
+    kept = groups[("ensemble", "spread", "yes")]
     assert all(r["created_at"] == 1_790_000_000 + 499 for r in kept)   # the latest refresh
     assert evidence.assess(kept).calls == 70
+
+
+def _one_sided_rows(games=60):
+    """Settled YES rows where the model is sharp when it likes YES and wrong when it likes NO.
+
+    Per game: 3 contracts the model calls 90% YES (true 90%) and 3 it calls 35% YES (true 50%),
+    all at a 50c mid with a 1c half-spread (YES ask 51c, so NO costs 1 - YES bid = 51c).
+    Buying YES on its value calls wins; buying NO on its value calls loses after fees."""
+    rows, n = [], 0
+    for g in range(games):
+        for k in range(6):
+            sharp = k < 3
+            outcome = int(n % 10 != 0) if sharp else n % 2
+            model = 0.9 if sharp else 0.35
+            n += 1
+            rows.append({
+                "game_id": f"2026_{g:03d}", "strategy": "ensemble", "market_type": "spread",
+                "selection": f"sel{k}", "created_at": 1_790_000_000, "horizon_hours": 24,
+                "outcome": outcome, "model_prob": model, "fair_prob": model,
+                "market_prob": 0.5, "cost": 0.51, "ev_per_dollar": model / 0.51 - 1,
+            })
+    return rows
+
+
+def test_no_side_family_is_judged_on_buying_no_not_on_the_yes_calls(monkeypatch):
+    rows = _one_sided_rows()
+    monkeypatch.setattr(evidence, "group_settled", lambda **kw: {("ensemble", "spread", "yes"): rows})
+    evidence._CACHE.update(value=None)
+    fams = evidence.assess_all(force=True)
+    evidence._CACHE.update(value=None)
+    yes, no = fams[("ensemble", "spread", "yes")], fams[("ensemble", "spread", "no")]
+    assert yes.state == "PROVEN", yes.reason
+    assert yes.roi_after_fees > 0
+    assert yes == evidence.assess(rows)                           # YES side exactly as before
+    assert no.model_log_loss == yes.model_log_loss                # log loss is side-symmetric...
+    assert no.roi_after_fees is not None and no.roi_after_fees < 0   # ...after-fee ROI is not
+    assert no.state != "PROVEN"
+    assert no.reason == "Beats the market but loses money after fees."
+    assert no.to_dict()["side"] == "no" and yes.to_dict()["side"] == "yes"
+
+
+def test_no_side_without_a_yes_price_has_no_roi_and_cannot_be_proven():
+    rows = [dict(r, cost=None) for r in _one_sided_rows()]
+    no = evidence.assess(evidence.no_side_rows(rows))
+    assert no.family == ("ensemble", "spread", "no")
+    assert no.roi_after_fees is None and no.state != "PROVEN"
+
+
+def test_unmirrored_market_types_get_no_no_side_family():
+    rows = [dict(r, market_type="moneyline") for r in _one_sided_rows()]
+    assert list(evidence.with_no_sides({("ensemble", "moneyline", "yes"): rows})) == [
+        ("ensemble", "moneyline", "yes")]

@@ -57,8 +57,11 @@ def assemble(cards: Iterable[Recommendation], *, evidence: Dict, calibrators: Di
     """Board cards, one per ticker+side (best edge kept), positive edge only, best first."""
     best: Dict[str, Dict[str, Any]] = {}
     for c in cards:
-        fam = (BOARD_STRATEGY, c.market_type)
-        b = to_board_card(c, evidence=evidence.get(fam), calibrator=calibrators.get(fam),
+        side = "no" if c.side == "no" else "yes"
+        # Evidence is per side (a NO card must earn its own record); calibration is YES-only
+        # and to_board_card complements it for NO cards.
+        b = to_board_card(c, evidence=evidence.get((BOARD_STRATEGY, c.market_type, side)),
+                          calibrator=calibrators.get((BOARD_STRATEGY, c.market_type, "yes")),
                           live_allowed=live_allowed)
         key = f"{b['ticker']}|{b['side']}"
         if key not in best or b["edge_cents"] > best[key]["edge_cents"]:

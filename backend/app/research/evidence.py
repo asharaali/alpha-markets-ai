@@ -1,6 +1,6 @@
 """The evidence gate.
 
-A signal family (strategy x market type) earns PROVEN only by beating the market price, on
+A signal family (strategy x market type x side) earns PROVEN only by beating the market price, on
 log loss, over enough independent games that the difference cannot be luck, and by making
 money after fees doing it. FAILING is the mirror image: significantly worse than the price.
 Everything else is WATCHING, which the board shows but never sizes.
@@ -21,13 +21,18 @@ from app.config import settings
 from app.evaluation import protocol
 from app.risk import fees
 
-Family = Tuple[str, str]
+Family = Tuple[str, str, str]          # (strategy, market_type, side)
 State = Literal["PROVEN", "WATCHING", "FAILING"]
 _EPS = 1e-4
+# Market types the board also offers as NO cards (app.strategies.sides.MIRRORED), and the one
+# strategy whose signals get mirrored there (the board's ensemble).
+MIRRORED_TYPES = frozenset({"spread", "total", "team_total"})
+MIRRORED_STRATEGY = "ensemble"
 
 
 def family_key(row: Dict[str, Any]) -> Family:
-    return (str(row.get("strategy") or ""), str(row.get("market_type") or ""))
+    return (str(row.get("strategy") or ""), str(row.get("market_type") or ""),
+            str(row.get("side") or "yes"))
 
 
 def _log_loss(p: float, outcome: int) -> float:
@@ -55,9 +60,47 @@ class Evidence:
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
-        d["strategy"], d["market_type"] = self.family
+        d["strategy"], d["market_type"], d["side"] = self.family
         d["family"] = list(self.family)
         return d
+
+
+def _no_row(row: Dict[str, Any]) -> Dict[str, Any]:
+    """A settled YES row restated as the NO bet on the same contract.
+
+    The predictions table stores only the YES side: cost is the YES ask, market_prob the YES
+    mid. Buying NO costs 1 - YES bid, and the bid was not stored, so it is backed out of the mid
+    (bid = 2*mid - ask). The half-spread is never allowed below zero, so the NO price is never
+    cheaper than the NO mid. Without a YES price there is no NO price, and no ROI.
+    """
+    out = dict(row, side="no", clv=None)
+    for col in ("fair_prob", "model_prob", "market_prob"):
+        if row.get(col) is not None:
+            out[col] = 1.0 - float(row[col])
+    if row.get("outcome") is not None:
+        out["outcome"] = 1 - int(row["outcome"])
+    cost, mid, p = row.get("cost"), row.get("market_prob"), _prob(out)
+    no_cost = None
+    if cost is not None and mid is not None:
+        no_cost = 1.0 - float(mid) + max(float(cost) - float(mid), 0.0)
+        if not 0 < no_cost < 1:
+            no_cost = None
+    out["cost"] = no_cost
+    out["ev_per_dollar"] = (p / no_cost - 1.0) if no_cost is not None and p is not None else None
+    return out
+
+
+def no_side_rows(rows: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    return [_no_row(r) for r in rows]
+
+
+def with_no_sides(groups: Dict[Family, List[Dict[str, Any]]]) -> Dict[Family, List[Dict[str, Any]]]:
+    """YES families as grouped, plus a NO family for every mirrored (board) YES family."""
+    out = dict(groups)
+    for (strategy, market_type, side), rows in groups.items():
+        if side == "yes" and strategy == MIRRORED_STRATEGY and market_type in MIRRORED_TYPES:
+            out[(strategy, market_type, "no")] = no_side_rows(rows)
+    return out
 
 
 def _roi_after_fees(rows: List[Dict[str, Any]]) -> Optional[float]:
@@ -78,7 +121,7 @@ def _roi_after_fees(rows: List[Dict[str, Any]]) -> Optional[float]:
 def assess(rows: Iterable[Dict[str, Any]]) -> Evidence:
     """One family's settled rows → its evidence state. Refreshes are collapsed first."""
     rows = list(rows)
-    family = family_key(rows[0]) if rows else ("", "")
+    family = family_key(rows[0]) if rows else ("", "", "yes")
     deduped = [r for r in protocol.deduplicate(rows)
                if r.get("outcome") is not None and _prob(r) is not None
                and r.get("market_prob") is not None]
@@ -153,7 +196,7 @@ CACHE_SECONDS = 1800
 def assess_all(*, force: bool = False) -> Dict[Family, Evidence]:
     if not force and _CACHE["value"] is not None and time.time() - _CACHE["at"] < CACHE_SECONDS:
         return _CACHE["value"]
-    value = {fam: assess(rows) for fam, rows in group_settled(force=force).items()}
+    value = {fam: assess(rows) for fam, rows in with_no_sides(group_settled(force=force)).items()}
     _CACHE.update(at=time.time(), value=value)
     return value
 
@@ -165,12 +208,14 @@ def thresholds() -> Dict[str, int]:
 # ── off-process scan (see tests/test_evidence_offprocess.py) ──────────────────
 
 def snapshot() -> Dict[str, Any]:
-    """Evidence and calibration for every family, as plain JSON. Runs in the child process."""
+    """Evidence and calibration for every family, as plain JSON. Runs in the child process.
+    Calibration is YES-only: calibrators are fit on P(YES) and the board complements for NO."""
     from app.research.calibration import Calibrator
     out = []
-    for fam, rows in group_settled(force=True).items():
+    for fam, rows in with_no_sides(group_settled(force=True)).items():
         e = assess(rows)
-        out.append({"evidence": asdict(e), "calibration": Calibrator().fit(rows).to_state()})
+        cal = Calibrator().fit(rows).to_state() if fam[2] == "yes" else None
+        out.append({"evidence": asdict(e), "calibration": cal})
     return {"families": out, "computed_at": time.time()}
 
 
@@ -181,10 +226,13 @@ def from_snapshot(snap: Dict[str, Any]):
     for item in snap.get("families", []):
         d = dict(item["evidence"])
         fam = tuple(d["family"])
+        if len(fam) == 2:                   # written before families carried a side
+            fam = (*fam, "yes")
         d["family"] = fam
         d["ci95"] = tuple(d["ci95"]) if d.get("ci95") else None
         ev_map[fam] = Evidence(**d)
-        cal_map[fam] = Calibrator.from_state(item["calibration"])
+        if item.get("calibration") is not None:
+            cal_map[fam] = Calibrator.from_state(item["calibration"])
     return ev_map, cal_map
 
 

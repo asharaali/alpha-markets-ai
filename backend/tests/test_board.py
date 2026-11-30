@@ -101,6 +101,24 @@ def test_kalshi_link_from_series_and_trade_mode():
     assert card["trade"] == {"url": "https://kalshi.com/markets/kxnflgame", "in_app": True}
 
 
+def test_no_card_reads_the_no_family_not_the_yes_family():
+    from app.research.board import assemble
+    yes_fam, no_fam = ("ensemble", "spread", "yes"), ("ensemble", "spread", "no")
+    evidence = {yes_fam: ev("PROVEN", family=yes_fam, roi_after_fees=0.12),
+                no_fam: ev("WATCHING", family=no_fam, roi_after_fees=-0.03,
+                           reason="Beats the market but loses money after fees.")}
+    common = dict(ticker="KXNFLSPREAD-26NOV23CINWAS-CIN3", market_type="spread", final_prob=0.35,
+                  market_prob=0.35, cost=0.25)          # uncalibrated hit = market price: positive edge
+    cards = assemble([make_card(side="yes", selection="Bengals win by 3+", **common),
+                      make_card(recommendation_id="r2", side="no", selection="Commanders +3", **common)],
+                     evidence=evidence, calibrators={}, live_allowed=False)
+    by_side = {c["side"]: c for c in cards}
+    assert by_side["yes"]["evidence"]["state"] == "PROVEN" and by_side["yes"]["stake"] == 40.0
+    assert by_side["no"]["evidence"]["state"] == "WATCHING"
+    assert by_side["no"]["evidence"]["roi_after_fees"] == -0.03
+    assert by_side["no"]["stake"] == 0
+
+
 def test_board_endpoint_is_private():
     assert TestClient(app).get("/api/board").status_code == 401
 
