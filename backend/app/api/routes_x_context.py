@@ -4,10 +4,14 @@ GET /api/research/x-context/slate is a machine route (no session), guarded by a 
 (X_CONTEXT_TOKEN, compared in constant time) exactly like the P&L push. With no token
 configured — or one shorter than 32 characters — the route answers 404, so a fresh deploy
 exposes nothing. A session cookie is never accepted in place of the token.
+
+POST /api/research/x-context is the routine pushing its findings back, behind the same token;
+validation and SQLite storage live in app.research.x_context_store.
 """
 from __future__ import annotations
 
 import hmac
+import json
 import os
 
 from fastapi import APIRouter, Request
@@ -15,7 +19,7 @@ from fastapi.responses import JSONResponse
 
 from app import engine
 from app.core.logging import get_logger
-from app.research import x_context
+from app.research import x_context, x_context_store
 
 router = APIRouter()
 log = get_logger(__name__)
@@ -53,3 +57,35 @@ async def slate(request: Request):
                              "message": "Slate analysis is unavailable right now."},
                             status_code=503)
     return x_context.build_slate(analysis, board.get("cards") or [])
+
+
+@router.post("/api/research/x-context", include_in_schema=False)
+async def push(request: Request):
+    """Store the routine's X research for Board games (schema: app.research.x_context_store).
+
+    200 {"stored": true, "games": N, "received_at": float}; 413 over MAX_BODY_BYTES;
+    422 {"error": "invalid", "message": ...} for bad JSON or schema. Nothing is written
+    unless the whole push validates.
+    """
+    denied = _check(request)
+    if denied is not None:
+        return denied
+    too_large = JSONResponse({"error": "too_large", "message": "Payload too large."},
+                             status_code=413)
+    try:
+        declared = int(request.headers.get("content-length") or 0)
+    except ValueError:
+        declared = 0
+    if declared > x_context_store.MAX_BODY_BYTES:
+        return too_large
+    raw = await request.body()
+    if len(raw) > x_context_store.MAX_BODY_BYTES:
+        return too_large
+    try:
+        clean = x_context_store.validate(json.loads(raw))
+    except (json.JSONDecodeError, UnicodeDecodeError, RecursionError):
+        return JSONResponse({"error": "invalid", "message": "Body must be JSON."},
+                            status_code=422)
+    except x_context_store.InvalidXContext as exc:
+        return JSONResponse({"error": "invalid", "message": str(exc)}, status_code=422)
+    return x_context_store.save(clean)
