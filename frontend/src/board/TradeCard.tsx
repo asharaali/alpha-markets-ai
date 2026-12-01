@@ -1,6 +1,7 @@
 import { kickoffTime } from "../lib/slate";
 import { cents, edge, pct } from "./format";
 import type { BoardCard } from "./types";
+import { XContextBlock } from "./XContextBlock";
 
 const MARK = { PROVEN: "●", WATCHING: "○", FAILING: "✕" } as const;
 
@@ -29,6 +30,7 @@ export function TradeCard({ card, onTrade }: { card: BoardCard; onTrade: (c: Boa
           : <span> · {ev.state === "PROVEN" ? `no stake: ${card.sizing_note}` : "no stake until proven"}</span>}
       </p>
       {card.missing.length > 0 && <p className="missing">{card.missing.join(" ")}</p>}
+      {card.x_context && <XContextBlock x={card.x_context} modelX={card.model_x} />}
       <button className="trade-btn" onClick={() => onTrade(card)}>TRADE</button>
     </article>
   );

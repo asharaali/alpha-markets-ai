@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { PanelStatus } from "../lib/api";
 
 /** HH:MM for today; "Nov 29 14:30" otherwise, so yesterday's data can't pass for today's. */
-const stamp = (epochSec: number) => {
+export const stamp = (epochSec: number) => {
   const d = new Date(epochSec * 1000);
   const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
   if (d.toDateString() === new Date().toDateString()) return time;

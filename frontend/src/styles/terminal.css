@@ -99,6 +99,25 @@ button { font: inherit; color: inherit; }
 .why { margin: 3px 0; color: var(--text); font-size: 12px; }
 .record, .missing { margin: 2px 0; color: var(--muted); font-size: 11px; }
 .missing { color: var(--warn); }
+.x-context { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--muted); }
+.x-context p { margin: 2px 0; }
+.x-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.x-head em { font: 500 10px var(--mono); color: var(--faint); font-style: normal; letter-spacing: .08em; }
+.chip-x-live { color: var(--good); } .chip-x-stale { color: var(--warn); } .chip-x-off { color: var(--faint); }
+.x-asof { font: 10px var(--mono); color: var(--faint); }
+.x-stale-note { font: 600 10px var(--mono); color: var(--warn); text-transform: uppercase; letter-spacing: .06em; }
+.x-summary { color: var(--text); font-size: 12px; }
+.x-stale .x-summary { color: var(--muted); }
+.x-posts { display: flex; gap: 10px; flex-wrap: wrap; font: 10px var(--mono); }
+.x-posts a { color: var(--accent); }
+.x-posts a:hover { text-decoration: underline; }
+.x-hard-news { border: 1px solid var(--bad); padding: 4px 7px; color: var(--text); background: rgba(242, 85, 90, .08); }
+.x-hard-news b { color: var(--bad); font: 700 10px var(--mono); letter-spacing: .1em; margin-right: 6px; }
+.model-x { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin: 3px 0; font-size: 11px; color: var(--muted); }
+.mx-label { font: 600 10px var(--mono); color: var(--faint); letter-spacing: .08em; }
+.model-x .num { font-size: 11px; }
+.mx-adj { color: var(--muted); }
+.x-foot { font: 10px var(--mono); color: var(--faint); }
 .trade-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent); color: var(--accent); font: 700 11px var(--mono); letter-spacing: .12em; padding: 8px 12px; cursor: pointer; }
 .trade-btn:hover { background: var(--accent); color: #fff; }
 .empty { padding: 24px; text-align: center; color: var(--muted); }
