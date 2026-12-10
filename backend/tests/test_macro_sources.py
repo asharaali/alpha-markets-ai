@@ -46,3 +46,36 @@ def test_coinbase_and_crypto_fear_greed():
     assert btc.symbol == "BTC" and btc.price > 1000
     s = sentiment.parse_alternative(json.loads((FIX / "fng.json").read_text()))
     assert s.value == 11 and s.label == "Extreme Fear" and s.as_of == 1795478400
+
+
+def test_fred_api_parse_sorts_oldest_first_and_skips_missing():
+    rows = fred.parse_api({"observations": [
+        {"date": "2026-11-24", "value": "4.12"},
+        {"date": "2026-11-21", "value": "."},
+        {"date": "2026-11-20", "value": "4.10"},
+    ]})
+    assert rows == [("2026-11-20", 4.10), ("2026-11-24", 4.12)]
+
+
+def test_fred_api_and_csv_give_same_indicator():
+    csv_rows = fred.parse_csv((FIX / "fred_CPIAUCSL.csv").read_text())
+    window = list(reversed(csv_rows))[:fred.API_ROWS]
+    api_rows = fred.parse_api({"observations": [{"date": d, "value": str(v)} for d, v in window]})
+    assert fred.indicator("CPIAUCSL", api_rows) == fred.indicator("CPIAUCSL", csv_rows)
+
+
+def test_fred_api_failure_falls_back_to_csv_without_leaking_key(monkeypatch, caplog):
+    import asyncio
+
+    async def boom(series, key):
+        raise RuntimeError("FRED API HTTP 500")
+
+    async def csv(series):
+        return [("2026-11-20", 4.10), ("2026-11-24", 4.12)]
+
+    monkeypatch.setenv("FRED_API_KEY", "secret-key-123")
+    monkeypatch.setattr(fred, "_fetch_api", boom)
+    monkeypatch.setattr(fred, "_fetch_csv", csv)
+    ind = asyncio.run(fred.fetch("DGS10"))
+    assert ind.value == 4.12
+    assert "secret-key-123" not in caplog.text
