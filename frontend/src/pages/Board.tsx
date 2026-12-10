@@ -13,7 +13,12 @@ export function Board() {
   const { data, status, asOf, error } = useApi<BoardResponse>("/board", { maxAgeSec: 900, asOf: (d) => d.built_at, refreshSec: 300 });
   const [params] = useSearchParams();
   const q = (params.get("q") ?? "").toLowerCase();
-  const [showAll, setShowAll] = useState(false);
+  // null until the user clicks Proven / All. Until then the default follows the data: "All" while
+  // nothing is proven (so the board is never empty by default), "Proven" once anything is.
+  const [chosen, setChosen] = useState<"proven" | "all" | null>(null);
+  const provenCount = data ? (data.counts?.PROVEN ?? data.cards.filter((c) => c.evidence.state === "PROVEN").length) : 0;
+  const showAll = chosen ? chosen === "all" : provenCount === 0;
+  const setShowAll = (all: boolean) => setChosen(all ? "all" : "proven");
   const [sort, setSort] = useState<Sort>("edge");
   const [active, setActive] = useState<BoardCard | null>(null);
 

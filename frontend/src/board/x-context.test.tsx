@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Board } from "../pages/Board";
 import { stubFetch } from "../test-fetch";
 import { board, card } from "./fixtures";
-import type { BoardCard, ModelXView, XContext } from "./types";
+import demoBoard from "../../public/demo/board.json";
+import type { BoardCard, BoardResponse, ModelXView, XContext } from "./types";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -126,5 +127,45 @@ describe("Trade Board X context", () => {
   it("drops a non-http post URL instead of linking it", async () => {
     const block = (await renderCard({ x_context: xc({ posts: [{ url: "javascript:alert(1)" }] }) }))!;
     expect(within(block).queryByRole("link")).not.toBeInTheDocument();
+  });
+});
+
+describe("Demo board X context sample data", () => {
+  const demo = demoBoard as unknown as BoardResponse;
+  const withX = demo.cards.filter((c) => c.x_context);
+
+  it("has several cards with well-formed x_context, mixing LIVE, STALE and hard news", () => {
+    expect(withX.length).toBeGreaterThanOrEqual(3);
+    for (const c of withX) {
+      const x = c.x_context!;
+      expect(["LIVE", "STALE", "OFF"]).toContain(x.status);
+      expect(x.stale).toBe(x.status === "STALE");
+      expect(typeof x.summary).toBe("string");
+      expect(typeof x.hard_news).toBe("boolean");
+      expect(typeof x.hard_news_text).toBe("string");
+      expect(x.features).toBeTypeOf("object");
+      for (const p of x.posts) expect(p.url).toMatch(/^https:\/\/x\.com\/example_[a-z]+\/status\/\d+$/);
+    }
+    const statuses = new Set(withX.map((c) => c.x_context!.status));
+    expect(statuses).toContain("LIVE");
+    expect(statuses).toContain("STALE");
+    expect(withX.some((c) => c.x_context!.hard_news)).toBe(true);
+    expect(withX.some((c) => c.model_x?.applied)).toBe(true);
+    expect(demo.counts.PROVEN).toBe(0); // the demo board still has nothing proven
+  });
+
+  it("renders the X context block for a demo card under /demo/board", async () => {
+    const first = withX.find((c) => c.model_x?.applied)!;
+    stubFetch({ "/static/terminal/demo/board.json": [200, { ...demo, cards: [first] }], "/api/board": [200, board([first])] });
+    window.history.pushState({}, "", "/demo/board");
+    try {
+      render(<MemoryRouter initialEntries={["/demo/board"]}><Board /></MemoryRouter>);
+      await screen.findByText(first.matchup);
+      const block = screen.getByRole("region", { name: "X context" });
+      expect(within(block).getByText(first.x_context!.summary)).toBeInTheDocument();
+      expect(within(block).getByLabelText("Model + X")).toBeInTheDocument();
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
   });
 });

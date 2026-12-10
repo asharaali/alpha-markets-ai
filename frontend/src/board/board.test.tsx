@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -12,14 +12,56 @@ const renderBoard = (path = "/board") =>
   render(<MemoryRouter initialEntries={[path]}><Board /></MemoryRouter>);
 
 describe("Trade Board", () => {
-  it("shows only proven trades by default and says how many are being watched", async () => {
+  it("defaults to All when nothing is proven, so the watching cards show", async () => {
     stubFetch({ "/api/board": [200, board([watching("w1", "Jets at Bills"), watching("w2", "Rams at Seahawks")])] });
     renderBoard();
-    expect(await screen.findByText("No proven trades right now. 2 ideas are being watched.")).toBeInTheDocument();
+    expect(await screen.findByText("Jets at Bills")).toBeInTheDocument();
+    expect(screen.getByText("Rams at Seahawks")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "All" })).toHaveClass("on");
+    expect(screen.getByRole("button", { name: "Proven" })).not.toHaveClass("on");
+    expect(screen.queryByText(/No proven trades right now/)).not.toBeInTheDocument();
+  });
+
+  it("defaults to Proven once at least one pick is proven", async () => {
+    stubFetch({ "/api/board": [200, board([card(), watching("w1", "Jets at Bills")])] });
+    renderBoard();
+    expect(await screen.findByText("Bengals at Commanders")).toBeInTheDocument();
     expect(screen.queryByText("Jets at Bills")).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Show all" }));
+    expect(screen.getByRole("button", { name: "Proven" })).toHaveClass("on");
+  });
+
+  it("respects the user's toggle: Proven with 0 proven shows the empty state, and a refresh does not override it", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const { calls } = stubFetch({ "/api/board": [200, board([watching("w1", "Jets at Bills"), watching("w2", "Rams at Seahawks")])] });
+      const user = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
+      renderBoard();
+      await screen.findByText("Jets at Bills");
+      await user.click(screen.getByRole("button", { name: "Proven" }));
+      expect(screen.getByText("No proven trades right now. 2 ideas are being watched.")).toBeInTheDocument();
+      expect(screen.queryByText("Jets at Bills")).not.toBeInTheDocument();
+      // A background refresh (refreshSec 300) must keep the user's choice.
+      const before = calls.filter((c) => c === "/api/board").length;
+      await act(async () => { await vi.advanceTimersByTimeAsync(301_000); });
+      await waitFor(() => expect(calls.filter((c) => c === "/api/board").length).toBeGreaterThan(before));
+      expect(screen.getByText("No proven trades right now. 2 ideas are being watched.")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Proven" })).toHaveClass("on");
+      await user.click(screen.getByRole("button", { name: "Show all" }));
+      expect(screen.getByText("Jets at Bills")).toBeInTheDocument();
+      expect(screen.getAllByText(/WATCHING/).length).toBeGreaterThan(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("respects the user's toggle to All when picks are proven", async () => {
+    stubFetch({ "/api/board": [200, board([card(), watching("w1", "Jets at Bills")])] });
+    renderBoard();
+    await screen.findByText("Bengals at Commanders");
+    await userEvent.click(screen.getByRole("button", { name: "All" }));
     expect(screen.getByText("Jets at Bills")).toBeInTheDocument();
-    expect(screen.getAllByText(/WATCHING/).length).toBeGreaterThan(0);
+    await userEvent.click(screen.getByRole("button", { name: "Proven" }));
+    expect(screen.queryByText("Jets at Bills")).not.toBeInTheDocument();
   });
 
   it("shows the calibrated hit next to price and edge, with the raw estimate on hover", async () => {

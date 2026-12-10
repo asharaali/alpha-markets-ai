@@ -6,7 +6,7 @@ export function NflSlate() {
   const { data, status, asOf, error } = useApi<Slate>("/slate", { maxAgeSec: 3600, asOf: slateAsOf, refreshSec: 300 });
   const games = (data?.games ?? []) as SlateEntry[];
   return (
-    <Panel title={data ? `NFL week ${data.week}` : "NFL slate"} source="nflverse · model" status={status} asOf={asOf} error={error}>
+    <Panel title={data ? `NFL week ${data.week}` : "NFL slate"} source="nflverse · model" status={status} asOf={asOf} error={error} className="slate">
       <table className="table">
         <thead><tr><th>Game</th><th>When / final</th><th className="r">Home win</th></tr></thead>
         <tbody>{games.map(({ game: g, projection: p }) => (
