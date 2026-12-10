@@ -1,0 +1,807 @@
+{
+ "timestamp": "2026-12-10T05:21:34Z",
+ "status": "success",
+ "season": {
+  "year": 2026,
+  "type": 2,
+  "name": "Regular Season",
+  "displayName": "2026"
+ },
+ "injuries": [
+  {
+   "id": "22",
+   "displayName": "Arizona Cardinals",
+   "injuries": [
+    {
+     "id": "-2091837",
+     "shortComment": "out",
+     "status": "Out",
+     "date": "2026-12-08T12:18Z",
+     "athlete": {
+      "firstName": "Eku",
+      "lastName": "Leota",
+      "displayName": "Eku Leota",
+      "shortName": "E. Leota",
+      "position": {
+       "id": "30",
+       "name": "Linebacker",
+       "displayName": "Linebacker",
+       "abbreviation": "LB",
+       "leaf": true
+      },
+      "team": {
+       "id": "22",
+       "slug": "arizona-cardinals",
+       "name": "Cardinals",
+       "abbreviation": "ARI",
+       "displayName": "Arizona Cardinals"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Ribs",
+      "location": "Torso",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-20"
+     }
+    },
+    {
+     "id": "-2091838",
+     "shortComment": "out",
+     "status": "Out",
+     "date": "2026-12-08T12:18Z",
+     "athlete": {
+      "firstName": "Max",
+      "lastName": "Melton",
+      "displayName": "Max Melton",
+      "shortName": "M. Melton",
+      "position": {
+       "id": "29",
+       "name": "Cornerback",
+       "displayName": "Cornerback",
+       "abbreviation": "CB",
+       "leaf": true
+      },
+      "team": {
+       "id": "22",
+       "slug": "arizona-cardinals",
+       "name": "Cardinals",
+       "abbreviation": "ARI",
+       "displayName": "Arizona Cardinals"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-20"
+     }
+    },
+    {
+     "id": "-2091839",
+     "shortComment": "out",
+     "status": "Out",
+     "date": "2026-12-08T12:18Z",
+     "athlete": {
+      "firstName": "Cody",
+      "lastName": "Simon",
+      "displayName": "Cody Simon",
+      "shortName": "C. Simon",
+      "position": {
+       "id": "30",
+       "name": "Linebacker",
+       "displayName": "Linebacker",
+       "abbreviation": "LB",
+       "leaf": true
+      },
+      "team": {
+       "id": "22",
+       "slug": "arizona-cardinals",
+       "name": "Cardinals",
+       "abbreviation": "ARI",
+       "displayName": "Arizona Cardinals"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Shoulder",
+      "location": "Arm",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-20"
+     }
+    },
+    {
+     "id": "-2091836",
+     "shortComment": "out",
+     "status": "Out",
+     "date": "2026-12-08T12:18Z",
+     "athlete": {
+      "firstName": "Jon",
+      "lastName": "Gaines II",
+      "displayName": "Jon Gaines II",
+      "shortName": "J. Gaines II",
+      "position": {
+       "id": "73",
+       "name": "Guard",
+       "displayName": "Guard",
+       "abbreviation": "G",
+       "leaf": false
+      },
+      "team": {
+       "id": "22",
+       "slug": "arizona-cardinals",
+       "name": "Cardinals",
+       "abbreviation": "ARI",
+       "displayName": "Arizona Cardinals"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "4",
+      "name": "INJURY_STATUS_OUT",
+      "description": "out",
+      "abbreviation": "O"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Ankle",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-20"
+     }
+    },
+    {
+     "id": "652425",
+     "shortComment": "Williams recorded 10 total tackles (seven solo) during Sunday's 39-38 win over the Eagles.",
+     "status": "Active",
+     "date": "2026-12-10T03:54Z",
+     "athlete": {
+      "firstName": "Wydett",
+      "lastName": "Williams Jr.",
+      "displayName": "Wydett Williams Jr.",
+      "shortName": "W. Williams Jr.",
+      "position": {
+       "id": "36",
+       "name": "Safety",
+       "displayName": "Safety",
+       "abbreviation": "S",
+       "leaf": true
+      },
+      "team": {
+       "id": "22",
+       "slug": "arizona-cardinals",
+       "name": "Cardinals",
+       "abbreviation": "ARI",
+       "displayName": "Arizona Cardinals"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "0",
+      "name": "INJURY_STATUS_ACTIVE",
+      "description": "active",
+      "abbreviation": "A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "displayName": "Atlanta Falcons",
+   "injuries": [
+    {
+     "id": "652324",
+     "shortComment": "Collins (concussion) did not participate in Wednesday's practice, Tori McElhaney of the Falcons' official site reports.",
+     "status": "Questionable",
+     "date": "2026-12-10T00:22Z",
+     "athlete": {
+      "firstName": "Beaux",
+      "lastName": "Collins",
+      "displayName": "Beaux Collins",
+      "shortName": "B. Collins",
+      "position": {
+       "id": "1",
+       "name": "Wide Receiver",
+       "displayName": "Wide Receiver",
+       "abbreviation": "WR",
+       "leaf": true
+      },
+      "team": {
+       "id": "1",
+       "slug": "atlanta-falcons",
+       "name": "Falcons",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Falcons"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Concussion",
+      "location": "Head",
+      "detail": "Concussion",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "652280",
+     "shortComment": "Branch (hamstring) was listed as a limited participant in Wednesday's practice.",
+     "status": "Questionable",
+     "date": "2026-12-09T21:08Z",
+     "athlete": {
+      "firstName": "Zachariah",
+      "lastName": "Branch",
+      "displayName": "Zachariah Branch",
+      "shortName": "Z. Branch",
+      "position": {
+       "id": "1",
+       "name": "Wide Receiver",
+       "displayName": "Wide Receiver",
+       "abbreviation": "WR",
+       "leaf": true
+      },
+      "team": {
+       "id": "1",
+       "slug": "atlanta-falcons",
+       "name": "Falcons",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Falcons"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "652278",
+     "shortComment": "Dotson (hamstring) was a limited practice participant Wednesday.",
+     "status": "Questionable",
+     "date": "2026-12-09T21:02Z",
+     "athlete": {
+      "firstName": "Jahan",
+      "lastName": "Dotson",
+      "displayName": "Jahan Dotson",
+      "shortName": "J. Dotson",
+      "position": {
+       "id": "1",
+       "name": "Wide Receiver",
+       "displayName": "Wide Receiver",
+       "abbreviation": "WR",
+       "leaf": true
+      },
+      "team": {
+       "id": "1",
+       "slug": "atlanta-falcons",
+       "name": "Falcons",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Falcons"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "-2092512",
+     "shortComment": "questionable",
+     "status": "Questionable",
+     "date": "2026-12-09T20:56Z",
+     "athlete": {
+      "firstName": "DeMarcco",
+      "lastName": "Hellams",
+      "displayName": "DeMarcco Hellams",
+      "shortName": "D. Hellams",
+      "position": {
+       "id": "36",
+       "name": "Safety",
+       "displayName": "Safety",
+       "abbreviation": "S",
+       "leaf": true
+      },
+      "team": {
+       "id": "1",
+       "slug": "atlanta-falcons",
+       "name": "Falcons",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Falcons"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Foot",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "652419",
+     "shortComment": "Watts recorded 10 tackles (seven solo) and a pass defensed during Sunday's 20-12 loss versus the Lions.",
+     "status": "Active",
+     "date": "2026-12-10T03:34Z",
+     "athlete": {
+      "firstName": "Xavier",
+      "lastName": "Watts",
+      "displayName": "Xavier Watts",
+      "shortName": "X. Watts",
+      "position": {
+       "id": "36",
+       "name": "Safety",
+       "displayName": "Safety",
+       "abbreviation": "S",
+       "leaf": true
+      },
+      "team": {
+       "id": "1",
+       "slug": "atlanta-falcons",
+       "name": "Falcons",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Falcons"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "0",
+      "name": "INJURY_STATUS_ACTIVE",
+      "description": "active",
+      "abbreviation": "A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "33",
+   "displayName": "Baltimore Ravens",
+   "injuries": [
+    {
+     "id": "652373",
+     "shortComment": "The Ravens designated Kone (quadriceps) to return from injured reserve Wednesday.",
+     "status": "Injured Reserve",
+     "date": "2026-12-10T01:52Z",
+     "athlete": {
+      "firstName": "Bilhal",
+      "lastName": "Kone",
+      "displayName": "Bilhal Kone",
+      "shortName": "B. Kone",
+      "position": {
+       "id": "29",
+       "name": "Cornerback",
+       "displayName": "Cornerback",
+       "abbreviation": "CB",
+       "leaf": true
+      },
+      "team": {
+       "id": "33",
+       "slug": "baltimore-ravens",
+       "name": "Ravens",
+       "abbreviation": "BAL",
+       "displayName": "Baltimore Ravens"
+      },
+      "status": {
+       "id": "13",
+       "name": "Day-To-Day",
+       "type": "day-to-day",
+       "abbreviation": "Day-To-Day"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "5",
+      "name": "INJURY_STATUS_IR",
+      "description": "Injured Reserve",
+      "abbreviation": "IR"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "IR-R",
+       "abbreviation": "IR-R"
+      },
+      "type": "Quadriceps",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "652329",
+     "shortComment": "Madubuike (hamstring) was a limited participant in Wednesday's practice.",
+     "status": "Questionable",
+     "date": "2026-12-10T00:31Z",
+     "athlete": {
+      "firstName": "Nnamdi",
+      "lastName": "Madubuike",
+      "displayName": "Nnamdi Madubuike",
+      "shortName": "N. Madubuike",
+      "position": {
+       "id": "32",
+       "name": "Defensive Tackle",
+       "displayName": "Defensive Tackle",
+       "abbreviation": "DT",
+       "leaf": true
+      },
+      "team": {
+       "id": "33",
+       "slug": "baltimore-ravens",
+       "name": "Ravens",
+       "abbreviation": "BAL",
+       "displayName": "Baltimore Ravens"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Hamstring",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "652328",
+     "shortComment": "Hawkins (knee) was a limited participant at the Ravens' practice Wednesday.",
+     "status": "Questionable",
+     "date": "2026-12-10T00:31Z",
+     "athlete": {
+      "firstName": "Jaylinn",
+      "lastName": "Hawkins",
+      "displayName": "Jaylinn Hawkins",
+      "shortName": "J. Hawkins",
+      "position": {
+       "id": "36",
+       "name": "Safety",
+       "displayName": "Safety",
+       "abbreviation": "S",
+       "leaf": true
+      },
+      "team": {
+       "id": "33",
+       "slug": "baltimore-ravens",
+       "name": "Ravens",
+       "abbreviation": "BAL",
+       "displayName": "Baltimore Ravens"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Knee",
+      "location": "Leg",
+      "detail": "Not Specified",
+      "side": "Left",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "652313",
+     "shortComment": "Hendrickson (elbow) did not practice Wednesday, Sam Cohn of The Baltimore Sun reports.",
+     "status": "Questionable",
+     "date": "2026-12-10T00:08Z",
+     "athlete": {
+      "firstName": "Trey",
+      "lastName": "Hendrickson",
+      "displayName": "Trey Hendrickson",
+      "shortName": "T. Hendrickson",
+      "position": {
+       "id": "30",
+       "name": "Linebacker",
+       "displayName": "Linebacker",
+       "abbreviation": "LB",
+       "leaf": true
+      },
+      "team": {
+       "id": "33",
+       "slug": "baltimore-ravens",
+       "name": "Ravens",
+       "abbreviation": "BAL",
+       "displayName": "Baltimore Ravens"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "2",
+      "name": "INJURY_STATUS_QUESTIONABLE",
+      "description": "questionable",
+      "abbreviation": "Q"
+     },
+     "details": {
+      "fantasyStatus": {
+       "description": "QUESTIONABLE",
+       "abbreviation": "QUESTIONABLE"
+      },
+      "type": "Elbow",
+      "location": "Arm",
+      "detail": "Not Specified",
+      "side": "Not Specified",
+      "returnDate": "2026-12-13"
+     }
+    },
+    {
+     "id": "652314",
+     "shortComment": "Patterson could be nearing the end of his time as Baltimore's starting kicker, Ryan Mink of the Ravens' official website reports.",
+     "status": "Active",
+     "date": "2026-12-10T00:09Z",
+     "athlete": {
+      "firstName": "Riley",
+      "lastName": "Patterson",
+      "displayName": "Riley Patterson",
+      "shortName": "R. Patterson",
+      "position": {
+       "id": "22",
+       "name": "Place kicker",
+       "displayName": "Place Kicker",
+       "abbreviation": "PK",
+       "leaf": true
+      },
+      "team": {
+       "id": "33",
+       "slug": "baltimore-ravens",
+       "name": "Ravens",
+       "abbreviation": "BAL",
+       "displayName": "Baltimore Ravens"
+      },
+      "status": {
+       "id": "1",
+       "name": "Active",
+       "type": "active",
+       "abbreviation": "Active"
+      }
+     },
+     "source": {
+      "id": "1",
+      "description": "basic/manual",
+      "state": "basic"
+     },
+     "type": {
+      "id": "0",
+      "name": "INJURY_STATUS_ACTIVE",
+      "description": "active",
+      "abbreviation": "A"
+     }
+    }
+   ]
+  }
+ ]
+}

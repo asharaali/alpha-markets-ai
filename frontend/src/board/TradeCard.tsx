@@ -1,6 +1,7 @@
 import { kickoffTime } from "../lib/slate";
 import { cents, edge, pct } from "./format";
 import type { BoardCard } from "./types";
+import { InjuriesBlock, LiveChip } from "./EspnBlock";
 import { XContextBlock } from "./XContextBlock";
 
 const MARK = { PROVEN: "●", WATCHING: "○", FAILING: "✕" } as const;
@@ -30,6 +31,7 @@ export function TradeCard({ card, onTrade }: { card: BoardCard; onTrade: (c: Boa
         <span className={`state-mark mark-${state}`} title={ev.state} aria-hidden="true" />
         <header className="tr-match">
           <h3>{card.matchup}</h3>
+          {card.live && <LiveChip live={card.live} />}
           <span className="muted">{card.selection} · {card.side.toUpperCase()} · Kalshi</span>
         </header>
         {/* display: contents on desktop (cells join the row grid); a labelled mini-grid when stacked on mobile. */}
@@ -58,6 +60,7 @@ export function TradeCard({ card, onTrade }: { card: BoardCard; onTrade: (c: Boa
             ? <span className="num" title={card.sizing_note}> · stake ${card.stake.toFixed(2)} ({card.contracts} contracts){card.capped_by ? ` · ${card.capped_by}` : ""}</span>
             : <span> · {ev.state === "PROVEN" ? `no stake: ${card.sizing_note}` : "no stake until proven"}</span>}
         </p>
+        {card.injuries && <InjuriesBlock inj={card.injuries} matchup={card.matchup} />}
         {card.missing.length > 0 && <p className="missing">{card.missing.join(" ")}</p>}
         {card.x_context && <XContextBlock x={card.x_context} modelX={card.model_x} />}
       </div>

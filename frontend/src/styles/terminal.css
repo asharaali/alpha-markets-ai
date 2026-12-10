@@ -192,6 +192,19 @@ button, input, select, textarea { font-family: inherit; font-variant-numeric: in
 .why { margin: 0 0 2px; color: var(--text); font-size: 12px; }
 .record, .missing { margin: 2px 0; color: var(--muted); font-size: 11px; }
 .missing { color: var(--warn); }
+/* ESPN (unofficial) injuries + live chip: display only, never in the model. */
+.live-chip { align-self: flex-start; font: 600 10px var(--mono); letter-spacing: .06em; padding: 0 4px; border: 1px solid currentColor; }
+.live-in { color: var(--good); } .live-post { color: var(--muted); } .live-chip.live-stale { color: var(--warn); }
+.inj { margin: 3px 0; font-size: 11px; color: var(--muted); }
+.inj p { margin: 1px 0; }
+.inj-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.inj-head em { font: 500 10px var(--mono); color: var(--faint); font-style: normal; letter-spacing: .08em; }
+.inj-src { font: 11px var(--mono); color: var(--faint); }
+.inj-stale { font: 600 10px var(--mono); color: var(--warn); letter-spacing: .06em; }
+.inj-note { font: 11px var(--mono); color: var(--muted); }
+.inj-side { overflow-wrap: anywhere; }
+.inj-side b { color: var(--text); font-weight: 600; }
+.inj-is-stale .inj-side { opacity: .75; }
 .x-context { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--muted); }
 .x-context p { margin: 2px 0; }
 .x-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

@@ -33,6 +33,7 @@ async def build_cards(analysis, user):
     """Value cards and likely-winner cards for the current analysis (shared by
     /api/opportunities and /api/board)."""
     from app.data import teams
+    from app.data.espn_nfl import INJURY_UNKNOWN_NOTE
     from app.strategies import explain
     from app.strategies import recommendation as rec
 
@@ -51,9 +52,9 @@ async def build_cards(analysis, user):
         if context is not None:
             missing = list(getattr(context, "missing_notes", None) or [])
             if not context.injuries or not any(context.injuries.values()):
-                missing.append(
-                    "No injury report reached this game. Availability is unknown, not "
-                    "assumed healthy.")
+                # Exact text matters: the Board's ESPN attach (display only) rewrites it
+                # when ESPN has data for the game's teams.
+                missing.append(INJURY_UNKNOWN_NOTE)
             if context.weather is None:
                 missing.append("No kickoff weather forecast was available.")
         card = rec.build(
@@ -504,6 +505,27 @@ async def _x_snapshots(game_ids, now):
         return {}
 
 
+async def _espn_attach(cards, analysis, now):
+    """ESPN injuries + live score on each card: DISPLAY ONLY, added after every model field is
+    final. Reads the job's cache file off the loop; never fetches. Any failure leaves the
+    cards exactly as they were."""
+    from app.data import espn_nfl
+
+    try:
+        cache = await espn_nfl.read_async()
+        if not cache:
+            return cards
+        game_teams = {}
+        for gid, ctx in (getattr(analysis, "contexts", None) or {}).items():
+            game = getattr(ctx, "game", None)
+            if game is not None and getattr(game, "away", None) and getattr(game, "home", None):
+                game_teams[gid] = (game.away, game.home)
+        return espn_nfl.attach(cards, cache, game_teams=game_teams, now=now)
+    except Exception as exc:  # noqa: BLE001 - display-only data must not break the board
+        log.warning("espn attach skipped: %s", exc)
+        return cards
+
+
 async def board_payload(user):
     """The Trade Board payload (shared by /api/board and the research briefs)."""
     import asyncio
@@ -525,6 +547,7 @@ async def board_payload(user):
                                live_allowed=live_trading_available(user)[0], risk=risk,
                                model_x_views=model_x.views(analysis, snapshots, now=now))
     cards = x_context.attach(cards, snapshots, now=now)
+    cards = await _espn_attach(cards, analysis, now)
     counts = {s: sum(1 for c in cards if c["evidence"]["state"] == s)
               for s in ("PROVEN", "WATCHING", "FAILING")}
     return {

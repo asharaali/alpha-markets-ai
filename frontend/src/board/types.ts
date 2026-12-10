@@ -20,6 +20,39 @@ export interface BoardCard {
   x_context?: XContext;
   /** Separate "model + X" family. WATCHING / stake 0 until PROVEN. Does not replace ensemble numbers. */
   model_x?: ModelXView;
+  /** ESPN (unofficial) injury report for both teams. Display only, NOT in the model. Absent when ESPN has nothing for this game. */
+  injuries?: CardInjuries;
+  /** ESPN (unofficial) game status / score. Display only. Absent when ESPN has no row for this game. */
+  live?: CardLive;
+}
+
+export interface InjuredPlayer {
+  player: string; short: string; pos: string; status: string; note: string;
+  date: string | null; injury: string | null;
+}
+
+export interface CardInjuries {
+  /** When the ESPN feed was fetched (UNIX seconds). */
+  as_of: number;
+  /** Older than 12h: shown, but marked STALE and never read as current. */
+  stale: boolean;
+  source: string;
+  note: string;
+  away_team: string; home_team: string;
+  /** null: ESPN has no report for this team (availability unknown). []: ESPN lists nobody injured. */
+  away: InjuredPlayer[] | null;
+  home: InjuredPlayer[] | null;
+}
+
+export interface CardLive {
+  state: "pre" | "in" | "post";
+  completed: boolean;
+  detail: string;
+  away_score: number | null;
+  home_score: number | null;
+  as_of: number;
+  stale: boolean;
+  source?: string;
 }
 
 export interface ModelXView {

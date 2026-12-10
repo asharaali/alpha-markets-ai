@@ -44,7 +44,7 @@ def _record(name: str, **fields: Any) -> None:
 # never went live (2026-11-23). Heavy jobs start a minute apart, after a quiet first minute.
 START_DELAYS = {"calibration": 20, "market_snapshots": 75, "grading": 150, "research_snapshots": 240,
                 "macro_refresh": 330, "sports_refresh": 400,
-                "politics_refresh": 470}
+                "politics_refresh": 470, "espn_nfl_refresh": 540}
 
 
 def start_delay(name: str) -> float:
@@ -168,6 +168,14 @@ async def _politics_once() -> Dict[str, Any]:
     return await refresh.refresh()
 
 
+async def _espn_nfl_once() -> Dict[str, Any]:
+    """ESPN NFL injuries + scores for Board display (display only, never in the model).
+    Runs every 5 min; the module itself decides what is due (scoreboard 5 min on game days,
+    30 min otherwise; the 9 MB injuries feed at most every 30 min)."""
+    from app.data import espn_nfl
+    return await espn_nfl.refresh()
+
+
 def job_specs():
     return [
         ("calibration", 6 * 3600, _calibrate_once),
@@ -177,6 +185,7 @@ def job_specs():
         ("macro_refresh", 900, _macro_once),
         ("sports_refresh", 300, _sports_once),
         ("politics_refresh", 900, _politics_once),
+        ("espn_nfl_refresh", 300, _espn_nfl_once),
     ]
 
 
