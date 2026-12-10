@@ -1,0 +1,47 @@
+# Alpha Markets — FastAPI app behind Caddy.
+# Installed to /etc/systemd/system/alpha-markets.service by deploy/vultr/setup.sh.
+#
+# ONE worker on purpose: the SQLite database and the in-process background jobs
+# (app.jobs.scheduler) must not be duplicated. More workers = jobs run N times,
+# double Odds API spend, and SQLite write contention.
+
+[Unit]
+Description=Alpha Markets (uvicorn app.main:app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=alpha
+Group=alpha
+WorkingDirectory=/opt/alpha-markets/backend
+# systemd reads this as root before dropping to User=, so the file can stay root:root 600.
+EnvironmentFile=/etc/alpha-markets.env
+Environment=PYTHONUNBUFFERED=1
+# The code tree is read-only under ProtectSystem=strict; don't try to write __pycache__ there.
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/alpha-markets/venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 --port 8000 --workers 1 \
+    --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=5
+# Give the lifespan hook time to cancel the background jobs cleanly.
+TimeoutStopSec=30
+
+# ---- hardening ----
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/alpha-markets
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

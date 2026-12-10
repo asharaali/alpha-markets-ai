@@ -1,0 +1,29 @@
+# Alpha Markets — Caddy reverse proxy.
+# Installed to /etc/caddy/Caddyfile by deploy/vultr/setup.sh.
+# After editing: sudo systemctl reload caddy
+
+# ---- Bare IP, plain HTTP (pre-domain / pre-cutover) ----
+# NOTE: passwords cross the wire unencrypted on this block. Use it to smoke-test,
+# then switch to the HTTPS block below before logging in for real.
+:80 {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000
+}
+
+# ---- HTTPS on the real domain (enable at cutover) ----
+# 1. Point an A record for terminal.asharali.com at this server's IP.
+# 2. Make sure ports 80 and 443 are open (ufw / Vultr firewall).
+# 3. Uncomment the block below. Optionally delete the :80 block above — Caddy
+#    already redirects http://terminal.asharali.com to HTTPS on its own.
+# 4. sudo systemctl reload caddy   (certificate is issued automatically)
+#
+# terminal.asharali.com {
+# 	encode zstd gzip
+# 	reverse_proxy 127.0.0.1:8000
+# 	header {
+# 		Strict-Transport-Security "max-age=31536000"
+# 		X-Content-Type-Options "nosniff"
+# 		Referrer-Policy "strict-origin-when-cross-origin"
+# 		-Server
+# 	}
+# }
