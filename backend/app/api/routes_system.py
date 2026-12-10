@@ -1,6 +1,7 @@
 """Auth, health and system status."""
 from __future__ import annotations
 
+import asyncio
 import time
 from typing import Any, Dict
 
@@ -75,10 +76,25 @@ def me(request: Request):
 
 
 @router.get("/api/health")
+@router.head("/api/health", include_in_schema=False)   # HEAD too: monitors probe with it
 async def health() -> Dict[str, Any]:
+    """Liveness only: Render's health check. In-memory values, nothing else.
+
+    No network, no SQLite, no artifact read, no lock. The detailed payload used to live
+    here; its schedule refresh and COUNT DISTINCTs over the predictions table outlasted
+    Render's 5-second check, and a deploy never went live (2026-12). Detail is at
+    /api/health/detail, behind a session.
+    """
+    return {"status": "ok", "app": settings.APP_NAME, "version": settings.VERSION,
+            "uptime_seconds": round(time.time() - STARTED_AT, 1)}
+
+
+@router.get("/api/health/detail")
+async def health_detail() -> Dict[str, Any]:
     """Everything a reader needs to tell a healthy instance from a degraded one."""
-    artifact = calibration.load()
-    counts = store.stats_snapshot()
+    # Off the event loop: an artifact read and several counts over a large table.
+    artifact = await asyncio.to_thread(calibration.load)
+    counts = await asyncio.to_thread(store.stats_snapshot)
     try:
         season, week = await engine.current_week()
         schedule_ok = True

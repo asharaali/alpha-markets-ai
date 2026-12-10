@@ -26,7 +26,7 @@ export async function overview(mount, { navigate, session }) {
   try {
     [opportunities, health] = await Promise.all([
       api("/api/opportunities?limit=8"),
-      api("/api/health"),
+      api("/api/health/detail"),
     ]);
     if (session.user) {
       try { portfolio = await api("/api/portfolio"); } catch { portfolio = null; }

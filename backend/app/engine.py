@@ -14,6 +14,7 @@ Order of operations, which matters:
 """
 from __future__ import annotations
 
+import asyncio
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -283,7 +284,8 @@ async def analyze(*, season: Optional[int] = None, week: Optional[int] = None,
 
     # Step 3: strategies read the adjusted projection against real prices.
     signals: Dict[str, List[Signal]] = {}
-    multipliers, _ = ensemble.performance_weights()
+    # Streams every settled prediction from SQLite on a cache miss: off the event loop.
+    multipliers, _ = await asyncio.to_thread(ensemble.performance_weights)
     ensembles: Dict[str, List[Signal]] = {}
     no_sides: Dict[str, List[Signal]] = {}
 

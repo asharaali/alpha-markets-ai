@@ -148,7 +148,7 @@ def build(state: Dict[str, Any], market_events: Dict[str, Any], approval: Any, g
 
 async def refresh() -> Dict[str, Any]:
     now = time.time()
-    state = _load(STATE)
+    state = await asyncio.to_thread(_load, STATE)
     errors: Dict[str, str] = {}
     approval, generic = await asyncio.gather(polls.fetch("approval", "trump"), polls.fetch("generic-ballot"),
                                              return_exceptions=True)
@@ -175,9 +175,15 @@ async def refresh() -> Dict[str, Any]:
         race_errors = await update_races(k, state, now)
     if race_errors:
         errors["races"] = "; ".join(race_errors)[:600]
-    _write(STATE, state)
-    blob = build(state, market_events, approval, generic, errors, now=now)
-    _write(BLOB, blob)
+
+    def finish() -> Dict[str, Any]:
+        # JSON serialisation of every race plus the board build: off the event loop.
+        _write(STATE, state)
+        blob = build(state, market_events, approval, generic, errors, now=now)
+        _write(BLOB, blob)
+        return blob
+
+    blob = await asyncio.to_thread(finish)
     return {"races": blob["sections"]["races"]["total"], "pending": blob["sections"]["races"]["pending"],
             "calls": k.calls, "errors": list(errors)}
 

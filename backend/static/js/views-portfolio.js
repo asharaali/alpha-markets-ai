@@ -257,7 +257,7 @@ export async function settings(mount, { navigate, session }) {
   mount.replaceChildren(loading(4));
   let health, portfolioData = null;
   try {
-    health = await api("/api/health");
+    health = await api("/api/health/detail");
     try { portfolioData = await api("/api/portfolio"); } catch { /* signed out is fine */ }
   } catch (err) {
     mount.replaceChildren(errorState(err, () => settings(mount, { navigate, session })));

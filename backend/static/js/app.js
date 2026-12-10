@@ -96,7 +96,7 @@ async function refreshStatus() {
   const foot = document.getElementById("footStatus");
   const meta = document.getElementById("topMeta");
   try {
-    const health = await api("/api/health");
+    const health = await api("/api/health/detail");
     session.health = health;
     const calibrating = !health.model.calibrated;
     foot.replaceChildren(

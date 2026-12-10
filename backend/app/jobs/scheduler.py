@@ -83,7 +83,7 @@ async def _calibrate_once() -> Dict[str, Any]:
     """
     from app.models import calibration
 
-    if calibration.load() is not None:
+    if await asyncio.to_thread(calibration.load) is not None:
         return {"status": "already calibrated"}
     log.info("no game model artifact found — fitting in a background process")
     proc = await asyncio.create_subprocess_exec(*_FIT_COMMAND, cwd=_BACKEND_DIR)
@@ -104,16 +104,25 @@ async def _snapshot_once() -> Dict[str, Any]:
 
     analysis = await engine.analyze()
     engine.remember_analysis(analysis)
-    written = store.record_snapshots(analysis.quotes)
-    predictions = store.record_predictions(engine.prediction_rows(analysis))
-    predictions += store.record_predictions(engine.per_strategy_rows(analysis))
-    # "model + X": the ensemble shifted by LIVE X features, its own family (app.research.model_x).
-    # X is optional research data: a failed read must not cost this tick's other predictions.
-    try:
-        from app.research import model_x
-        predictions += model_x.record(analysis)
-    except Exception as exc:  # noqa: BLE001
-        log.warning("model_x predictions skipped: %s", exc)
+
+    def persist():
+        # SQLite writes plus a "previous row" lookup per prediction over a large table:
+        # run in a worker thread (store connections are per-thread) so the loop keeps
+        # answering requests while a slate is written.
+        written = store.record_snapshots(analysis.quotes)
+        predictions = store.record_predictions(engine.prediction_rows(analysis))
+        predictions += store.record_predictions(engine.per_strategy_rows(analysis))
+        # "model + X": the ensemble shifted by LIVE X features, its own family
+        # (app.research.model_x). X is optional research data: a failed read must not cost
+        # this tick's other predictions.
+        try:
+            from app.research import model_x
+            predictions += model_x.record(analysis)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("model_x predictions skipped: %s", exc)
+        return written, predictions
+
+    written, predictions = await asyncio.to_thread(persist)
     return {"quotes": len(analysis.quotes), "snapshots": written,
             "predictions_recorded": predictions,
             "week": analysis.week}
@@ -124,7 +133,7 @@ async def _grade_once() -> Dict[str, Any]:
 
     result = await grading.grade_finished_games()
     result.update(await grading.settle_positions())
-    removed = store.prune_snapshots()
+    removed = await asyncio.to_thread(store.prune_snapshots)
     result["snapshots_pruned"] = removed
     return result
 

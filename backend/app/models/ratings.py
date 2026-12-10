@@ -16,6 +16,7 @@ season, with no current-season games at all, ratings are entirely the decayed pr
 """
 from __future__ import annotations
 
+import asyncio
 import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -171,6 +172,13 @@ async def build(season: int, week: int, *,
             if w > 1e-4:
                 weighted.append((tg, w))
 
+    # The ridge fits are pure-Python CPU (one solve per metric); off the event loop so a
+    # board refresh never stalls request handling (/api/health) on the half-CPU host.
+    return await asyncio.to_thread(_fit_all, season, week, weighted, seasons_used)
+
+
+def _fit_all(season: int, week: int, weighted: List[Tuple[TeamGame, float]],
+             seasons_used: List[int]) -> RatingSet:
     from app.data import teams as team_registry
     team_index = {abbr: i for i, abbr in enumerate(team_registry.ALL_ABBRS)}
     ratings = {abbr: TeamRating(team=abbr) for abbr in team_index}

@@ -11,9 +11,10 @@ the rule that priced it.
 """
 from __future__ import annotations
 
+import asyncio
 import time
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from app.core.logging import get_logger
 from app.core.types import MarketType
@@ -161,6 +162,10 @@ def _kickoff_timestamp(value: Any) -> Optional[float]:
 
 
 async def _closing_prices(rows: Sequence[Dict[str, Any]]) -> Dict[str, Optional[float]]:
+    return await asyncio.to_thread(_closing_prices_sync, rows)
+
+
+def _closing_prices_sync(rows: Sequence[Dict[str, Any]]) -> Dict[str, Optional[float]]:
     """Closing mid per ticker, cut off at that ticker's own kickoff.
 
     Keyed per prediction row rather than per ticker because two predictions on the same
@@ -184,7 +189,9 @@ async def grade_finished_games(*, season: Optional[int] = None) -> Dict[str, Any
     from app.config import settings
 
     season = season or settings.SEASON
-    pending = store.pending_predictions()
+    # SQLite reads/writes below run in worker threads (store connections are per-thread),
+    # so a big grading pass never holds the event loop.
+    pending = await asyncio.to_thread(store.pending_predictions)
     if not pending:
         return {"graded": 0, "voided": 0, "still_pending": 0,
                 "note": "No pending predictions to grade."}
@@ -197,7 +204,20 @@ async def grade_finished_games(*, season: Optional[int] = None) -> Dict[str, Any
             schedule.setdefault(game.game_id, game)
 
     closing = await _closing_prices(pending)
+    graded, voided, still_pending = await asyncio.to_thread(
+        _settle_pending, pending, schedule, closing)
 
+    if graded or voided:
+        log.info("graded %d predictions, voided %d, %d still pending",
+                 graded, voided, still_pending)
+    return {"graded": graded, "voided": voided, "still_pending": still_pending,
+            "note": (f"Settled {graded} prediction(s) from finished games."
+                     if graded else "No games have finished since the last grading pass.")}
+
+
+def _settle_pending(pending: Sequence[Dict[str, Any]], schedule: Dict[str, Any],
+                    closing: Dict[str, Optional[float]]) -> Tuple[int, int, int]:
+    """Write every settleable prediction's outcome. Sync: called in a worker thread."""
     graded = voided = still_pending = 0
     for row in pending:
         game = schedule.get(row["game_id"])
@@ -216,13 +236,7 @@ async def grade_finished_games(*, season: Optional[int] = None) -> Dict[str, Any
         store.settle_prediction(row["id"], outcome=outcome,
                                 closing_prob=closing.get(row["id"]))
         graded += 1
-
-    if graded or voided:
-        log.info("graded %d predictions, voided %d, %d still pending",
-                 graded, voided, still_pending)
-    return {"graded": graded, "voided": voided, "still_pending": still_pending,
-            "note": (f"Settled {graded} prediction(s) from finished games."
-                     if graded else "No games have finished since the last grading pass.")}
+    return graded, voided, still_pending
 
 
 async def settle_positions(*, season: Optional[int] = None) -> Dict[str, Any]:
@@ -237,6 +251,11 @@ async def settle_positions(*, season: Optional[int] = None) -> Dict[str, Any]:
 
     season = season or settings.SEASON
     schedule = {g.game_id: g for g in await nflverse.schedule(seasons=[season])}
+    return await asyncio.to_thread(_settle_positions_sync, schedule)
+
+
+def _settle_positions_sync(schedule: Dict[str, Any]) -> Dict[str, Any]:
+    """Sync half of settle_positions: SQLite reads and writes, run in a worker thread."""
     settled = 0
     unresolved: List[Dict[str, Any]] = []
     store.init()

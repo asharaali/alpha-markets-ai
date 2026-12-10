@@ -110,6 +110,12 @@ async def schedule(seasons: Optional[Sequence[int]] = None) -> List[Game]:
     if path is None:
         return []
     want = set(str(s) for s in seasons) if seasons else None
+    # Parsed in a worker thread: every snapshot and grading tick reads games.csv, and on
+    # the half-CPU host the parse held the event loop long enough to miss health checks.
+    return await asyncio.to_thread(_parse_schedule, path, want)
+
+
+def _parse_schedule(path: Path, want: Optional[set]) -> List[Game]:
     rows = cs.stream(path, _SCHEDULE_COLS,
                      where=(lambda r: r.get("season") in want) if want else None,
                      strict=True)
@@ -219,6 +225,10 @@ async def injuries(season: int, *, week: Optional[int] = None) -> List[InjuryRep
                             required=False)
     if path is None:
         return []
+    return await asyncio.to_thread(_parse_injuries, path, season, week)
+
+
+def _parse_injuries(path: Path, season: int, week: Optional[int]) -> List[InjuryReport]:
     out: List[InjuryReport] = []
     for row in cs.stream(path, _INJURY_COLS):
         wk = cs.integer(row.get("week"))

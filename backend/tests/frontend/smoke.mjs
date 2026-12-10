@@ -88,13 +88,8 @@ async function run(name, fn, ctx = {}) {
   }
 }
 
-const health = await (await fetch("/api/health")).json();
-const slate = await (await fetch("/api/slate")).json();
-const gameId = slate.games?.[0]?.game?.game_id;
-console.log(`Server: ${BASE} — season ${health.season} week ${health.week}, `
-  + `model ${health.model.calibrated ? "calibrated" : "calibrating"}\n`);
-
-// Sign in so the account-gated branches are exercised too, not just their empty states.
+// Sign in first: every /api route except health/login/logout/me needs a session, including
+// /api/health/detail and /api/slate below. Also exercises the account-gated branches.
 await fetch("/api/signup", {
   method: "POST", headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ username: "smoketest", password: "smoketest-pw" }),
@@ -103,6 +98,19 @@ await fetch("/api/login", {
   method: "POST", headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ username: "smoketest", password: "smoketest-pw" }),
 }).catch(() => {});
+
+// /api/health is liveness only; the season/week/model fields live on /api/health/detail.
+const healthRes = await fetch("/api/health/detail");
+if (!healthRes.ok) {
+  console.log(`  FAIL  /api/health/detail returned ${healthRes.status} — is the smoketest `
+    + "account signed in? (sign-ups may be closed; create it or set ALLOW_SIGNUP)");
+  process.exit(1);
+}
+const health = await healthRes.json();
+const slate = await (await fetch("/api/slate")).json();
+const gameId = slate.games?.[0]?.game?.game_id;
+console.log(`Server: ${BASE} — season ${health.season} week ${health.week}, `
+  + `model ${health.model.calibrated ? "calibrated" : "calibrating"}\n`);
 
 const results = [];
 results.push(await run("dashboard", research.dashboard));
