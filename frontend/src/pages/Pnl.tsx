@@ -11,7 +11,7 @@ export interface PnlBlob { ready: boolean; received_at?: number; venues: Venue[]
   totals?: { equity: number | null; day_pnl: number | null; venues_counted: VenueName[]; venues_missing: VenueName[] };
   history: { ts: number; by_venue: Partial<Record<VenueName, number | null>> }[] }
 
-const LABEL: Record<VenueName, string> = { kalshi: "Kalshi", public: "Public", topstep: "Topstep 50K Combine" };
+export const LABEL: Record<VenueName, string> = { kalshi: "Kalshi", public: "Public", topstep: "Topstep 50K Combine" };
 const SOURCE: Record<VenueName, string> = {
   kalshi: "kalshi-monitor on your Mac · read-only",
   public: "Public API · read-only",
@@ -23,7 +23,7 @@ export const usd = (v: number | null | undefined, signed = false) => {
   const s = Math.abs(v).toLocaleString(undefined, { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return v < 0 ? `−${s}` : signed && v > 0 ? `+${s}` : s;
 };
-const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "good" : "bad");
+export const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "good" : "bad");
 
 /** Tiny equity line for one venue; gaps (failed pushes) are skipped, never drawn as zero. */
 export function Spark({ points }: { points: number[] }) {
@@ -75,15 +75,22 @@ export function Pnl() {
   return isDemo() ? <DemoPnl /> : <LivePnl />;
 }
 
+/** Shared with the Home P&L summary so the demo says the same thing in both places. */
+export function PnlDemoNote() {
+  return (
+    <>
+      <p>The live terminal shows combined P&amp;L across Kalshi, Public and a Topstep futures account.
+        Balances and positions are private, so they are not in the demo.</p>
+      <p className="footnote">How it works: a job on the owner's Mac reads each broker read-only and pushes a
+        snapshot with a token. Broker keys never touch the server.</p>
+    </>
+  );
+}
+
 function DemoPnl() {
   return (
       <div className="grid pnl-grid">
-        <Panel title="P&L" source="private" status="DEMO" asOf={null}>
-          <p>The live terminal shows combined P&amp;L across Kalshi, Public and a Topstep futures account.
-            Balances and positions are private, so they are not in the demo.</p>
-          <p className="footnote">How it works: a job on the owner's Mac reads each broker read-only and pushes a
-            snapshot with a token. Broker keys never touch the server.</p>
-        </Panel>
+        <Panel title="P&L" source="private" status="DEMO" asOf={null}><PnlDemoNote /></Panel>
       </div>
   );
 }
