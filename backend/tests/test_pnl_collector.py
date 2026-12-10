@@ -156,7 +156,10 @@ def test_topstep_after_hours_reads_balance_and_day_pnl(tmp_path):
     assert calls == ["Auth/loginKey", "Account/search", "Position/searchOpen"]   # reads only
     assert v["equity"] == 50555.25 and v["day_pnl"] == 155.25
     assert v["positions"][0]["symbol"] == "MNQ" and v["positions"][0]["qty"] == -1.0
-    assert "50KTC" not in json.dumps(v) and "777" not in json.dumps(v)
+    # The as_of wall-clock timestamp is excluded: its digits can coincidentally contain "777"
+    # (e.g. 1796877717), which would fail this leak check for reasons unrelated to account ids.
+    checked = {k: val for k, val in v.items() if k != "as_of"}
+    assert "50KTC" not in json.dumps(checked) and "777" not in json.dumps(checked)
 
 
 def test_topstep_login_failure_isolated(tmp_path):
