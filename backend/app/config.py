@@ -145,6 +145,18 @@ class Settings:
     LOGIN_MAX_FAILURES: int = _int("LOGIN_MAX_FAILURES", 5)
     LOGIN_LOCKOUT_SECONDS: int = _int("LOGIN_LOCKOUT_SECONDS", 900)
 
+    # ---------------- weather (api.weather.gov) ----------------
+    # NWS asks every client for a descriptive User-Agent. Keep the default generic: the repo is
+    # public, so no email or personal data here; override per deployment with NWS_USER_AGENT.
+    NWS_USER_AGENT: str = ""     # resolved below
+
+
+NWS_DEFAULT_USER_AGENT = "AlphaMarkets/2.0 (personal research; contact in repo README)"
+
+
+def nws_user_agent() -> str:
+    return os.getenv("NWS_USER_AGENT", "").strip() or NWS_DEFAULT_USER_AGENT
+
 
 def _current_season() -> int:
     pinned = os.getenv("SEASON", "").strip()
@@ -177,6 +189,7 @@ def _resolve_secret(data_dir: str) -> str:
 
 
 Settings.SEASON = _current_season()
+Settings.NWS_USER_AGENT = nws_user_agent()
 Settings.DB_PATH = os.getenv("DB_PATH") or str(Path(Settings.DATA_DIR) / "alpha.db")
 Settings.CACHE_DIR = os.getenv("CACHE_DIR") or str(Path(Settings.DATA_DIR) / "feed_cache")
 Settings.SITE_SECRET = _resolve_secret(Settings.DATA_DIR)

@@ -280,6 +280,7 @@ button, input, select, textarea { font-family: inherit; font-variant-numeric: in
 .macro-grid { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
 .kind { font: 600 8px var(--mono); letter-spacing: .1em; padding: 2px 4px; border: 1px solid currentColor; }
 .kind-print { color: var(--muted); } .kind-market { color: var(--accent); } .kind-quote { color: var(--warn); } .kind-index { color: var(--demo); }
+.kind-nowcast { color: var(--good); }
 .bar { display: inline-block; height: 6px; background: var(--accent); min-width: 1px; }
 .big-figure { margin: 6px 0; font-size: 13px; } .big-figure b { font-size: 26px; margin-right: 6px; }
 .home-grid > .wide { grid-column: 1 / -1; }

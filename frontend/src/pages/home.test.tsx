@@ -123,6 +123,32 @@ describe("Macro outlook", () => {
     expect(within(m).getByRole("link", { name: /All macro/ })).toHaveAttribute("href", "/macro");
   });
 
+  it("adds Latest BLS and nowcast rows, labelled by source, next to the FRED rows", async () => {
+    live$();
+    renderAt("/");
+    const m = await screen.findByRole("region", { name: "Macro outlook" });
+    await within(m).findByText("Latest BLS · official release");
+    expect(rowValue(m, "CPI YoY")).toHaveTextContent("4.08%");                 // the FRED row is kept
+    expect(rowValue(m, "BLS CPI YoY · Oct 2026")).toHaveTextContent("—");      // Oct 2025 missing at BLS: no fake YoY
+    expect(rowValue(m, "BLS core CPI YoY · Oct 2026")).toHaveTextContent("—");
+    expect(rowValue(m, "BLS unemployment · Nov 2026")).toHaveTextContent("4.0%");
+    expect(rowValue(m, "BLS payrolls change · Nov 2026")).toHaveTextContent("−6k");
+    expect(rowValue(m, "GDPNow Q4 2026")).toHaveTextContent("1.51% q/q ann.");
+    expect(rowValue(m, "CPI nowcast m/m · 2026-12")).toHaveTextContent("0.09%");
+  });
+
+  it("survives missing BLS and nowcast sections", async () => {
+    const { bls: _b, nowcasts: _n, ...rest } = live.sections;
+    live$({ "/api/macro": [200, { ...live, built_at: now(), sections: rest, errors: { bls: "BlsError: quota" } }] });
+    renderAt("/");
+    const m = await screen.findByRole("region", { name: "Macro outlook" });
+    await within(m).findByText("BLS unavailable", { selector: "dt" });
+    expect(rowValue(m, "GDPNow")).toHaveTextContent("unavailable");
+    expect(rowValue(m, "CPI nowcast m/m")).toHaveTextContent("unavailable");
+    expect(rowValue(m, "CPI YoY")).toHaveTextContent("4.08%");
+    expect(rowValue(m, "Hike 25bp")).toHaveTextContent("92%");
+  });
+
   it("shows LOADING before the first macro refresh has run", async () => {
     live$({ "/api/macro": [200, { ready: false }] });
     renderAt("/");

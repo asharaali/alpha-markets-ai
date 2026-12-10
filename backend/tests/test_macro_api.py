@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import auth
-from app.data.macro import fred, kalshi_macro, quotes, refresh, sentiment
+from app.data.macro import bls, cleveland, fred, kalshi_macro, quotes, refresh, sentiment
 from app.jobs import scheduler
 from app.main import app
 
@@ -19,7 +19,19 @@ def _ind(series, value):
 
 
 @pytest.fixture
-def sources(monkeypatch):
+def sources(monkeypatch, tmp_path):
+    monkeypatch.setattr(refresh, "PATH", tmp_path / "macro.json")   # never read a dev box's real cache
+
+    async def bls_fetch(now=None):
+        return {"items": [{"id": "LNS14000000", "label": "Unemployment rate", "value": 4.0}],
+                "source": bls.SOURCE, "kind": "print"}
+
+    async def cle_fetch():
+        return {"source": cleveland.SOURCE, "period_month": "2026-12", "cpi_mom": 0.09, "as_of": "2026-12-09 00:00"}
+
+    monkeypatch.setattr(bls, "fetch", bls_fetch)
+    monkeypatch.setattr(cleveland, "fetch", cle_fetch)
+
     async def fred_fetch(series):
         return _ind(series, 4.0)
 
@@ -52,7 +64,8 @@ def sources(monkeypatch):
 def test_refresh_builds_every_section(sources):
     blob = asyncio.run(refresh.build())
     assert blob["ready"] is True and blob["errors"] == {}
-    assert {"rates", "fed", "inflation", "jobs_growth", "recession", "markets", "sentiment"} <= set(blob["sections"])
+    assert {"rates", "fed", "inflation", "jobs_growth", "recession", "markets", "sentiment",
+            "bls", "nowcasts"} <= set(blob["sections"])
     assert blob["sections"]["fed"]["current_upper"] == 4.0          # fed odds use FRED's upper bound
 
 

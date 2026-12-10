@@ -22,7 +22,22 @@ SERIES = {
     "A191RL1Q225SBEA": ("Real GDP growth (q/q ann.)", "jobs_growth", "level"),
     "SP500": ("S&P 500 (FRED close)", "fallback", "level"),
     "DCOILWTICO": ("WTI crude (FRED close)", "fallback", "level"),
+    # Atlanta Fed GDPNow: quarterly; the last row is the current-quarter nowcast dated the quarter's first day.
+    "GDPNOW": ("GDPNow", "nowcast", "level"),
 }
+
+
+def quarter_label(date: str) -> str:
+    """'2026-10-01' -> 'Q4 2026'."""
+    year, month = int(date[:4]), int(date[5:7])
+    return f"Q{(month - 1) // 3 + 1} {year}"
+
+
+def gdpnow(ind: "Indicator") -> dict:
+    """The GDPNOW indicator as a labelled nowcast (a model estimate, not a print)."""
+    q = quarter_label(ind.as_of)
+    return {**ind.to_dict(), "label": f"GDPNow {q} (annualised real GDP growth)", "quarter": q,
+            "units": "% q/q annualised", "kind": "nowcast", "source": "Atlanta Fed GDPNow via FRED"}
 
 
 @dataclass
