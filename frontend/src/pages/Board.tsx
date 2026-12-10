@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { LogTrade } from "../board/LogTrade";
 import { Ticket } from "../board/Ticket";
-import { TradeCard } from "../board/TradeCard";
+import { BoardHead, TradeCard } from "../board/TradeCard";
 import type { BoardCard, BoardResponse } from "../board/types";
 import { Panel } from "../components/Panel";
 import { useApi } from "../lib/api";
@@ -59,7 +59,12 @@ export function Board() {
           </div>
         )}
         {data && cards.length === 0 && showAll && <p className="muted">{data.empty_reason ?? "Nothing matches."}</p>}
-        <div className="cards">{cards.map((c) => <TradeCard key={c.id + c.ticker} card={c} onTrade={trade} />)}</div>
+        {cards.length > 0 && (
+          <div className="cards trade-rows">
+            <BoardHead />
+            {cards.map((c) => <TradeCard key={c.id + c.ticker} card={c} onTrade={trade} />)}
+          </div>
+        )}
       </Panel>
       {active && (active.trade.in_app
         ? <Ticket card={active} onClose={() => setActive(null)} />
