@@ -14,6 +14,8 @@ import { Politics } from "./pages/Politics";
 import { SECTIONS } from "./sections";
 import { DemoBanner } from "./shell/DemoBanner";
 import { LoginScreen } from "./shell/LoginScreen";
+import { FeedsContext, useShellFeeds } from "./shell/feeds";
+import { StatusStrip } from "./shell/StatusStrip";
 import { Ticker } from "./shell/Ticker";
 import { TopBar } from "./shell/TopBar";
 
@@ -25,21 +27,30 @@ function Terminal() {
   const base = demo ? "/demo" : "";
   if (loading) return <div className="boot mono">ALPHA MARKETS TERMINAL</div>;
   if (!user) return <LoginScreen />;
+  return <Shell demo={demo} base={base} />;
+}
+
+/** Mounted only once signed in (or in demo), so the shell feeds never fire from the login screen. */
+function Shell({ demo, base }: { demo: boolean; base: string }) {
+  const feeds = useShellFeeds();
   return (
-    <div className="terminal">
-      {demo && <DemoBanner />}
-      <TopBar base={base} />
-      <Ticker />
-      <main className="content">
-        <Routes>
-          {SECTIONS.map((s) => (
-            <Route key={s.path} path={`${base}/${s.path}`}
-              element={s.module === null ? (BUILT[s.path] ?? <Home />) : <ComingSoon section={s} />} />
-          ))}
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </main>
-    </div>
+    <FeedsContext.Provider value={feeds}>
+      <div className="terminal">
+        {demo && <DemoBanner />}
+        <TopBar base={base} />
+        <Ticker />
+        <main className="content">
+          <Routes>
+            {SECTIONS.map((s) => (
+              <Route key={s.path} path={`${base}/${s.path}`}
+                element={s.module === null ? (BUILT[s.path] ?? <Home />) : <ComingSoon section={s} />} />
+            ))}
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </main>
+        <StatusStrip />
+      </div>
+    </FeedsContext.Provider>
   );
 }
 
