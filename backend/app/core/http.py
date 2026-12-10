@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import random
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Collection, Dict, Optional
 
 import httpx
 
@@ -40,12 +40,20 @@ def make_client(*, timeout: httpx.Timeout | float = DEFAULT_TIMEOUT,
 
 async def request(client: httpx.AsyncClient, method: str, url: str, *,
                   attempts: int = 4, base_delay: float = 0.5,
-                  source: str = "upstream", **kwargs: Any) -> httpx.Response:
+                  source: str = "upstream",
+                  retry_statuses: Optional[Collection[int]] = None,
+                  on_response: Optional[Callable[[httpx.Response], None]] = None,
+                  **kwargs: Any) -> httpx.Response:
     """One HTTP call with exponential backoff + jitter on retryable statuses.
 
     Raises RateLimited if we exhaust retries against a 429, UpstreamError otherwise.
     A non-retryable 4xx comes back to the caller as a Response so it can read the body.
+
+    `retry_statuses` narrows which statuses are retried (metered APIs: never retry a 429).
+    `on_response` sees EVERY response, including ones that are retried, so a metered caller
+    can read quota headers off a response this function would otherwise swallow.
     """
+    retry_on = _RETRY_STATUS if retry_statuses is None else set(retry_statuses)
     last_exc: Optional[Exception] = None
     last_status: Optional[int] = None
     for attempt in range(attempts):
@@ -55,7 +63,9 @@ async def request(client: httpx.AsyncClient, method: str, url: str, *,
             last_exc = exc
             last_status = None
         else:
-            if resp.status_code not in _RETRY_STATUS:
+            if on_response is not None:
+                on_response(resp)
+            if resp.status_code not in retry_on:
                 return resp
             last_status = resp.status_code
             last_exc = None
@@ -69,9 +79,11 @@ async def request(client: httpx.AsyncClient, method: str, url: str, *,
                     pass
         if attempt < attempts - 1:
             delay = base_delay * (2 ** attempt) + random.uniform(0, base_delay)
+            # Exception TYPE only: an httpx error message can quote the full request URL,
+            # query string (and any API key in it) included.
             log.debug("%s %s %s -> retry %d/%d in %.2fs (status=%s exc=%s)",
                       source, method, url, attempt + 1, attempts, delay,
-                      last_status, last_exc)
+                      last_status, type(last_exc).__name__ if last_exc else None)
             await asyncio.sleep(delay)
 
     if last_status == 429:

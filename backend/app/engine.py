@@ -241,12 +241,7 @@ async def analyze(*, season: Optional[int] = None, week: Optional[int] = None,
     # simply means the cross-check does not run this cycle.
     consensus = await odds_api.consensus(slate)
     if odds_api.configured() and not consensus:
-        remaining = odds_api.QUOTA.get("remaining")
-        warnings.append(
-            "The sportsbook cross-check is off this cycle"
-            + (f" — the Odds API key has {remaining} requests left" if remaining is not None
-               and remaining < 50 else "")
-            + ". Picks are checked against Kalshi only.")
+        warnings.append(odds_api.cross_check_off_warning())
 
     # Step 1: project every game before touching the venue.
     contexts: Dict[str, GameContext] = {}

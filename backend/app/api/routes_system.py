@@ -95,6 +95,7 @@ async def health_detail() -> Dict[str, Any]:
     # Off the event loop: an artifact read and several counts over a large table.
     artifact = await asyncio.to_thread(calibration.load)
     counts = await asyncio.to_thread(store.stats_snapshot)
+    odds_quota = await asyncio.to_thread(odds_api.quota)   # may read the budget state file
     try:
         season, week = await engine.current_week()
         schedule_ok = True
@@ -128,7 +129,7 @@ async def health_detail() -> Dict[str, Any]:
             # Reported as NOT WIRED rather than "configured". A key being present in the
             # environment is not the same as a data source being used, and a health
             # endpoint that conflates the two is worse than one that omits the row.
-            "odds_api": {**odds_api.quota(),
+            "odds_api": {**odds_quota,
                          "requires_key": True,
                          "note": ("Sportsbook consensus across US books, used to check "
                                   "Kalshi's price against the wider market."
@@ -143,4 +144,10 @@ async def health_detail() -> Dict[str, Any]:
 
 @router.get("/api/status/jobs")
 def job_status():
-    return scheduler.status()
+    # `odds`: the Odds API credit budget, from memory and a tiny state file (no network).
+    # A sync handler, so FastAPI runs it in the threadpool and the one-time read is off-loop.
+    try:
+        odds = odds_api.quota()
+    except Exception:  # noqa: BLE001 - the jobs panel must render without the budget block
+        odds = None
+    return {**scheduler.status(), "odds": odds}

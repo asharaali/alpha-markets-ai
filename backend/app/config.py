@@ -98,6 +98,14 @@ class Settings:
     ODDS_SPORT_KEY: str = os.getenv("ODDS_SPORT_KEY", "americanfootball_nfl")
     ODDS_REGIONS: str = os.getenv("ODDS_REGIONS", "us")
     ODDS_CACHE_TTL: int = _int("ODDS_CACHE_TTL", 900)
+    # Monthly credit guard (app.data.odds_budget). The $30 plan is 20,000 credits; stay
+    # under 16,000 so a bad week or a deploy loop still leaves 20% headroom.
+    ODDS_PLAN_TOTAL: int = _int("ODDS_PLAN_TOTAL", 20000)
+    ODDS_MONTHLY_BUDGET: int = _int("ODDS_MONTHLY_BUDGET", 16000)
+    ODDS_PACE_ALLOWANCE: int = _int("ODDS_PACE_ALLOWANCE", 200)     # credits of slack on pace
+    ODDS_MAX_TTL: int = _int("ODDS_MAX_TTL", 3 * 3600)              # backoff ceiling
+    ODDS_OFF_HOURS_TTL: int = _int("ODDS_OFF_HOURS_TTL", 2 * 3600)  # no game within the window
+    ODDS_OFF_HOURS_WINDOW_H: int = _int("ODDS_OFF_HOURS_WINDOW_H", 36)
 
     # ---------------- FEC fundraising (optional, Politics page) ----------------
     # api.open.fec.gov key (1,000 requests/hour). Sent only as the `api_key` query parameter by

@@ -15,10 +15,13 @@ de-vigged cover probability is stating an expected margin slightly above 3; runn
 backwards for every book and averaging gives a market-implied margin and total that can be
 compared against any contract on the Kalshi ladder.
 
-One request pulls every game. Three markets is three credits against the quota.
+One request pulls every game. Three markets x one region is three credits against the quota;
+app.data.odds_budget decides when a request may be made at all.
 """
 from __future__ import annotations
 
+import asyncio
+import re
 import statistics
 import time
 from dataclasses import dataclass, field
@@ -26,19 +29,20 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from app.config import settings
 from app.core.cache import AsyncTTLCache
-from app.core.errors import ConfigError, UpstreamError
+from app.core.errors import AlphaError, ConfigError, UpstreamError
 from app.core.http import get_json, make_client
 from app.core.logging import get_logger
 from app.core.types import Game
-from app.data import teams
+from app.data import odds_budget, teams
 from app.models import distributions as dist
 
 log = get_logger(__name__)
 
 _cache = AsyncTTLCache(ttl=settings.ODDS_CACHE_TTL, stale_ttl=6 * 3600, name="odds-api")
 
-# Quota is per market per call, so ask for exactly the three we can use.
-MARKETS = "h2h,spreads,totals"
+# Quota is per market per call, so ask for exactly the three we can use. One constant,
+# shared with the budget guard's cost model.
+MARKETS = odds_budget.MARKETS
 
 # Books whose prices we trust enough to include. Everything The Odds API returns for the US
 # region is a real book; this list exists so a single outlier cannot be added silently.
@@ -176,32 +180,81 @@ def _margin_cdf(x: float, mu: float, sigma: float, steps: int = 400) -> float:
     return total * h / 3.0
 
 
+_KEY_PARAM = re.compile(r"(apiKey=)[^&\s'\"]+", re.IGNORECASE)
+
+
+def scrub(text: Any) -> Optional[str]:
+    """Remove the API key from any text: the literal value and any `apiKey=...` parameter."""
+    if text is None:
+        return None
+    s = str(text)
+    if settings.ODDS_API_KEY:
+        s = s.replace(settings.ODDS_API_KEY, "***")
+    return _KEY_PARAM.sub(r"\1***", s)
+
+
+def _on_response(resp: Any, *, probe: bool = False) -> None:
+    """Every Odds API response, error responses and retried ones included: read the quota
+    headers into QUOTA and charge the call against the monthly budget."""
+    parsed = odds_budget.record_response(resp.status_code, resp.headers, probe=probe)
+    for key, value in parsed.items():
+        if value is not None:
+            QUOTA[key] = value
+
+
+# A metered call is never retried on 429 (it may be the quota itself) and at most once on a
+# server error or a dropped connection, so a retry can cost at most one extra call.
+RETRY_STATUSES = (500, 502, 503, 504)
+ATTEMPTS = 2
+
+
 async def _fetch() -> List[Dict[str, Any]]:
     if not configured():
         raise ConfigError("ODDS_API_KEY is not set")
     url = f"{settings.ODDS_API_BASE}/sports/{settings.ODDS_SPORT_KEY}/odds/"
-    async with make_client() as client:
-        from app.core.http import request
-        resp = await request(client, "GET", url, source="odds-api", params={
-            "apiKey": settings.ODDS_API_KEY,
-            "regions": settings.ODDS_REGIONS,
-            "markets": MARKETS,
-            "oddsFormat": "american",
-        })
-    for header, key in (("x-requests-remaining", "remaining"),
-                        ("x-requests-used", "used"),
-                        ("x-requests-last", "last")):
-        value = resp.headers.get(header)
-        if value is not None:
-            try:
-                QUOTA[key] = int(value)
-            except ValueError:
-                pass
+    odds_budget.begin_attempt()
+    try:
+        async with make_client() as client:
+            from app.core.http import request
+            resp = await request(client, "GET", url, source="odds-api",
+                                 attempts=ATTEMPTS, retry_statuses=RETRY_STATUSES,
+                                 on_response=_on_response, params={
+                                     "apiKey": settings.ODDS_API_KEY,
+                                     "regions": settings.ODDS_REGIONS,
+                                     "markets": MARKETS,
+                                     "oddsFormat": "american",
+                                 })
+    except AlphaError as exc:
+        # The detail can quote a wrapped httpx error, which can quote the request URL.
+        raise type(exc)(scrub(exc.message), detail=scrub(exc.detail)) from None
+    except Exception as exc:  # noqa: BLE001
+        raise UpstreamError(f"odds-api request failed ({type(exc).__name__})",
+                            detail=scrub(exc)) from None
+    finally:
+        await asyncio.to_thread(odds_budget.save)
     if resp.status_code >= 400:
-        raise UpstreamError(f"Odds API returned {resp.status_code}", detail=resp.text[:200])
+        raise UpstreamError(f"Odds API returned {resp.status_code}",
+                            detail=scrub(resp.text[:200]))
     if QUOTA["remaining"] is not None and QUOTA["remaining"] < 500:
         log.warning("Odds API quota is down to %s requests", QUOTA["remaining"])
     return resp.json()
+
+
+async def _probe() -> None:
+    """Read the quota headers off /sports, which The Odds API documents as not billed. Used
+    only while the remaining-credits header has paused polling, to notice the period reset."""
+    url = f"{settings.ODDS_API_BASE}/sports/"
+    try:
+        async with make_client() as client:
+            from app.core.http import request
+            await request(client, "GET", url, source="odds-api-probe", attempts=1,
+                          retry_statuses=(), params={"apiKey": settings.ODDS_API_KEY},
+                          on_response=lambda r: _on_response(r, probe=True))
+    except Exception as exc:  # noqa: BLE001 - a failed probe only delays the next one
+        log.warning("Odds API quota probe failed: %s", type(exc).__name__)
+        odds_budget.load()["last_probe_at"] = time.time()
+    finally:
+        await asyncio.to_thread(odds_budget.save)
 
 
 def _consensus_for(event: Dict[str, Any]) -> Optional[GameConsensus]:
@@ -291,19 +344,65 @@ def _price(outcomes: Dict[str, Any], name: Optional[str]) -> Optional[float]:
     return out.get("price") if out else None
 
 
+# Why the last consensus() came back empty because of the guard (None = not the guard).
+_GATE: Dict[str, Optional[str]] = {"reason": None}
+
+
+def _usable(entry: Any, now: float) -> Optional[List[Dict[str, Any]]]:
+    if entry is not None and now - entry.fetched_at < _cache.stale_ttl:
+        return entry.value
+    return None
+
+
+async def _events(now: Optional[float] = None) -> Optional[List[Dict[str, Any]]]:
+    """Events from the cache, refreshed upstream only when the budget guard allows it.
+
+    None means "no usable data this cycle". One decision+fetch is in flight at a time, so
+    concurrent page loads and the snapshot job can never double-spend a refresh.
+    """
+    async with odds_budget.lock():
+        if not odds_budget.loaded():
+            await asyncio.to_thread(odds_budget.load)
+        now = time.time() if now is None else now
+        decision = odds_budget.decide(now)
+        if (decision["mode"] == "exhausted" and decision["exhausted_by"] == "remaining"
+                and odds_budget.probe_due(now)):
+            await _probe()
+            decision = odds_budget.decide(now)
+        entry = _cache.peek("nfl")
+        if decision["mode"] == "exhausted":
+            odds_budget.note_exhausted(now, decision)
+            _GATE["reason"] = decision["reset_note"]
+            return _usable(entry, now)
+        if entry is not None and now - entry.fetched_at < decision["effective_ttl_s"]:
+            _GATE["reason"] = None
+            return entry.value
+        cold = entry is None and not odds_budget.attempted()
+        if not odds_budget.may_call(now, decision, cold=cold):
+            usable = _usable(entry, now)
+            _GATE["reason"] = (None if usable is not None else
+                               "waiting for the next Odds API refresh the monthly budget "
+                               "allows")
+            return usable
+        _GATE["reason"] = None
+        return (await _cache.get("nfl", _fetch, empty_is_failure=True)).value
+
+
 async def consensus(games: Sequence[Game]) -> Dict[str, GameConsensus]:
     """game_id -> sportsbook consensus, for the games we were asked about.
 
     Never raises: the cross-check is an enhancement, and a research page must not go blank
-    because a third-party odds feed is down or out of quota.
+    because a third-party odds feed is down, out of quota, or paused by the budget guard.
     """
     if not configured():
         return {}
+    odds_budget.note_games(games)
     try:
-        entry = await _cache.get("nfl", _fetch, empty_is_failure=True)
-        events = entry.value
+        events = await _events()
     except Exception as exc:  # noqa: BLE001
         log.warning("sportsbook consensus unavailable: %s", exc)
+        return {}
+    if events is None:
         return {}
 
     by_matchup: Dict[Tuple[str, str], GameConsensus] = {}
@@ -321,12 +420,41 @@ async def consensus(games: Sequence[Game]) -> Dict[str, GameConsensus]:
     return out
 
 
+def unavailable_reason() -> Optional[str]:
+    """Why the cross-check is off when the budget guard is the cause; None otherwise."""
+    return _GATE["reason"]
+
+
+def cross_check_off_warning() -> str:
+    """The slate warning when consensus() came back empty, naming the budget when it is the
+    cause, else the low-quota count as before."""
+    remaining = QUOTA.get("remaining")
+    reason = unavailable_reason()
+    return ("The sportsbook cross-check is off this cycle"
+            + (f" — {reason}" if reason else
+               f" — the Odds API key has {remaining} requests left" if remaining is not None
+               and remaining < 50 else "")
+            + ". Picks are checked against Kalshi only.")
+
+
 def quota() -> Dict[str, Any]:
+    """Quota headers plus the monthly budget block. Counts and timestamps only, never the key.
+    No network: memory plus (once per process) a tiny state file."""
+    if not configured():
+        return {"configured": False, "remaining": QUOTA["remaining"], "used": QUOTA["used"],
+                "last_call_cost": QUOTA["last"], "mode": "disabled",
+                "plan_total": settings.ODDS_PLAN_TOTAL,
+                "monthly_budget": settings.ODDS_MONTHLY_BUDGET,
+                "note": "No ODDS_API_KEY set."}
+    budget = odds_budget.summary()
+    remaining = QUOTA["remaining"] if QUOTA["remaining"] is not None else budget["state_remaining"]
+    used = QUOTA["used"] if QUOTA["used"] is not None else budget["state_used"]
     return {
-        "configured": configured(),
-        "remaining": QUOTA["remaining"],
-        "used": QUOTA["used"],
+        "configured": True,
+        "remaining": remaining,
+        "used": used,
         "last_call_cost": QUOTA["last"],
-        "note": ("One refresh costs 3 requests (one per market) and covers every game."
-                 if configured() else "No ODDS_API_KEY set."),
+        **{k: v for k, v in budget.items() if k not in ("state_remaining", "state_used")},
+        "note": (f"One refresh costs {budget['cost_per_call']} credits (markets x regions) "
+                 "and covers every game."),
     }

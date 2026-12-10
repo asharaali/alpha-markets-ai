@@ -54,7 +54,9 @@ button, input, select, textarea { font-family: inherit; font-variant-numeric: in
 .panel-head .sp-tab { color: var(--invert-fg); border-color: #8a96a3; background: transparent; }
 .panel-head .sp-tab:hover { border-color: var(--invert-fg); }
 .panel-head .sp-tab.on { color: #fff; background: var(--accent-strong); border-color: var(--accent-strong); }
-.verdict-good { color: var(--good); } .verdict-bad { color: var(--bad); }
+.verdict-good { color: var(--good); } .verdict-bad { color: var(--bad); } .verdict-warn { color: var(--warn); }
+.odds-credits { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+.odds-credits .verdict-good, .odds-credits .verdict-warn, .odds-credits .verdict-bad { font: 600 10px var(--mono); letter-spacing: .06em; }
 
 /* ── shell ─────────────────────────────────────────────────────────────── */
 .terminal { display: flex; flex-direction: column; min-height: 100vh; }

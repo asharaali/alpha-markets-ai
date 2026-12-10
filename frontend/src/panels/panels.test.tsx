@@ -77,6 +77,52 @@ describe("JobsHealth", () => {
   });
 });
 
+describe("JobsHealth Odds API credits row", () => {
+  const odds = (mode: string, extra: Record<string, unknown> = {}) => ({
+    configured: true, remaining: 18234, plan_total: 20000, monthly_budget: 16000,
+    spent_this_month: 1766, calls_this_month: 589, projected_month_end: 5600,
+    mode, effective_ttl_s: 900, reset_note: "budget resets 2027-01-01 00:00 UTC", ...extra,
+  });
+
+  it("shows remaining, spend against budget and a green NORMAL mode", async () => {
+    const now = Date.now() / 1000;
+    stubFetch({ "/api/status/jobs": [200, { ...jobs(now), odds: odds("normal") }] });
+    render(<JobsHealth />);
+    const row = await screen.findByTestId("odds-credits");
+    expect(row).toHaveTextContent("remaining 18,234 of 20,000");
+    expect(row).toHaveTextContent("spent this month 1,766 / 16,000 budget");
+    expect(within(row).getByText("NORMAL")).toHaveClass("verdict-good");
+  });
+
+  it("marks backoff amber with the reason", async () => {
+    const now = Date.now() / 1000;
+    stubFetch({ "/api/status/jobs": [200, { ...jobs(now), odds: odds("backoff", { effective_ttl_s: 3600 }) }] });
+    render(<JobsHealth />);
+    const row = await screen.findByTestId("odds-credits");
+    expect(within(row).getByText("BACKING OFF")).toHaveClass("verdict-warn");
+    expect(row).toHaveTextContent("refresh every 1.0h");
+  });
+
+  it("marks exhausted red and says until when", async () => {
+    const now = Date.now() / 1000;
+    const note = "budget exhausted until 2027-01-01 00:00 UTC (16,002 of 16,000 credits spent this month)";
+    stubFetch({ "/api/status/jobs": [200, { ...jobs(now), odds: odds("exhausted", { reset_note: note, spent_this_month: 16002 }) }] });
+    render(<JobsHealth />);
+    const row = await screen.findByTestId("odds-credits");
+    expect(within(row).getByText("PAUSED")).toHaveClass("verdict-bad");
+    expect(row).toHaveTextContent("budget exhausted until 2027-01-01");
+  });
+
+  it("renders the jobs table unchanged when the odds block is absent", async () => {
+    const now = Date.now() / 1000;
+    stubFetch({ "/api/status/jobs": [200, jobs(now)] });
+    render(<JobsHealth />);
+    await screen.findByText("grading");
+    expect(screen.queryByTestId("odds-credits")).not.toBeInTheDocument();
+    expect(screen.getByText("market_snapshots").closest("tr")!).toHaveTextContent("OK");
+  });
+});
+
 describe("JobsHealth in demo mode", () => {
   afterEach(() => window.history.pushState({}, "", "/"));
   it("measures job age against the snapshot, so an old demo never reads STALE", async () => {
