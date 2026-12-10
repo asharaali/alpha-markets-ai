@@ -44,7 +44,7 @@ def _record(name: str, **fields: Any) -> None:
 # never went live (2026-11-23). Heavy jobs start a minute apart, after a quiet first minute.
 START_DELAYS = {"calibration": 20, "market_snapshots": 75, "grading": 150, "research_snapshots": 240,
                 "macro_refresh": 330, "sports_refresh": 400,
-                "politics_refresh": 470, "espn_nfl_refresh": 540}
+                "politics_refresh": 470, "espn_nfl_refresh": 540, "fec_refresh": 610}
 
 
 def start_delay(name: str) -> float:
@@ -176,6 +176,17 @@ async def _espn_nfl_once() -> Dict[str, Any]:
     return await espn_nfl.refresh()
 
 
+async def _fec_once() -> Dict[str, Any]:
+    """FEC fundraising for tracked House/Senate races. Runs every 6 h; the module decides whether
+    a full refresh is due (24 h) or a partial one resumes, and does nothing without FEC_API_KEY.
+    Any escaping error text is scrubbed of the key before it reaches /api/status/jobs or logs."""
+    from app.data.politics import fec
+    try:
+        return await fec.refresh()
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(fec.scrub(f"{type(exc).__name__}: {exc}")[:250]) from None
+
+
 def job_specs():
     return [
         ("calibration", 6 * 3600, _calibrate_once),
@@ -186,6 +197,7 @@ def job_specs():
         ("sports_refresh", 300, _sports_once),
         ("politics_refresh", 900, _politics_once),
         ("espn_nfl_refresh", 300, _espn_nfl_once),
+        ("fec_refresh", 6 * 3600, _fec_once),
     ]
 
 

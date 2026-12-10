@@ -98,6 +98,6 @@ class TestExampleEnvHasNoRealValues:
     def test_the_template_ships_empty_credentials(self):
         text = (REPO / "backend/.env.example").read_text()
         for line in text.splitlines():
-            if line.startswith(("KALSHI_KEY_ID=", "KALSHI_PRIVATE_KEY=", "ODDS_API_KEY=")):
+            if line.startswith(("KALSHI_KEY_ID=", "KALSHI_PRIVATE_KEY=", "ODDS_API_KEY=", "FEC_API_KEY=")):
                 _, _, value = line.partition("=")
                 assert not value.strip(), f"template carries a real value: {line.split('=')[0]}"

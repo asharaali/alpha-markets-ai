@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { freshness } from "./freshness";
 
-export type PanelStatus = "LIVE" | "LOADING" | "STALE" | "ERROR" | "DEMO";
+/** OFF = a feed deliberately switched off (e.g. its API key is not configured): not a failure. */
+export type PanelStatus = "LIVE" | "LOADING" | "STALE" | "ERROR" | "DEMO" | "OFF";
 
 export class UnauthorizedError extends Error {
   constructor() { super("unauthorized"); this.name = "UnauthorizedError"; }

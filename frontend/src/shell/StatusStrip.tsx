@@ -3,7 +3,7 @@ import { stamp } from "../components/Panel";
 import { isDemo, type PanelStatus } from "../lib/api";
 import { latestAsOf, rollUp, useFeeds } from "./feeds";
 
-const SHORT: Record<PanelStatus, string> = { LIVE: "LIVE", STALE: "STALE", ERROR: "ERR", DEMO: "DEMO", LOADING: "…" };
+const SHORT: Record<PanelStatus, string> = { LIVE: "LIVE", STALE: "STALE", ERROR: "ERR", DEMO: "DEMO", LOADING: "…", OFF: "OFF" };
 
 /** Thin bottom bar: one honest roll-up of the shell feeds, the newest as-of, and who is looking. */
 export function StatusStrip() {

@@ -44,11 +44,11 @@ button, input, select, textarea { font-family: inherit; font-variant-numeric: in
 
 .chip { font: 600 9px/1 var(--mono); letter-spacing: .1em; padding: 3px 5px; border: 1px solid currentColor; }
 .chip-live { color: var(--good); } .chip-stale { color: var(--warn); } .chip-error { color: var(--bad); }
-.chip-loading { color: var(--muted); } .chip-demo { color: var(--demo); }
+.chip-loading { color: var(--muted); } .chip-demo { color: var(--demo); } .chip-off { color: var(--faint); }
 /* Chips on the inverted header: darker inks that clear 4.5:1 on --invert-bg, on a faint white plate. */
 .panel-head .chip { background: rgba(255, 255, 255, .55); }
 .panel-head .chip-live { color: #0b6b3e; } .panel-head .chip-stale { color: #8a5a00; } .panel-head .chip-error { color: #b3161c; }
-.panel-head .chip-loading { color: #4a5563; } .panel-head .chip-demo { color: #5b3fc4; }
+.panel-head .chip-loading { color: #4a5563; } .panel-head .chip-demo { color: #5b3fc4; } .panel-head .chip-off { color: #4a5563; }
 /* Controls that live in a header (links, tabs) re-inked for the light bar. */
 .panel-head .mini-link { color: #0a4bbf; font-weight: 600; }
 .panel-head .sp-tab { color: var(--invert-fg); border-color: #8a96a3; background: transparent; }
@@ -357,6 +357,9 @@ button, input, select, textarea { font-family: inherit; font-variant-numeric: in
 @media (max-width: 860px) { .pol-map-body { grid-template-columns: 1fr; } }
 .pol-detail + .pol-detail { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
 .pol-detail h3 { margin: 0 0 4px; font: 600 12px var(--sans); }
+.fec-race { padding: 0; white-space: nowrap; }
+.fec-open > td { padding: 0 0 6px 14px; }
+.fec-cands { margin: 0; }
 
 /* ── narrow screens ───────────────────────────────────────────────────── */
 @media (max-width: 760px) {

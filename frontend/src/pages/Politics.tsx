@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Panel } from "../components/Panel";
 import { useApi, type ApiState, type PanelStatus } from "../lib/api";
+import { Fundraising, type FecSection } from "../panels/politics/Fundraising";
 
 type Party = "D" | "R" | "I";
 export interface Avg { date: string; a: number; b: number; net: number; pollsters: number }
@@ -23,7 +24,7 @@ export interface TrackRecord { all: Stats; competitive: Stats; unscored: number;
   buckets: { lo: number; hi: number; n: number; priced: number; won: number }[];
   upsets: { series: string; kind: string; state: string; district: string | null; winner: string; party: Party; pre: number }[] }
 export interface PoliticsBlob { ready: boolean; built_at?: number; errors?: Record<string, string>;
-  sections?: { approval?: PollSummary; generic?: PollSummary; watch?: Poll[];
+  sections?: { approval?: PollSummary; generic?: PollSummary; watch?: Poll[]; fec?: FecSection;
     markets?: { control_house?: Outcomes; control_senate?: Outcomes; next_house?: Outcomes; next_senate?: Outcomes;
       president_party?: Outcomes; nominee_d?: Outcomes; nominee_r?: Outcomes; president?: Outcomes;
       approval_market?: Bracket | null; senate_seats_d?: Ladder | null; house_won_d?: Ladder | null; house_won_r?: Ladder | null };
@@ -70,7 +71,7 @@ function CandidateTable({ cands }: { cands: Candidate[] }) {
   );
 }
 
-function RaceMap({ state }: { state: ApiState<PoliticsBlob> }) {
+function RaceMap({ state, onPick }: { state: ApiState<PoliticsBlob>; onPick?: (kind: "senate" | "governor", st: string | null) => void }) {
   const [kind, setKind] = useState<"senate" | "governor">("senate");
   const [sel, setSel] = useState<string | null>(null);
   const races = state.data?.sections?.races;
@@ -82,7 +83,7 @@ function RaceMap({ state }: { state: ApiState<PoliticsBlob> }) {
       asOf={state.asOf} error={state.error} className="pol-map-panel"
       actions={<div className="sp-tabs pol-kinds">{(["senate", "governor"] as const).map((k) => (
         <button key={k} type="button" className={`sp-tab ${kind === k ? "on" : ""}`} aria-pressed={kind === k}
-          onClick={() => { setKind(k); setSel(null); }}>{k === "senate" ? "Senate" : "Governor"}</button>))}</div>}>
+          onClick={() => { setKind(k); setSel(null); onPick?.(k, null); }}>{k === "senate" ? "Senate" : "Governor"}</button>))}</div>}>
       <p className="small muted">{Object.keys(map).length} states with a {kind} race · won: <span className="p-D-text">D {count("D")}</span> ·{" "}
         <span className="p-R-text">R {count("R")}</span>{count("I") ? <> · I {count("I")}</> : null}
         {races?.pending ? <> · loading {races.pending} more races</> : null}</p>
@@ -92,7 +93,7 @@ function RaceMap({ state }: { state: ApiState<PoliticsBlob> }) {
           <button key={st} type="button" className={`${tileClass(map[st])}${sel === st ? " sel" : ""}`}
             style={{ gridColumn: x + 1, gridRow: y + 1 }} disabled={!map[st]} aria-pressed={sel === st}
             title={map[st] ? map[st].map((r) => r.winner ?? "undecided").join(" / ") : `${st}: no ${kind} race`}
-            onClick={() => setSel(sel === st ? null : st)}>{st}</button>))}
+            onClick={() => { const next = sel === st ? null : st; setSel(next); onPick?.(kind, next); }}>{st}</button>))}
       </div>
       <div className="pol-side">
       {!picked && <p className="muted small">Click a state for its candidates, their pre-election odds and the result.</p>}
@@ -305,14 +306,17 @@ function House({ state }: { state: ApiState<PoliticsBlob> }) {
 
 export function Politics() {
   const state = useApi<PoliticsBlob>("/politics", { maxAgeSec: 3600, asOf: (d) => d.built_at ?? null, refreshSec: 600 });
+  // A Senate state picked on the map also selects that race in the FEC panel (FEC has no governors).
+  const [senatePick, setSenatePick] = useState<string | null>(null);
   if (state.data && !state.data.ready) {
     return <div className="grid"><Panel title="Politics" source="politics refresh job" status="STALE" asOf={null}>
       <p>No politics data yet. The refresh job builds it within a few minutes of a deploy.</p></Panel></div>;
   }
   return (
     <div className="grid politics-grid">
-      <RaceMap state={state} />
+      <RaceMap state={state} onPick={(kind, st) => setSenatePick(kind === "senate" ? st : null)} />
       <Chambers state={state} />
+      <Fundraising fec={state.data?.sections?.fec} status={state.status} pick={senatePick ? `S-${senatePick}` : null} />
       <Approval state={state} />
       <Generic state={state} />
       <Record state={state} />

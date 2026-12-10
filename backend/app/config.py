@@ -99,6 +99,11 @@ class Settings:
     ODDS_REGIONS: str = os.getenv("ODDS_REGIONS", "us")
     ODDS_CACHE_TTL: int = _int("ODDS_CACHE_TTL", 900)
 
+    # ---------------- FEC fundraising (optional, Politics page) ----------------
+    # api.open.fec.gov key (1,000 requests/hour). Sent only as the `api_key` query parameter by
+    # app.data.politics.fec, which scrubs it from every logged/stored error. Empty => feed off.
+    FEC_API_KEY: str = os.getenv("FEC_API_KEY", "").strip()
+
     # ---------------- weather (free, no key) ----------------
     WEATHER_BASE: str = os.getenv("WEATHER_BASE", "https://api.open-meteo.com/v1/forecast")
     WEATHER_CACHE_TTL: int = _int("WEATHER_CACHE_TTL", 3600)
