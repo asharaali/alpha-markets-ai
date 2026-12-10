@@ -1,29 +1,57 @@
 # Alpha Markets — Caddy reverse proxy.
 # Installed to /etc/caddy/Caddyfile by deploy/vultr/setup.sh.
-# After editing: sudo systemctl reload caddy
+# After editing: sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# Three site blocks, no overlap:
+#   terminal.asharali.com          HTTPS, cert from Let's Encrypt (issued/renewed by Caddy)
+#   http://terminal.asharali.com   port 80 for the domain: redirect to HTTPS
+#   :80                            port 80 for anything else (bare IP): plain HTTP proxy
+#
+# Why the explicit http:// block: on port 80 the Caddyfile adapter orders routes by
+# specificity, so a host-matched block always wins over the host-less ":80" catch-all.
+# Spelling the redirect out means the domain can never fall through to the plain-HTTP
+# proxy, whatever order Caddy would have used for its automatic redirect.
+# ACME HTTP-01 challenges (/.well-known/acme-challenge/...) are answered by Caddy's
+# HTTP server itself, before any of these routes, so neither port-80 block blocks them.
+#
+# Before reloading with this file:
+#   1. DNS: A record terminal.asharali.com -> this server's IPv4 (and no stale AAAA).
+#   2. Ports 80 and 443 open (ufw / Vultr firewall). setup.sh opens them in ufw.
+#   If DNS isn't pointed yet Caddy just keeps retrying the cert with backoff (and falls
+#   back to Let's Encrypt staging), so no rate-limit damage — but HTTPS won't work.
+#
+# Cloudflare (only if the record is proxied / orange cloud):
+#   - SSL/TLS mode must be "Full" or "Full (strict)". NEVER "Flexible": Cloudflare would
+#     talk HTTP to this box, Caddy redirects to HTTPS, and you get a redirect loop.
+#   - The FIRST certificate needs the HTTP-01 challenge to reach this box over plain
+#     HTTP. "Always Use HTTPS" (and any HTTPS-redirect rule) makes Cloudflare redirect the
+#     challenge request instead, and TLS-ALPN-01 can't pass through the proxy, so issuance
+#     fails. Easiest: grey-cloud (DNS only) until `journalctl -u caddy` shows
+#     "certificate obtained successfully", then turn the orange cloud back on. Or turn
+#     "Always Use HTTPS" off until then, or exempt /.well-known/acme-challenge/* from it.
+#   - Renewals also use HTTP-01, so if you keep Always Use HTTPS on long-term, add that
+#     exemption.
 
-# ---- Bare IP, plain HTTP (pre-domain / pre-cutover) ----
-# NOTE: passwords cross the wire unencrypted on this block. Use it to smoke-test,
-# then switch to the HTTPS block below before logging in for real.
+# ---- HTTPS on the real domain ----
+terminal.asharali.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# ---- Port 80 for the domain: always HTTPS ----
+http://terminal.asharali.com {
+	redir https://{host}{uri} permanent
+}
+
+# ---- Bare IP, plain HTTP (smoke tests: curl http://<ip>/api/health) ----
+# Passwords cross the wire unencrypted here. Log in only via https://terminal.asharali.com.
 :80 {
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:8000
 }
-
-# ---- HTTPS on the real domain (enable at cutover) ----
-# 1. Point an A record for terminal.asharali.com at this server's IP.
-# 2. Make sure ports 80 and 443 are open (ufw / Vultr firewall).
-# 3. Uncomment the block below. Optionally delete the :80 block above — Caddy
-#    already redirects http://terminal.asharali.com to HTTPS on its own.
-# 4. sudo systemctl reload caddy   (certificate is issued automatically)
-#
-# terminal.asharali.com {
-# 	encode zstd gzip
-# 	reverse_proxy 127.0.0.1:8000
-# 	header {
-# 		Strict-Transport-Security "max-age=31536000"
-# 		X-Content-Type-Options "nosniff"
-# 		Referrer-Policy "strict-origin-when-cross-origin"
-# 		-Server
-# 	}
-# }
