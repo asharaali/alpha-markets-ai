@@ -6,6 +6,7 @@ import { ComingSoon } from "./pages/ComingSoon";
 import { Board } from "./pages/Board";
 import { Home } from "./pages/Home";
 import { Macro } from "./pages/Macro";
+import { Picks } from "./pages/Picks";
 import { Pnl } from "./pages/Pnl";
 import { Markets } from "./pages/Markets";
 import { Research } from "./pages/Research";
@@ -19,7 +20,7 @@ import { StatusStrip } from "./shell/StatusStrip";
 import { Ticker } from "./shell/Ticker";
 import { TopBar } from "./shell/TopBar";
 
-const BUILT: Record<string, ReactElement> = { board: <Board />, markets: <Markets />, macro: <Macro />, pnl: <Pnl />, research: <Research />, sports: <Sports />, politics: <Politics /> };
+const BUILT: Record<string, ReactElement> = { picks: <Picks />, board: <Board />, markets: <Markets />, macro: <Macro />, pnl: <Pnl />, research: <Research />, sports: <Sports />, politics: <Politics /> };
 
 function Terminal() {
   const { user, loading } = useSession();

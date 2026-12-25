@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import auth
-from app.api import privacy, routes_macro, routes_pnl, routes_politics, routes_sports, routes_markets, routes_research, routes_system, routes_trading, routes_x_context
+from app.api import privacy, routes_macro, routes_pnl, routes_politics, routes_sheets, routes_sports, routes_markets, routes_research, routes_system, routes_trading, routes_x_context
 from app.config import settings
 from app.core.errors import AlphaError
 from app.core.logging import configure, get_logger
@@ -90,6 +90,7 @@ app.include_router(routes_macro.router)
 app.include_router(routes_pnl.router)
 app.include_router(routes_x_context.router)
 app.include_router(routes_sports.router)
+app.include_router(routes_sheets.router)
 app.include_router(routes_politics.router)
 
 if STATIC_DIR.is_dir():

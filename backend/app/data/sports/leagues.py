@@ -38,5 +38,13 @@ LEAGUES = {
     "ncaab": League("ncaab", "NCAAB", "basketball/mens-college-basketball", "day", k=10, hfa=80,
                     regress=0.5, groups="50"),
     "epl": League("epl", "Premier League", "soccer/eng.1", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "efl": League("efl", "Championship", "soccer/eng.2", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "laliga": League("laliga", "La Liga", "soccer/esp.1", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "seriea": League("seriea", "Serie A", "soccer/ita.1", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "bundesliga": League("bundesliga", "Bundesliga", "soccer/ger.1", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "ligue1": League("ligue1", "Ligue 1", "soccer/fra.1", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "ucl": League("ucl", "Champions League", "soccer/uefa.champions", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "saudi": League("saudi", "Saudi Pro League", "soccer/ksa.1", "day", k=20, hfa=60, regress=0.2, draws=True),
+    "csl": League("csl", "Chinese Super League", "soccer/chn.1", "day", k=20, hfa=60, regress=0.2, draws=True),
     "mlb": League("mlb", "MLB", "baseball/mlb", "day", k=3, hfa=24, regress=1 / 3),
 }

@@ -376,3 +376,24 @@ button, input, select, textarea { font-family: inherit; font-variant-numeric: in
   .ticker-track.marquee .ticker-run[aria-hidden] { display: none; }
   .status-strip { gap: 12px; padding: 0 8px; }
 }
+
+/* Picks: one ruled block per game, verdict first. */
+.gs-page { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 8px; align-items: start; }
+.gs-side { display: grid; gap: 8px; }
+.gs-lead { margin: 0 0 8px; } .gs-lead b { font-size: 15px; }
+.gs { border-top: 1px solid var(--line); padding: 8px 0; } .gs:first-of-type { margin-top: 8px; }
+.gs-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; }
+.gs-head:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.gs-verdict { flex: 0 0 88px; font: 700 11px/1 var(--mono); letter-spacing: .06em; padding: 6px 0; text-align: center; border: 1px solid currentColor; }
+.gs-bet { color: var(--good); } .gs-paper { color: var(--warn); } .gs-pass { color: var(--muted); }
+.gs-game { flex: 1; min-width: 0; } .gs-game small, .gs-proj small { display: block; }
+.gs-proj { text-align: right; }
+.gs-pick, .gs-why { margin: 6px 0 0; }
+.gs-pick button, .gs-slip button { margin-left: 10px; background: var(--bg); border: 1px solid var(--line-strong); padding: 3px 8px; font: 11px var(--mono); cursor: pointer; }
+.gs-scroll { overflow-x: auto; }
+.gs-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.gs-table th { text-align: left; font: 600 10px/1.4 var(--mono); color: var(--muted); }
+.gs-table th, .gs-table td { padding: 3px 6px 3px 0; } .gs-table .r { text-align: right; }
+.gs-slip { list-style: none; margin: 0; padding: 0; } .gs-slip li { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 1000px) { .gs-page { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .gs-head { flex-wrap: wrap; } .gs-proj { flex-basis: 100%; text-align: left; } }
