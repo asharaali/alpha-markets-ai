@@ -95,9 +95,9 @@ def test_clubs_from_one_city_are_told_apart(a, b, same):
     assert (sheets.similarity(a, {"name": b, "short": b}) >= 0.72) is same
 
 
-def test_espn_line_is_used_for_the_nfl_winner_only_before_kickoff():
+def test_espn_line_is_used_only_before_kickoff():
     g = {"state": "pre", "book": {"home": 0.26}, "home": {"abbr": "PHI"}, "away": {"abbr": "HOU"}}
-    assert sheets_job.espn_nfl_lines({"slate": [g]}) == {("HOU", "PHI"): 0.26}
+    assert sheets_job.espn_nfl_lines({"slate": [g]}) == {("HOU", "PHI"): {"home": 0.26}}
     assert sheets_job.espn_nfl_lines({"slate": [{**g, "state": "in"}]}) == {}
     assert sheets_job.espn_nfl_lines(None) == {}
 

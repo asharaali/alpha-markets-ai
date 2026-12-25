@@ -92,6 +92,11 @@ class Settings:
     HARD_MAX_STAKE: float = _float("HARD_MAX_STAKE", 25.0)
     HARD_DAILY_CAP: float = _float("HARD_DAILY_CAP", 100.0)
 
+    # ---------------- phone alerts (optional, ntfy) ----------------
+    # Anyone who knows the topic can read it: use a long random one, and treat it as a secret.
+    NTFY_TOPIC: str = os.getenv("NTFY_TOPIC", "").strip()
+    NTFY_URL: str = "https://ntfy.sh"
+
     # ---------------- sportsbook consensus (optional) ----------------
     ODDS_API_KEY: str = os.getenv("ODDS_API_KEY", "").strip()
     ODDS_API_BASE: str = "https://api.the-odds-api.com/v4"

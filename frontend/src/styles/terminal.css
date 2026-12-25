@@ -391,6 +391,7 @@ button, input, select, textarea { font-family: inherit; font-variant-numeric: in
 .gs-pick, .gs-why { margin: 6px 0 0; }
 .gs-pick button, .gs-slip button, .gs-add, .gs-form button { margin-left: 10px; background: var(--bg); border: 1px solid var(--line-strong); padding: 3px 8px; font: 11px var(--mono); cursor: pointer; }
 .gs-table .gs-add { margin: 0; } .gs-add[aria-pressed="true"] { border-color: var(--accent); }
+.gs-props { margin-top: 12px; align-items: center; } .gs-props select, .gs-props input { background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); padding: 4px 6px; font: 12px var(--mono); min-width: 0; max-width: 100%; }
 .gs-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .gs-form label { display: grid; gap: 3px; font-size: 11px; color: var(--muted); min-width: 0; }
 .gs-form label:first-child { grid-column: 1 / -1; }

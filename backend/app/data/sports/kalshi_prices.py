@@ -15,6 +15,12 @@ SOCCER = {"epl": "KXEPLGAME", "efl": "KXEFLCHAMPIONSHIPGAME", "laliga": "KXLALIG
 TENNIS = {"ATP": "KXATPMATCH", "WTA": "KXWTAMATCH", "United Cup": "KXUNITEDCUPMATCH",
           "ATP Challenger": "KXATPCHALLENGERMATCH", "WTA Challenger": "KXWTACHALLENGERMATCH",
           "ITF Men": "KXITFMATCH", "ITF Women": "KXITFWMATCH"}
+# Player props offered as parlay legs. Never picks: over 103 NFL games (Nov-Dec 2026) Kalshi's price
+# was accurate and betting the gaps to DraftKings' line returned about -10%.
+PROPS = {"KXNFLTD": "Touchdowns", "KXNFLPASSYDS": "Passing yards", "KXNFLPASSTDS": "Passing touchdowns",
+         "KXNFLRSHYDS": "Rushing yards", "KXNFLRECYDS": "Receiving yards", "KXNFLREC": "Receptions"}
+PROP_MIN_MID = 0.05         # touchdown props under 5c returned -53% (1,347 markets)
+PROP_MAX_SPREAD = 0.05
 # Kalshi publishes when it expects a match to END: scheduled start + 3h for both sports
 # (checked against Premier League kickoffs, 2026-12-24).
 END_OFFSET_S = 3 * 3600
@@ -65,6 +71,46 @@ async def fetch() -> Dict[str, Any]:
                     out["errors"].append(f"{key}: {type(exc).__name__}")
                 await asyncio.sleep(0.3)
     return out
+
+
+def parse_props(markets: List[Dict[str, Any]], kind: str) -> Dict[str, List[Dict[str, Any]]]:
+    """Game code (26DEC25GBCHI) -> props with a real two-sided price."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for m in markets:
+        bid, ask = _num(m.get("yes_bid_dollars")), _num(m.get("yes_ask_dollars"))
+        game = str(m.get("event_ticker") or "").split("-")[1:2]
+        if not game or not bid or not ask or ask >= 1 or ask - bid > PROP_MAX_SPREAD + 1e-9 \
+                or (bid + ask) / 2 < PROP_MIN_MID:
+            continue
+        out.setdefault(game[0], []).append({"ticker": m["ticker"], "kind": kind, "name": m.get("yes_sub_title") or "",
+                                            "bid": bid, "price": ask})
+    return out
+
+
+async def fetch_props() -> Dict[str, Any]:
+    """{"games": {game code: [prop]}, "errors": [...]}, likeliest first within each kind."""
+    games: Dict[str, List[Dict[str, Any]]] = {}
+    errors: List[str] = []
+    async with make_client(timeout=20) as client:
+        for series, kind in PROPS.items():
+            cursor = ""
+            try:
+                for _ in range(8):
+                    d = await get_json(client, f"{settings.KALSHI_BASE}/markets", source="kalshi",
+                                       params={"series_ticker": series, "status": "open", "limit": 1000,
+                                               **({"cursor": cursor} if cursor else {})})
+                    for g, rows in parse_props(d.get("markets") or [], kind).items():
+                        games.setdefault(g, []).extend(rows)
+                    cursor = d.get("cursor") or ""
+                    await asyncio.sleep(0.3)
+                    if not cursor or not d.get("markets"):
+                        break
+            except Exception as exc:  # noqa: BLE001 - one prop type down leaves the rest
+                errors.append(f"{kind}: {type(exc).__name__}")
+    order = list(PROPS.values())
+    for rows in games.values():
+        rows.sort(key=lambda r: (order.index(r["kind"]), -r["bid"]))
+    return {"games": games, "errors": errors}
 
 
 async def settlement(client, ticker: str) -> Optional[float]:

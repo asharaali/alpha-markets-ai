@@ -61,7 +61,21 @@ def book_probs(odds_list: Any) -> Optional[Dict[str, Any]]:
         return None
     return {"home": raw["home"] / total, "away": raw["away"] / total,
             "draw": (raw["draw"] / total) if raw["draw"] is not None else None,
+            "spread": _two_way(o.get("pointSpread"), "home", "away"), "total": _two_way(o.get("total"), "over", "under"),
             "detail": o.get("details"), "provider": (o.get("provider") or {}).get("name")}
+
+
+def _two_way(market: Any, a: str, b: str) -> Optional[Dict[str, float]]:
+    """{"line", "prob"}: side a's line and its no-vig chance (a push aside). Current prices only."""
+    legs = [((market or {}).get(k) or {}).get("close") or {} for k in (a, b)]
+    pa, pb = (american_to_prob(x.get("odds")) for x in legs)
+    try:
+        line = float(str(legs[0].get("line")).lstrip("ou"))
+    except ValueError:
+        return None
+    if pa is None or pb is None or not math.isfinite(line):
+        return None
+    return {"line": line, "prob": pa / (pa + pb)}
 
 
 def _int(v: Any) -> Optional[int]:

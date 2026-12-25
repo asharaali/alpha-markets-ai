@@ -187,10 +187,27 @@ def _binary(quote, name_yes: str, name_no: str, market: str, model: Optional[flo
                 ask=flip(quote.yes_bid), model=flip(model), book=flip(book))]
 
 
+def _with(cons, **kw):
+    from dataclasses import replace
+    return replace(cons, **kw)
+
+
+def _center(dist_at, line: float, prob: float) -> float:
+    """The expected margin (or total) at which `line` wins with chance `prob`, pushes set aside.
+    A line of -3 at -118 is worth more than a line of -3 at -101; this keeps that difference."""
+    lo, hi = line - 7.0, line + 7.0
+    for _ in range(20):
+        mid = (lo + hi) / 2
+        d = dist_at(mid)
+        over, under = d.prob_over(line), d.prob_under(line)
+        lo, hi = (mid, hi) if over / (over + under) < prob else (lo, mid)
+    return (lo + hi) / 2
+
+
 def nfl_sheet(ctx, consensus: Optional[Dict[str, Any]], margin_profile, total_profile,
-              espn_home: Optional[float] = None) -> Dict[str, Any]:
-    """`espn_home`: home win chance from the one sportsbook line ESPN shows (vig removed). Only
-    used for the winner market, and only when the multi-book consensus is unavailable."""
+              espn: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """`espn`: the one sportsbook's prices ESPN shows (see espn.book_probs), used only when the
+    multi-book consensus is unavailable."""
     from app.core.types import MarketType
     from app.data import teams
     from app.data.odds_api import GameConsensus
@@ -203,22 +220,24 @@ def nfl_sheet(ctx, consensus: Optional[Dict[str, Any]], margin_profile, total_pr
         cons = GameConsensus(game_id=game.game_id, commence="", **{k: consensus.get(k) for k in keep})
         cons.margin_spread_across_books = consensus.get("book_disagreement")
         cons = cons if bc.usable(cons) else None
+    if cons is None and espn:
+        spread, total = espn.get("spread"), espn.get("total")
+        cons = GameConsensus(game_id=game.game_id, commence="", home=game.home, away=game.away, book_count=1,
+                             home_win_prob=espn.get("home"))
+        cons.margin = spread and _center(lambda m: _with(cons, margin=m).margin_distribution(margin_profile),
+                                         -spread["line"], spread["prob"])
+        cons.total = total and _center(lambda t: _with(cons, total=t).total_distribution(total_profile),
+                                       total["line"], total["prob"])
 
     def book(q):
         return bc.consensus_probability(q, cons, margin_profile, game.home, total_profile=total_profile) if cons else None
-
-    def winner_book(q):
-        p = book(q)
-        if p is None and espn_home is not None:
-            p = espn_home if q.team == game.home else 1.0 - espn_home
-        return p
 
     rows: List[Dict[str, Any]] = []
     for q in ctx.quotes_of(MarketType.MONEYLINE):
         if q.team in (game.home, game.away):
             rows.append(row(selection=f"{teams.display(q.team)} to win", ticker=q.ticker, side="yes", market="winner",
                             bid=q.yes_bid, ask=q.yes_ask,
-                            model=proj.home_win if q.team == game.home else proj.away_win, book=winner_book(q)))
+                            model=proj.home_win if q.team == game.home else proj.away_win, book=book(q)))
 
     def main(kind):         # the rung nearest a coin flip is the line everyone quotes
         qs = [q for q in ctx.quotes_of(kind) if q.mid is not None and q.line is not None]
