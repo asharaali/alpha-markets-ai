@@ -198,7 +198,7 @@ export function Picks() {
       <div className="gs-side">
         <Panel title="Value parlay" source="Built from today's picks" status={status(state)} asOf={null} error={state.error}>
           {state.data?.parlay ? <Value p={state.data.parlay} /> : <p className="gs-why">None right now. It takes two picks from different games.</p>}
-          <p className="gs-why muted">Phone alerts are {state.data?.alerts_on ? "on" : "off"}.</p></Panel>
+          <p className="gs-why muted">Phone alerts are {state.data?.alerts_on ? "on, for new picks and parlays" : "off"}.</p></Panel>
         <Panel title="Parlay checker" source="Kalshi fee included" status={status(state)} asOf={null} error={state.error}>
           <Parlay slip={live} games={sheets.filter((s) => !s.started).map((s) => s.matchup)} onLeg={onLeg} /></Panel>
         <Panel title="Paper record" source="Graded by Kalshi results" status={status(state)} asOf={null} error={state.error}>

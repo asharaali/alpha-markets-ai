@@ -90,6 +90,7 @@ async def build(now: Optional[float] = None) -> Dict[str, Any]:
     done.sort(key=lambda s: (s["pick"] is None, all(r["fair"] is None for r in s["rows"]), s["start"] or 0))
     recorded = await asyncio.to_thread(paper.record, done, now=now)
     parlay = alerts.value_parlay(done)
+    pick_alerts = await alerts.notify_picks(done, now=now)
     alerted = await alerts.notify(parlay, now=now)
     out = {"ready": True, "parlay": parlay, "alerts_on": bool(settings.NTFY_TOPIC), "built_at": now, "sheets": done, "record": await asyncio.to_thread(paper.report),
            "rule": {"min_edge_cents": sheets.MIN_EDGE * 100, "min_picks": paper.MIN_PICKS}, "errors": errors}
@@ -98,7 +99,7 @@ async def build(now: Optional[float] = None) -> Dict[str, Any]:
     tmp.write_text(json.dumps(out, separators=(",", ":")))
     tmp.replace(PATH)
     return {"sheets": len(done), "picks": sum(1 for s in done if s["pick"]), "recorded": recorded,
-            "graded": graded, "alerted": alerted, "errors": len(errors)}
+            "graded": graded, "alerted": alerted, "pick_alerts": pick_alerts, "errors": len(errors)}
 
 
 def read() -> Dict[str, Any]:

@@ -91,3 +91,28 @@ def test_alert_is_off_by_default_sent_once_and_retried_after_a_failure(tmp_path,
     assert send(p, 1001) is True and send(p, 90000) is False and send(None, 90000) is False
     assert send(q, 1100) is False and send(q, 5000) is True       # different legs: at most one an hour
     assert len(Client.calls) == 3
+
+
+def test_each_game_alerts_once_and_does_not_hold_back_the_parlay(tmp_path, monkeypatch):
+    monkeypatch.setattr(alerts, "PATH", tmp_path / "alerts.json")
+    monkeypatch.setattr("app.core.http.make_client", lambda **k: Client())
+    monkeypatch.setattr(settings, "NTFY_TOPIC", "t")
+    Client.calls = []
+
+    def s(name, verdict="PASS", pick=True):
+        x = {**sheet(name, 0.6, 5, verdict, pick), "id": name}
+        if pick:
+            x["pick"].update(price=0.31, max_price=0.32)
+        return x
+    send = lambda xs, now: asyncio.run(alerts.notify_picks(xs, now=now))  # noqa: E731
+    assert send([s("A", pick=False)], 1000) == 0 and Client.calls == []
+    monkeypatch.setattr(Client, "status", 500)
+    assert send([s("A")], 1000) == 0
+    monkeypatch.setattr(Client, "status", 200)
+    assert send([s("A")], 1001) == 1 and send([s("A")], 1002) == 0
+    assert Client.calls[-1]["title"] == "Paper pick (not proven)" and "31¢ now, pay 32¢ or less" in Client.calls[-1]["message"]
+    assert send([s("A"), s("B"), s("C")], 1003) == 2 and Client.calls[-1]["title"] == "2 paper picks (not proven)"
+    assert asyncio.run(alerts.notify(alerts.value_parlay([s("A"), s("B")]), now=1004)) is True
+    assert send([s("A"), s("B"), s("C")], 1005) == 0        # the parlay save kept the pick history
+    assert alerts.picks_message([s("D", "BET")]) == {"title": "New pick", "message": "- D win (D): 31¢ now, pay 32¢ or less"}
+    assert "[proven]" in alerts.picks_message([s("D", "BET"), s("E")])["message"]
