@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { InjuriesBlock } from "../board/EspnBlock";
 import type { CardInjuries } from "../board/types";
 import { Panel, stamp } from "../components/Panel";
 import { useApi, type ApiState, type PanelStatus } from "../lib/api";
-import { combine, MAX_LEGS, toggle, type Leg } from "../lib/parlay";
+import { check, legChance, toggle, type Leg } from "../lib/parlay";
 
-export interface SheetRow { selection: string; ticker: string; side: string; market: string; price: number | null;
+export interface SheetRow { selection: string; ticker: string; side: string; market: string; bid: number | null; price: number | null;
   model: number | null; book: number | null; fair: number | null; max_price: number | null;
   edge_cents: number | null; clears: boolean; why: string }
 export interface Sheet { id: string; sport: string; league: string; matchup: string; start: number | null; started: boolean;
@@ -20,13 +20,29 @@ export interface SheetsData { ready: boolean; built_at?: number; sheets: Sheet[]
 const pct = (p: number | null) => (p == null ? "—" : `${Math.round(p * 100)}%`);
 const cents = (p: number | null) => (p == null ? "—" : `${Math.round(p * 100)}¢`);
 const signed = (p: number) => `${p > 0 ? "+" : ""}${(p * 100).toFixed(1)}%`;
+const tenth = (p: number) => `${(p * 100).toFixed(1).replace(/\.0$/, "")}¢`;
+const odds = (p: number) => (p >= 0.1 ? `${Math.round(p * 100)}%` : p >= 0.001 ? `${(p * 100).toFixed(1)}%` : "under 0.1%");
 const SPORTS = [["all", "All"], ["nfl", "NFL"], ["soccer", "Soccer"], ["tennis", "Tennis"]] as const;
 
 function status(s: ApiState<SheetsData>): PanelStatus {
   return s.data && !s.data.ready ? "LOADING" : s.status;
 }
 
-function Game({ s, inSlip, onLeg }: { s: Sheet; inSlip: boolean; onLeg: (l: Leg) => void }) {
+const legKey = (s: Sheet, r: SheetRow) => `${s.id}|${r.ticker}|${r.side}`;
+function toLeg(s: Sheet, r: SheetRow): Leg | null {
+  const c = legChance(r);
+  return c && { key: legKey(s, r), game: s.matchup, selection: r.selection, ...c };
+}
+
+function AddLeg({ s, r, slip, onLeg }: { s: Sheet; r: SheetRow; slip: Leg[]; onLeg: (l: Leg) => void }) {
+  const leg = toLeg(s, r);
+  if (!leg) return null;
+  const on = slip.some((l) => l.key === leg.key);
+  return <button className="gs-add" aria-pressed={on} aria-label={`${on ? "Remove" : "Add"} ${r.selection}, ${s.matchup}`}
+    onClick={() => onLeg(leg)}>{on ? "Remove" : "Add"}</button>;
+}
+
+function Game({ s, slip, onLeg }: { s: Sheet; slip: Leg[]; onLeg: (l: Leg) => void }) {
   const [open, setOpen] = useState(s.pick != null);
   const verdict = s.verdict === "BET" ? "BET" : s.paper ? "PAPER PICK" : "PASS";
   const p = s.pick;
@@ -41,16 +57,16 @@ function Game({ s, inSlip, onLeg }: { s: Sheet; inSlip: boolean; onLeg: (l: Leg)
       </button>
       {p && p.price != null && p.fair != null && (
         <p className="gs-pick"><b>{p.selection}</b> at {cents(p.price)}. Pay no more than <b>{cents(p.max_price)}</b>.
-          <button aria-pressed={inSlip} onClick={() => onLeg({ event: s.id, matchup: s.matchup, selection: p.selection,
-            price: p.price!, fair: p.fair!, proven: s.verdict === "BET" })}>{inSlip ? "Remove from parlay" : "Add to parlay"}</button></p>)}
+          <AddLeg s={s} r={p} slip={slip} onLeg={onLeg} /></p>)}
       <p className="gs-why muted">{s.reason}</p>
       {open && (<>
         <div className="gs-scroll"><table className="gs-table">
-          <thead><tr><th>Side</th><th className="r">Kalshi</th><th className="r">Our model</th><th className="r">Sportsbooks</th><th className="r">Max price</th></tr></thead>
+          <thead><tr><th>Side</th><th className="r">Kalshi</th><th className="r">Our model</th><th className="r">Sportsbooks</th><th className="r">Max price</th><th className="r">Parlay</th></tr></thead>
           <tbody>{s.rows.map((r) => (
             <tr key={r.ticker + r.side} className={r.clears ? "good" : undefined} title={r.why}>
               <td>{r.selection}</td><td className="num r">{cents(r.price)}</td><td className="num r">{pct(r.model)}</td>
-              <td className="num r">{pct(r.book)}</td><td className="num r">{cents(r.max_price)}</td></tr>))}
+              <td className="num r">{pct(r.book)}</td><td className="num r">{cents(r.max_price)}</td>
+              <td className="r"><AddLeg s={s} r={r} slip={slip} onLeg={onLeg} /></td></tr>))}
           </tbody></table></div>
         {s.injuries && <InjuriesBlock inj={s.injuries} matchup={s.matchup} />}
       </>)}
@@ -58,19 +74,49 @@ function Game({ s, inSlip, onLeg }: { s: Sheet; inSlip: boolean; onLeg: (l: Leg)
   );
 }
 
-function Parlay({ slip, anyPicks, onLeg }: { slip: Leg[]; anyPicks: boolean; onLeg: (l: Leg) => void }) {
-  if (!anyPicks) return <p className="gs-why">No parlay today. Legs only come from games with a pick, and there are none.</p>;
-  if (slip.length === 0) return <p className="gs-why">Add 2 to {MAX_LEGS} picks from different games.</p>;
-  const c = combine(slip);
+function Parlay({ slip, games, onLeg }: { slip: Leg[]; games: string[]; onLeg: (l: Leg) => void }) {
+  const [quote, setQuote] = useState("");
+  const [f, setF] = useState({ selection: "", game: "", chance: "" });
+  const [error, setError] = useState("");
+  const c = check(slip, quote.trim() === "" ? null : Number(quote) / 100);
+  const badQuote = quote.trim() !== "" && !(Number(quote) > 0 && Number(quote) < 100);
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    const chance = Number(f.chance) / 100;
+    if (!f.selection.trim() || !f.game.trim()) return setError("Enter the bet and its game.");
+    if (!(chance > 0 && chance < 1)) return setError("Chance must be between 0 and 100.");
+    const key = `you|${f.game.trim().toLowerCase()}|${f.selection.trim().toLowerCase()}`;
+    if (slip.some((l) => l.key === key)) return setError("That leg is already in the parlay.");
+    onLeg({ key, game: f.game.trim(), selection: f.selection.trim(), chance, source: "you" });
+    setF({ selection: "", game: "", chance: "" }); setError("");
+  };
+  const field = (k: keyof typeof f, label: string, extra: object = {}) => (
+    <label>{label}<input value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} {...extra} /></label>);
   return (<>
-    <ul className="gs-slip">{slip.map((l) => (
-      <li key={l.event}><span><b>{l.selection}</b> <small className="muted">{l.matchup}</small></span>
-        <button aria-label={`Remove ${l.selection}`} onClick={() => onLeg(l)}>Remove</button></li>))}</ul>
-    {slip.length < 2 ? <p className="gs-why">Add one more pick to make a parlay.</p> : (<>
-      <p className="gs-pick">Hits about <b>{pct(c.fair)}</b> of the time. {c.max == null ? "Not worth buying at any price."
-        : <>Take it only if Kalshi quotes <b>{cents(c.max)}</b> or less.</>}</p>
-      <p className="gs-why muted">{c.proven ? "Every leg has a proven record." : "Paper only: at least one leg isn't proven yet."} Kalshi
-        quotes parlays on request, so check its price before you accept.</p></>)}
+    {slip.length === 0 ? <p className="gs-why">Open a game and tap Add, or type in any leg below.</p> : (
+      <ul className="gs-slip">{slip.map((l) => (
+        <li key={l.key}><span><b>{l.selection}</b> <small className="muted">{l.game} · {odds(l.chance)}, {l.source === "you" ? "entered by you" : `from ${l.source}`}</small></span>
+          <button aria-label={`Remove ${l.selection} from parlay`} onClick={() => onLeg(l)}>Remove</button></li>))}</ul>)}
+    <form className="gs-form" onSubmit={add}>
+      {field("selection", "Bet", { placeholder: "Gibbs 1+ TD" })}
+      {field("game", "Game", { placeholder: "Lions at Vikings", list: "gs-games" })}
+      {field("chance", "Chance %", { inputMode: "decimal", placeholder: "61" })}
+      <button type="submit">Add leg</button>
+      <datalist id="gs-games">{games.map((g) => <option key={g} value={g} />)}</datalist>
+    </form>
+    {error && <p className="gs-why bad" role="alert">{error}</p>}
+    <div className="gs-form gs-quote"><label>Kalshi's quote, in cents
+      <input inputMode="decimal" placeholder="1.4" value={quote} onChange={(e) => setQuote(e.target.value)} /></label></div>
+    {badQuote && <p className="gs-why bad" role="alert">Enter the price in cents, between 0 and 100.</p>}
+    <div aria-live="polite">
+      {slip.length === 1 && <p className="gs-why">Add one more leg to check a parlay.</p>}
+      {c.shared.length > 0 && <p className="gs-why warn">Can't check this one: more than one leg is from {c.shared[0]}. Legs in the same game affect each other, so their chances can't be multiplied.</p>}
+      {c.ready && <p className="gs-pick">Hits about <b>{odds(c.fair)}</b> of the time. {c.max ? <>Break-even price: <b>{tenth(c.max)}</b>.</> : "Too unlikely to be worth any price."}</p>}
+      {c.verdict && c.ret != null && <p className="gs-pick"><b className={c.verdict === "OVERPAYING" ? "bad" : "good"}>{c.verdict}</b>{" "}
+        {c.verdict === "OVERPAYING" ? `On average you lose about ${Math.max(1, Math.round(-c.ret * 100))}¢ of every $1, fees included.`
+          : "At or below break-even, if these chances are right."}</p>}
+      {c.ready && <p className="gs-why muted">This checks the price. It isn't a pick. Small errors in each chance multiply, so trust it less with more legs.</p>}
+    </div>
   </>);
 }
 
@@ -92,11 +138,11 @@ export function Picks() {
   const shown = sheets.filter((s) => !s.started && (sport === "all" || s.sport === sport));
   const bets = sheets.filter((s) => s.verdict === "BET").length;
   const papers = sheets.filter((s) => s.paper).length;
-  // Prices move: always use the current sheet for a chosen leg, and drop it once its pick is gone.
+  // Prices move: always use the current sheet for a chosen leg, and drop it once its game starts.
   const live = slip.flatMap((l) => {
-    const s = sheets.find((x) => x.id === l.event);
-    return s?.pick && s.pick.selection === l.selection && s.pick.price != null && s.pick.fair != null
-      ? [{ ...l, price: s.pick.price, fair: s.pick.fair, proven: s.verdict === "BET" }] : [];
+    if (l.source === "you") return [l];
+    for (const s of sheets) if (!s.started) for (const r of s.rows) if (legKey(s, r) === l.key) return toLeg(s, r) ?? [];
+    return [];
   });
   const onLeg = (l: Leg) => setSlip(toggle(live, l));
   return (
@@ -108,11 +154,11 @@ export function Picks() {
           <button key={k} className={sport === k ? "on" : ""} aria-pressed={sport === k} onClick={() => setSport(k)}>{label}</button>))}</div>
         {state.data?.errors && state.data.errors.length > 0 && <p className="warn small">Some sources failed: {state.data.errors.join("; ")}</p>}
         {shown.length === 0 ? <p className="gs-why">No upcoming games here in the next few days.</p>
-          : shown.map((s) => <Game key={s.id} s={s} inSlip={live.some((l) => l.event === s.id)} onLeg={onLeg} />)}
+          : shown.map((s) => <Game key={s.id} s={s} slip={live} onLeg={onLeg} />)}
       </Panel>
       <div className="gs-side">
-        <Panel title="Parlay" source="Different games only" status={status(state)} asOf={null} error={state.error}>
-          <Parlay slip={live} anyPicks={bets + papers > 0} onLeg={onLeg} /></Panel>
+        <Panel title="Parlay checker" source="Kalshi fee included" status={status(state)} asOf={null} error={state.error}>
+          <Parlay slip={live} games={sheets.filter((s) => !s.started).map((s) => s.matchup)} onLeg={onLeg} /></Panel>
         <Panel title="Paper record" source="Graded by Kalshi results" status={status(state)} asOf={null} error={state.error}>
           {state.data?.record && <Track rec={state.data.record.sports} />}
           <p className="gs-why muted">A sport turns PROVEN after 150 graded picks with a profit too steady to be luck. Until then its picks are paper.</p></Panel>

@@ -6,7 +6,7 @@ import { Picks, type Sheet, type SheetRow } from "./Picks";
 afterEach(() => vi.unstubAllGlobals());
 const now = () => Date.now() / 1000;
 const row = (o: Partial<SheetRow> = {}): SheetRow => ({ selection: "Bears to win", ticker: "T", side: "yes", market: "winner",
-  price: 0.5, model: 0.62, book: 0.6, fair: 0.6, max_price: 0.56, edge_cents: 8, clears: true, why: "ok", ...o });
+  bid: 0.49, price: 0.5, model: 0.62, book: 0.6, fair: 0.6, max_price: 0.56, edge_cents: 8, clears: true, why: "ok", ...o });
 const sheet = (id: string, o: Partial<Sheet> = {}): Sheet => ({ id, sport: "nfl", league: "NFL", matchup: `${id} game`, start: now() + 9000,
   started: false, projected: null, rows: [row({ clears: false })], injuries: null, notes: [], verdict: "PASS", paper: false, pick: null,
   reason: "Too expensive", ...o });
@@ -19,10 +19,9 @@ const show = (sheets: Sheet[]) => {
 };
 
 describe("Picks page", () => {
-  it("says no bets and no parlay when every game is a pass", async () => {
+  it("says no bets when every game is a pass", async () => {
     show([sheet("A")]);
     expect(await screen.findByText("No bets today")).toBeInTheDocument();
-    expect(screen.getByText(/No parlay today/)).toBeInTheDocument();
     expect(screen.getByText("PASS")).toBeInTheDocument();
     expect(screen.getByText("2/150")).toBeInTheDocument();
   });
@@ -34,14 +33,38 @@ describe("Picks page", () => {
     expect(screen.getByText("No bets today")).toBeInTheDocument();
   });
 
-  it("builds a parlay from two games with a max price, marked paper", async () => {
+  const type = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  const manual = (bet: string, game: string, chance: string) => {
+    type("Bet", bet); type("Game", game); type("Chance %", chance);
+    fireEvent.click(screen.getByRole("button", { name: "Add leg" }));
+  };
+
+  it("checks a parlay of sheet legs against Kalshi's quote", async () => {
     show([pick("A", "Bears to win"), pick("B", "Rams to win", { verdict: "BET", paper: false })]);
     expect(await screen.findByText("1 bet today")).toBeInTheDocument();
-    for (const b of screen.getAllByRole("button", { name: "Add to parlay" })) fireEvent.click(b);
-    const slip = screen.getByRole("region", { name: "Parlay" });
+    fireEvent.click(screen.getAllByRole("button", { name: "Add Bears to win, A game" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "Add Rams to win, B game" })[0]);
+    const slip = screen.getByRole("region", { name: "Parlay checker" });
     expect(within(slip).getByText("36%")).toBeInTheDocument();
-    expect(within(slip).getByText("32¢")).toBeInTheDocument();
-    expect(within(slip).getByText(/Paper only/)).toBeInTheDocument();
+    type("Kalshi's quote, in cents", "40");
+    expect(within(slip).getByText("OVERPAYING")).toBeInTheDocument();
+    type("Kalshi's quote, in cents", "30");
+    expect(within(slip).getByText("PRICE OK")).toBeInTheDocument();
+    type("Kalshi's quote, in cents", "abc");
+    expect(within(slip).getByText(/between 0 and 100/)).toBeInTheDocument();
+  });
+
+  it("takes typed-in legs, and will not judge two legs from one game", async () => {
+    show([sheet("A")]);
+    await screen.findByText("No bets today");
+    manual("Gibbs TD", "Lions at Vikings", "61");
+    manual("Waddle TD", "Broncos at Raiders", "28");
+    expect(screen.getByText("17%")).toBeInTheDocument();
+    manual("Jefferson TD", "lions at vikings", "54");
+    expect(screen.getByText(/Can't check this one/)).toBeInTheDocument();
+    expect(screen.queryByText("17%")).toBeNull();
+    manual("Bad", "X", "150");
+    expect(screen.getByText(/Chance must be between/)).toBeInTheDocument();
   });
 
   it("filters by sport and hides started games", async () => {
