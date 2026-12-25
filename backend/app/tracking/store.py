@@ -450,7 +450,7 @@ def settled_predictions(*, strategy: Optional[str] = None,
                         since: Optional[float] = None,
                         columns: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
     init()
-    clauses = ["status='settled'", "outcome IS NOT NULL"]
+    clauses = ["status='settled'", "outcome IS NOT NULL", PREGAME]
     params: List[Any] = []
     if strategy:
         clauses.append("strategy=?")
@@ -480,8 +480,16 @@ def settled_strategies() -> List[str]:
         "WHERE status='settled' AND outcome IS NOT NULL")]
 
 
+# A forecast refreshed after kickoff has seen part of the game. Scoring it as a pick flatters (or
+# wrecks) the record and the calibration: on 2026-12-24, 380 of 401 graded book_consensus
+# moneylines were in-game rows and their +11% ROI was -10% on the pregame rows. Every reader that
+# scores forecasts must use this. Rows with no known kickoff are kept.
+_KICKOFF = "COALESCE(kickoff_ts, CAST(strftime('%s', kickoff) AS REAL))"
+PREGAME = f"({_KICKOFF} IS NULL OR created_at <= {_KICKOFF})"
+
+
 def latest_settled_forecasts(columns: Sequence[str] = SCORING_COLUMNS) -> Iterator[Dict[str, Any]]:
-    """The latest settled row per forecast (game, strategy, market type, selection).
+    """The latest PREGAME settled row per forecast (game, strategy, market type, selection).
 
     SQLite does the collapse in C; Python only sees ~1 row per forecast instead of every
     10-minute refresh (2026-11-23: scanning ~300k raw rows in Python starved Render's half CPU).
@@ -491,7 +499,7 @@ def latest_settled_forecasts(columns: Sequence[str] = SCORING_COLUMNS) -> Iterat
     cols = ", ".join(f"p.{c}" for c in columns)
     q = f"""SELECT {cols} FROM predictions p
         JOIN (SELECT game_id g, strategy s, market_type m, selection x, MAX(created_at) c
-              FROM predictions WHERE status='settled' AND outcome IS NOT NULL
+              FROM predictions WHERE status='settled' AND outcome IS NOT NULL AND {PREGAME}
               GROUP BY game_id, strategy, market_type, selection) l
           ON p.game_id=l.g AND p.strategy=l.s AND p.market_type=l.m AND p.selection=l.x
          AND p.created_at=l.c
@@ -501,10 +509,11 @@ def latest_settled_forecasts(columns: Sequence[str] = SCORING_COLUMNS) -> Iterat
 
 
 def settled_raw_counts() -> Dict[str, int]:
-    """Settled rows per strategy, refreshes included (the 'raw_rows' a record reports)."""
+    """Pregame settled rows per strategy, refreshes included (the 'raw_rows' a record reports)."""
     init()
     return {r["strategy"]: r["n"] for r in connection().execute(
         "SELECT strategy, COUNT(*) n FROM predictions WHERE status='settled' AND outcome IS NOT NULL"
+        f" AND {PREGAME}"
         " GROUP BY strategy")}
 
 
@@ -512,13 +521,13 @@ def iter_settled_predictions(strategy: Optional[str] = None, *,
                              market_type: Optional[str] = None,
                              columns: Sequence[str] = SCORING_COLUMNS
                              ) -> Iterator[Dict[str, Any]]:
-    """Stream settled rows, chosen columns only, oldest first.
+    """Stream pregame settled rows, chosen columns only, oldest first.
 
     For callers that collapse refreshes as they go: materialising every row first is what
     ran the 512MB instance out of memory.
     """
     init()
-    clauses = ["status='settled'", "outcome IS NOT NULL"]
+    clauses = ["status='settled'", "outcome IS NOT NULL", PREGAME]
     params: List[Any] = []
     if strategy:
         clauses.append("strategy=?")
